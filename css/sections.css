@@ -1173,8 +1173,9 @@
     font-size:.82rem; color:var(--muted-on-ink); line-height:1.45;
   }
   .plan-cell-span--keep{
-    white-space:nowrap;
-    font-size:clamp(.68rem, 0.55rem + 0.35vw, .82rem);
+    /* cabe no card sem cortar; evita quebra feia no meio de “acompanhamento” */
+    font-size:clamp(.72rem, 0.62rem + 0.28vw, .82rem);
+    line-height:1.35;
   }
   .plan-cell-price{
     display:flex; align-items:baseline; gap:.2rem;
