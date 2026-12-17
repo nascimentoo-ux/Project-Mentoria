@@ -4,11 +4,13 @@
 
 | Serviço | Porta | Comando |
 | --- | --- | --- |
-| Site (Vite) | **43123** | `npm run dev:web` |
-| API (Hono) | **43124** | `npm run dev:api` |
+| Site (Vite) | **43125** | `npm run dev:web` |
+| API (Hono) | **43126** | `npm run dev:api` |
 | Ambos | — | `npm run dev` (`concurrently`) |
 
-O Vite faz proxy de `/api/*` → `http://127.0.0.1:43124`.
+O Vite faz proxy de `/api/*` → `http://127.0.0.1:43126`.
+
+> Portas **43123/43124** não são usadas por este projeto (reservadas / Afeganistão).
 
 ## Fluxo
 
@@ -21,7 +23,7 @@ O Vite faz proxy de `/api/*` → `http://127.0.0.1:43124`.
    `pending` → pendente (polling + botão **Verificar novamente**, expira em 1h)  
    `failed` / `canceled` → erro
 
-Prévia sem WhatsApp: `/pagamento/demo.html`
+Prévia sem WhatsApp: `/pagamento/demo.html` (também seção discreta `#previa-pagamento` na landing)
 
 ## Variáveis (`.env`)
 

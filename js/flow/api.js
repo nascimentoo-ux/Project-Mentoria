@@ -1,4 +1,4 @@
-/** Cliente da API de checkout (via proxy Vite /api → :43124). */
+/** Cliente da API de checkout (via proxy Vite /api → :43126). */
 
 export function qs() {
   return new URLSearchParams(window.location.search);

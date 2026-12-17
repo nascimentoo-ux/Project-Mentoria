@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,magenta \"npm:dev:web\" \"npm:dev:api\"",
-    "dev:web": "vite --host 0.0.0.0 --port 43123",
+    "dev:web": "vite --host 0.0.0.0 --port 43125",
     "dev:api": "node server/index.js",
-    "preview": "vite preview --host 0.0.0.0 --port 43123"
+    "preview": "vite preview --host 0.0.0.0 --port 43125"
   },
   "dependencies": {
     "@hono/node-server": "^1.14.3",

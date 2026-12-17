@@ -9,11 +9,13 @@ npm install
 npm run dev
 ```
 
-| Serviço | URL |
-| --- | --- |
-| Landing | [http://127.0.0.1:43123/index-v2.html](http://127.0.0.1:43123/index-v2.html) |
-| Prévia pós-pagamento | [http://127.0.0.1:43123/pagamento/demo.html](http://127.0.0.1:43123/pagamento/demo.html) |
-| API health | [http://127.0.0.1:43124/api/health](http://127.0.0.1:43124/api/health) |
+| Serviço | Porta | URL |
+| --- | --- | --- |
+| Landing (Vite) | **43125** | [http://127.0.0.1:43125/index-v2.html](http://127.0.0.1:43125/index-v2.html) |
+| Prévia pós-pagamento | **43125** | [http://127.0.0.1:43125/pagamento/demo.html](http://127.0.0.1:43125/pagamento/demo.html) |
+| API (Hono) | **43126** | [http://127.0.0.1:43126/api/health](http://127.0.0.1:43126/api/health) |
+
+> **Nota:** neste Project as portas **43123/43124** ficam livres (ex.: Afeganistão). Elite40+ usa **43125/43126**.
 
 Sem `ASAAS_API_KEY`, o checkout usa o **mock** (aprovar / pendente / falhar).
 
@@ -38,3 +40,4 @@ js/flow/
 | `assets/elite40-shield.png` | header, fluxo, CTA, rodapé |
 | `assets/trainer-hero.jpg` | hero |
 | `assets/trainer-founder.jpg` | Fundador |
+|
