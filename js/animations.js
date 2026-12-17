@@ -5,7 +5,6 @@ export function initAnimations() {
 
   function startEntrance() {
     root.classList.remove('anim-ready');
-    void root.offsetWidth;
     requestAnimationFrame(() => {
       root.classList.add('anim-ready');
     });
@@ -23,16 +22,22 @@ export function initAnimations() {
     return;
   }
 
+  /* dispara um pouco antes do bloco entrar de vez — evita “seção vazia” no 1º scroll */
   const io = new IntersectionObserver(
     (entries) => {
+      const hits = [];
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) hits.push(entry.target);
+      });
+      if (!hits.length) return;
+      requestAnimationFrame(() => {
+        hits.forEach((el) => {
+          el.classList.add('in');
+          io.unobserve(el);
+        });
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -5% 0px' }
+    { threshold: 0.02, rootMargin: '0px 0px 12% 0px' }
   );
 
   scrollEls.forEach((el) => io.observe(el));
