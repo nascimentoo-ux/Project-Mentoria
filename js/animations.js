@@ -22,7 +22,7 @@ export function initAnimations() {
     return;
   }
 
-  /* dispara um pouco antes do bloco entrar de vez — evita “seção vazia” no 1º scroll */
+  /* dispara antes do bloco entrar — evita seção vazia / scroll “preso” no 1º descer */
   const io = new IntersectionObserver(
     (entries) => {
       const hits = [];
@@ -37,7 +37,7 @@ export function initAnimations() {
         });
       });
     },
-    { threshold: 0.02, rootMargin: '0px 0px 12% 0px' }
+    { threshold: 0, rootMargin: '0px 0px 22% 0px' }
   );
 
   scrollEls.forEach((el) => io.observe(el));

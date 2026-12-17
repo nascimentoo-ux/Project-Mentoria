@@ -23,11 +23,18 @@ export function initScrollProgress() {
   bar.id = 'scroll-progress';
   document.body.appendChild(bar);
 
+  let ticking = false;
   window.addEventListener(
     'scroll',
     () => {
-      const h = document.documentElement;
-      bar.style.width = `${(h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100}%`;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        bar.style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : '0%';
+        ticking = false;
+      });
     },
     { passive: true }
   );

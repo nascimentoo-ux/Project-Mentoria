@@ -355,13 +355,13 @@
   .hero-photo-frame{ position:relative; width:100%; height:100%; overflow:hidden; }
   .hero-photo-frame img{
     width:100%; height:100%; object-fit:cover; object-position:52% 18%;
-    filter:saturate(.98) contrast(1.03);
-    animation:heroZoom 22s var(--ease) forwards;
+    /* sem filter animado — filter+scale no scroll compete com reveals */
+    animation:heroZoom 8s var(--ease) forwards;
     -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
     mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
   }
   @keyframes heroZoom{
-    from{ transform:scale(1.07); }
+    from{ transform:scale(1.04); }
     to{ transform:scale(1); }
   }
   /* no mobile a foto vira fundo, então precisa de véu forte para o texto ler */
