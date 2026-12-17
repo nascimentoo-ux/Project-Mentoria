@@ -4,6 +4,7 @@ import { initImages } from './images.js';
 import { initMenu } from './menu.js';
 import { initAnimations } from './animations.js';
 import { initPlanCheckout } from './checkout.js';
+import { initDemoPanel } from './flow/demo.js';
 
 initScroll();
 initLinks();
@@ -12,3 +13,6 @@ initMenu();
 initScrollProgress();
 initAnimations();
 initPlanCheckout();
+
+const previewPay = document.getElementById('previa-pagamento');
+if (previewPay) initDemoPanel(previewPay);

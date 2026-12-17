@@ -468,8 +468,29 @@
 
     <p class="plans-foot reveal">Cada protocolo vale 45 dias. Os valores são à vista, com opção de parcelar.</p>
     <p class="plans-foot reveal" style="margin-top:0.75rem">
-      <a href="/pagamento/demo.html" style="color:var(--accent-soft);text-decoration:underline;text-underline-offset:3px">Ver prévia das telas pós-pagamento</a>
+      <a href="#previa-pagamento" class="preview-pay-jump">Ver prévia das telas pós-pagamento ↓</a>
     </p>
+  </div>
+</section>
+
+<!-- TEMP: prévia das telas de pagamento — remover depois -->
+<section id="previa-pagamento" class="section on-ink-soft preview-pay-section" aria-labelledby="preview-pay-title">
+  <div class="container">
+    <div class="preview-pay-panel reveal">
+      <p class="preview-pay-badge">Temporário · só para revisão</p>
+      <h2 id="preview-pay-title" class="h-section preview-pay-title">Prévia das telas de pagamento</h2>
+      <p class="preview-pay-lede">
+        Atalhos mock na própria landing — sem WhatsApp. Os botões <strong>Quero este plano</strong> acima continuam no checkout real.
+      </p>
+      <div class="preview-pay-actions">
+        <button type="button" id="btn-demo-sucesso" class="btn btn-accent">Ver “Compra realizada”</button>
+        <button type="button" id="btn-demo-pendente" class="btn btn-line-ink">Ver “Aguardando pagamento”</button>
+        <button type="button" id="btn-demo-erro" class="btn btn-line-ink">Ver “Não concluído”</button>
+        <button type="button" id="btn-demo-quiz" class="btn btn-line-ink">Ver questionário</button>
+        <button type="button" id="btn-demo-fluxo" class="btn btn-line-ink">Fluxo completo (mock checkout)</button>
+      </div>
+      <p data-demo-error class="preview-pay-error" hidden role="alert"></p>
+    </div>
   </div>
 </section>
 

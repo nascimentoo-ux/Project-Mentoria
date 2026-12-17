@@ -1405,3 +1405,68 @@
     color:rgba(0,183,255,.82);
   }
   .ft-copy{ color:rgba(245,247,250,.42); }
+
+  /* ===== PRÉVIA PAGAMENTO (temporário) ===== */
+  .preview-pay-jump{
+    color:var(--accent-soft);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    font-weight:500;
+  }
+  .preview-pay-jump:hover{ color:var(--accent); }
+
+  .preview-pay-section{
+    padding-top:clamp(2.5rem, 5vw, 4rem);
+    padding-bottom:clamp(2.5rem, 5vw, 4rem);
+  }
+  .preview-pay-panel{
+    max-width:720px;
+    margin:0 auto;
+    padding:1.5rem 1.35rem 1.6rem;
+    border-radius:18px;
+    border:1px dashed rgba(0,183,255,.45);
+    background:
+      radial-gradient(ellipse 80% 60% at 80% 0%, rgba(0,183,255,.12), transparent 55%),
+      rgba(14,19,26,.85);
+    text-align:center;
+  }
+  .preview-pay-badge{
+    display:inline-block;
+    margin:0 0 .85rem;
+    padding:.28rem .7rem;
+    border-radius:999px;
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#041018;
+    background:var(--accent);
+  }
+  .preview-pay-title{
+    margin:0 0 .55rem;
+    font-size:clamp(1.35rem, 3vw, 1.75rem);
+  }
+  .preview-pay-lede{
+    margin:0 auto 1.15rem;
+    max-width:34rem;
+    color:var(--muted-on-ink);
+    font-size:.95rem;
+    line-height:1.55;
+  }
+  .preview-pay-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.65rem;
+    justify-content:center;
+  }
+  .preview-pay-actions .btn{
+    min-width:min(100%, 220px);
+  }
+  .preview-pay-error{
+    margin:1rem 0 0;
+    color:#ffb4b4;
+    font-size:.88rem;
+  }
+  @media (max-width:640px){
+    .preview-pay-actions .btn{ width:100%; }
+  }
