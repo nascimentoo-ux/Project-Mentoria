@@ -1096,7 +1096,9 @@
   }
 
   .fit-item {
-    padding: 0.65rem 0.75rem;
+    padding: 0.4rem 0;
+    background: transparent;
+    border: none;
   }
 
   .fit-txt {
