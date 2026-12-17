@@ -19,7 +19,7 @@ export function initDemoPanel(root = document) {
 
   async function openStatus(status) {
     try {
-      const seed = await seedDemo(status, 'protocolo-1');
+      const seed = await seedDemo(status, 'dias-45');
       const path =
         status === 'paid'
           ? '/pagamento/sucesso.html'
@@ -38,7 +38,7 @@ export function initDemoPanel(root = document) {
 
   root.querySelector('#btn-demo-quiz')?.addEventListener('click', async () => {
     try {
-      const seed = await seedDemo('paid', 'protocolo-1');
+      const seed = await seedDemo('paid', 'dias-45');
       window.location.assign(
         orderPageUrl('/questionario/index.html', seed.orderId, seed.publicToken),
       );
@@ -49,7 +49,7 @@ export function initDemoPanel(root = document) {
 
   root.querySelector('#btn-demo-fluxo')?.addEventListener('click', async () => {
     try {
-      const start = await startCheckout('protocolo-1');
+      const start = await startCheckout('dias-45');
       goToCheckout(start.checkoutUrl);
     } catch (err) {
       showError(err.message || String(err));
