@@ -42,7 +42,7 @@
       <a href="#planos">Planos</a>
     </nav>
     <div class="hd-actions">
-      <a href="#" class="btn btn-accent btn-hd js-wa" data-msg="Olá, Marcos! Vim pelo site e quero entrar na consultoria.">
+      <a href="#planos" class="btn btn-accent btn-hd">
         <span class="cta-float-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6.5 6.5v11M17.5 6.5v11M4 9.5v5M20 9.5v5M6.5 12h11"/>
@@ -66,7 +66,7 @@
   <a href="#processo">Processo</a>
   <a href="#beneficios">Benefícios</a>
   <a href="#planos">Planos</a>
-  <a href="#" class="btn btn-accent js-wa" data-msg="Olá, Marcos! Vim pelo site e quero entrar na consultoria.">Entrar na consultoria</a>
+  <a href="#planos" class="btn btn-accent">Entrar na consultoria</a>
 </nav>
 
 <main id="main">
@@ -409,7 +409,7 @@
           <span class="plan-value">179</span>
           <span class="plan-cents">,00</span>
         </div>
-        <a href="#" class="btn btn-line-ink btn-block js-wa" data-msg="Olá, Marcos! Tenho interesse no ciclo de 1 protocolo (R$179,00 à vista, com opção de parcelar).">Quero este plano</a>
+        <a href="/pagamento/iniciar.html?plan=protocolo-1" class="btn btn-line-ink btn-block" data-plan-id="protocolo-1">Quero este plano</a>
       </article>
 
       <article class="plan-cell">
@@ -422,7 +422,7 @@
           <span class="plan-value">299</span>
           <span class="plan-cents">,00</span>
         </div>
-        <a href="#" class="btn btn-line-ink btn-block js-wa" data-msg="Olá, Marcos! Tenho interesse no ciclo de 2 protocolos (R$299,00 à vista, com opção de parcelar).">Quero este plano</a>
+        <a href="/pagamento/iniciar.html?plan=protocolo-2" class="btn btn-line-ink btn-block" data-plan-id="protocolo-2">Quero este plano</a>
       </article>
 
       <article class="plan-cell">
@@ -435,7 +435,7 @@
           <span class="plan-value">389</span>
           <span class="plan-cents">,00</span>
         </div>
-        <a href="#" class="btn btn-line-ink btn-block js-wa" data-msg="Olá, Marcos! Tenho interesse no ciclo de 3 protocolos (R$389,00 à vista, com opção de parcelar).">Quero este plano</a>
+        <a href="/pagamento/iniciar.html?plan=protocolo-3" class="btn btn-line-ink btn-block" data-plan-id="protocolo-3">Quero este plano</a>
       </article>
 
       <article class="plan-cell">
@@ -448,7 +448,7 @@
           <span class="plan-value">659</span>
           <span class="plan-cents">,00</span>
         </div>
-        <a href="#" class="btn btn-line-ink btn-block js-wa" data-msg="Olá, Marcos! Tenho interesse no ciclo de 6 protocolos (R$659,00 à vista, com opção de parcelar).">Quero este plano</a>
+        <a href="/pagamento/iniciar.html?plan=protocolo-6" class="btn btn-line-ink btn-block" data-plan-id="protocolo-6">Quero este plano</a>
       </article>
 
       <article class="plan-cell is-featured">
@@ -462,11 +462,14 @@
           <span class="plan-value">1.199</span>
           <span class="plan-cents">,00</span>
         </div>
-        <a href="#" class="btn btn-accent btn-block js-wa" data-msg="Olá, Marcos! Tenho interesse no ciclo de 12 protocolos (R$1.199,00 à vista, com opção de parcelar).">Quero este plano</a>
+        <a href="/pagamento/iniciar.html?plan=protocolo-12" class="btn btn-accent btn-block" data-plan-id="protocolo-12">Quero este plano</a>
       </article>
     </div>
 
     <p class="plans-foot reveal">Cada protocolo vale 45 dias. Os valores são à vista, com opção de parcelar.</p>
+    <p class="plans-foot reveal" style="margin-top:0.75rem">
+      <a href="/pagamento/demo.html" style="color:var(--accent-soft);text-decoration:underline;text-underline-offset:3px">Ver prévia das telas pós-pagamento</a>
+    </p>
   </div>
 </section>
 
