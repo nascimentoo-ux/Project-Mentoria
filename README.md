@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Abra: [http://127.0.0.1:43123/index-v2.html](http://127.0.0.1:43123/index-v2.html)
+Abra: [http://127.0.0.1:43124/index-v2.html](http://127.0.0.1:43124/index-v2.html)
 
 O Vite recarrega automaticamente quando qualquer arquivo é salvo.
 

@@ -4,7 +4,7 @@ import { resolve } from 'path';
 export default defineConfig({
   server: {
     host: '0.0.0.0',
-    port: 43123,
+    port: 43124,
     strictPort: true,
     open: false,
   },
