@@ -134,6 +134,46 @@ export function initScroll() {
   });
 }
 
+/** Esconde o CTA flutuante enquanto o hero está na viewport — evita cobrir “Ver o processo”. */
+export function initCtaFloatVisibility() {
+  const floatBtn = document.getElementById('cta-float');
+  const hero = document.getElementById('hero');
+  if (!floatBtn || !hero) return;
+
+  const mq = window.matchMedia('(max-width: 899px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function apply(hide) {
+    if (!mq.matches) {
+      floatBtn.style.opacity = '';
+      floatBtn.style.pointerEvents = '';
+      floatBtn.style.visibility = '';
+      return;
+    }
+    floatBtn.style.opacity = hide ? '0' : '1';
+    floatBtn.style.pointerEvents = hide ? 'none' : 'auto';
+    floatBtn.style.visibility = hide ? 'hidden' : 'visible';
+    if (!reduced) {
+      floatBtn.style.transition = 'opacity .25s ease, visibility .25s ease';
+    }
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    apply(false);
+    return;
+  }
+
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      apply(entry.isIntersecting && entry.intersectionRatio > 0.28);
+    },
+    { threshold: [0, 0.28, 0.5, 0.75] }
+  );
+
+  io.observe(hero);
+  mq.addEventListener?.('change', () => apply(false));
+}
+
 export function initScrollProgress() {
   const bar = document.createElement('div');
   bar.id = 'scroll-progress';
