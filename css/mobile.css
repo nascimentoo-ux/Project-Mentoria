@@ -385,9 +385,13 @@
     width: 100%;
     padding-top: 1.35rem;
     /* espaço para o CTA fixo no rodapé (não cobrir “Ver o processo”) */
-    padding-bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
     background:
       linear-gradient(180deg, #07090D 0%, #0A1018 100%);
+  }
+
+  .hero-cta-row .btn-line-ink {
+    margin-bottom: 0.35rem;
   }
 
   .hero-stack {
