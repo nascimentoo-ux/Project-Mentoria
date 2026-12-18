@@ -254,7 +254,7 @@
     .founder-quote{
       margin:0 auto;
       text-align:center;
-      font-size:clamp(1.38rem,2.5vw,1.85rem);
+      font-size:clamp(1.75rem,3.2vw,2.35rem);
     }
   }
   .founder-quote-a,
@@ -363,7 +363,7 @@
       width:100%;
     }
     #fundador .founder-quote{
-      font-size: 1.4rem;
+      font-size: clamp(1.85rem, 2.1vw, 2.35rem);
       line-height: 1.42;
       max-width: 42ch;
     }
