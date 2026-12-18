@@ -242,7 +242,7 @@
       text-align:center;
     }
     .founder-kicker{
-      font-size:.78rem;
+      font-size:.86rem;
     }
     .founder-role{
       text-align:center;
@@ -254,7 +254,7 @@
     .founder-quote{
       margin:0 auto;
       text-align:center;
-      font-size:clamp(1.28rem,2.35vw,1.7rem);
+      font-size:clamp(1.38rem,2.5vw,1.85rem);
     }
   }
   .founder-quote-a,
