@@ -180,8 +180,7 @@
     }
   }
   .founder-head{
-    display:flex; flex-direction:column; align-items:center; gap:.55rem;
-    text-align:center;
+    display:flex; flex-direction:column; align-items:flex-start; gap:.55rem;
   }
   .founder-kicker{
     justify-content:center;
@@ -209,19 +208,16 @@
     margin:0;
     font-family:var(--font-mono); font-size:.68rem; letter-spacing:.12em;
     text-transform:uppercase; color:var(--muted-on-ink);
-    text-align:center;
   }
   .founder-name{
     position:relative;
     display:block;
     width:fit-content;
     max-width:100%;
-    margin:0 auto;
     font-family:var(--font-display); font-size:clamp(2.15rem,4.2vw,3.2rem);
-    font-weight:700; letter-spacing:-0.03em; line-height:1;
+    font-weight:700; letter-spacing:-0.03em; line-height:1; margin:0;
     color:var(--paper);
     padding-bottom:.55rem;
-    text-align:center;
   }
   .founder-name::after{
     content:""; position:absolute; left:0; right:0; bottom:0;
@@ -237,7 +233,29 @@
     position:relative;
     font-family:var(--font-display); text-transform:none;
     font-size:clamp(1.15rem,2.2vw,1.55rem); line-height:1.4; letter-spacing:-0.01em;
-    margin:0 auto; max-width:38ch; text-align:center; text-wrap:pretty;
+    margin:0; max-width:38ch; text-align:left; text-wrap:pretty;
+  }
+  /* Desktop only: centro cargo/nome/quote + bump FUNDADOR/quote */
+  @media (min-width:980px){
+    .founder-head{
+      align-items:center;
+      text-align:center;
+    }
+    .founder-kicker{
+      font-size:.78rem;
+    }
+    .founder-role{
+      text-align:center;
+    }
+    .founder-name{
+      margin:0 auto;
+      text-align:center;
+    }
+    .founder-quote{
+      margin:0 auto;
+      text-align:center;
+      font-size:clamp(1.28rem,2.35vw,1.7rem);
+    }
   }
   .founder-quote-a,
   .founder-quote-b{ display:block; }
