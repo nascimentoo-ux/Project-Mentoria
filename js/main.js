@@ -1,3 +1,4 @@
+import '../css/main.css';
 import { initScroll, initScrollProgress, initCtaFloatVisibility } from './scroll.js';
 import { initLinks } from './links.js';
 import { initImages } from './images.js';

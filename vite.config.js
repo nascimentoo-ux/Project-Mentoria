@@ -7,6 +7,15 @@ export default defineConfig({
     port: 45217,
     strictPort: true,
     open: false,
+    watch: {
+      usePolling: true,
+      interval: 200,
+    },
+    hmr: {
+      host: '127.0.0.1',
+      port: 45217,
+      clientPort: 45217,
+    },
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:43126',
