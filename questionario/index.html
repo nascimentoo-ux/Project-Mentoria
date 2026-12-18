@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Questionário — Elite40+</title>
+  <link rel="stylesheet" href="/css/flow.css" />
+</head>
+<body class="flow-body">
+  <main class="flow-shell">
+    <a class="flow-brand" href="/index-v2.html">
+      <img class="flow-brand-logo" src="/assets/elite40-shield.png" alt="Elite40+" />
+      <div class="flow-brand-text">
+        <p class="flow-brand-name">Elite40+</p>
+        <p class="flow-brand-sub">Marcos Aurílio</p>
+      </div>
+    </a>
+
+    <section class="flow-card">
+      <h1 class="flow-title">Questionário de entrada</h1>
+      <p class="flow-lede">
+        Respostas rápidas para o Marcos montar seu protocolo. Depois você segue no WhatsApp.
+      </p>
+
+      <form id="quiz-form" class="flow-form">
+        <div class="flow-field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" required autocomplete="name" />
+        </div>
+        <div class="flow-field">
+          <label for="objetivo">Objetivo principal</label>
+          <input id="objetivo" name="objetivo" required placeholder="Ex.: hipertrofia, emagrecimento" />
+        </div>
+        <div class="flow-field">
+          <label for="experiencia">Experiência com treino</label>
+          <select id="experiencia" name="experiencia" required>
+            <option value="">Selecione</option>
+            <option>Iniciante</option>
+            <option>Intermediário</option>
+            <option>Avançado</option>
+          </select>
+        </div>
+        <div class="flow-field">
+          <label for="rotina">Rotina (dias/semana e horário)</label>
+          <textarea id="rotina" name="rotina" rows="3" required></textarea>
+        </div>
+        <div class="flow-actions">
+          <button type="submit" class="flow-btn flow-btn-primary">Enviar e abrir WhatsApp</button>
+        </div>
+      </form>
+      <p id="flow-error" class="flow-error-banner flow-hidden" role="alert"></p>
+    </section>
+  </main>
+  <script type="module" src="/js/flow/questionario.js"></script>
+</body>
+</html>

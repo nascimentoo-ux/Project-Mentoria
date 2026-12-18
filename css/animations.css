@@ -48,6 +48,17 @@
   50% { opacity: 1; }
 }
 
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* ---- estado inicial (só quando JS + motion permitido) ---- */
 html.js-anim:not(.anim-ready) header#hd {
   transform: translateY(-100%);
@@ -74,48 +85,46 @@ html.js-anim:not(.anim-ready) .hero-stack .h-hero .accent::after {
 
 /* ---- animações ao carregar (classe .anim-ready via JS) ---- */
 html.anim-ready header#hd {
-  animation: headerEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headerEnter 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.anim-ready .hero-line-inner {
-  animation: headlineReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headlineReveal 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.anim-ready .hero-line:nth-child(1) .hero-line-inner {
-  animation-delay: 0.2s;
+  animation-delay: 0.35s;
 }
 
 html.anim-ready .hero-line:nth-child(2) .hero-line-inner {
-  animation-delay: 0.38s;
+  animation-delay: 0.65s;
 }
 
 html.anim-ready .hero-stack .h-hero .accent::after {
   transform: scaleX(0);
   transform-origin: left;
-  animation: underlineDraw 0.7s ease-out 0.85s both;
+  animation: underlineDraw 1.4s ease-out 1.45s both;
 }
 
 html.anim-ready .hero-enter {
-  animation: enterUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+  animation: enterUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
 }
 
 html.anim-ready .hero-photo {
-  animation: photoEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  animation: photoEnter 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 }
 
-/* fallback CSS puro se JS demorar — título anima mesmo sem .anim-ready */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.js-anim) .hero-line-inner {
-    animation: headlineReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: headlineReveal 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   html:not(.js-anim) .hero-line:nth-child(2) .hero-line-inner {
-    animation-delay: 0.18s;
+    animation-delay: 0.3s;
   }
   html:not(.js-anim) header#hd {
-    animation: headerEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: headerEnter 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  /* pulso dos traços: mesmo relógio desde o load, sem restart no reveal */
   .kicker::before,
   .kicker::after,
   .founder-name::after {
@@ -124,53 +133,75 @@ html.anim-ready .hero-photo {
   }
 }
 
-/* fade-in + slide-up ao entrar na viewport (scroll) — curto p/ 1º scroll limpo */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
+/*
+  Reveal via @keyframes (não transition) — evita conflito com
+  transition de hover dos cards em sections.css (opacity pulava).
+*/
+.reveal,
 .reveal-left,
 .reveal-right,
 .reveal-scale {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 22px, 0);
+  backface-visibility: hidden;
 }
 
+.reveal.in,
 .reveal-left.in,
 .reveal-right.in,
 .reveal-scale.in {
-  opacity: 1;
-  transform: none;
+  animation: revealUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.rd-1 { transition-delay: 0.06s; }
-.rd-2 { transition-delay: 0.12s; }
-.rd-3 { transition-delay: 0.18s; }
+.reveal.in.rd-1,
+.reveal-left.in.rd-1,
+.reveal-right.in.rd-1 { animation-delay: 0.12s; }
+.reveal.in.rd-2,
+.reveal-left.in.rd-2,
+.reveal-right.in.rd-2 { animation-delay: 0.24s; }
+.reveal.in.rd-3,
+.reveal-left.in.rd-3,
+.reveal-right.in.rd-3 { animation-delay: 0.36s; }
 
 .reveal-stagger > * {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 22px, 0);
+  backface-visibility: hidden;
 }
 
 .reveal-stagger.in > * {
-  opacity: 1;
-  transform: none;
+  animation: revealUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.reveal-stagger.in > *:nth-child(1) { transition-delay: 0.03s; }
-.reveal-stagger.in > *:nth-child(2) { transition-delay: 0.08s; }
-.reveal-stagger.in > *:nth-child(3) { transition-delay: 0.13s; }
-.reveal-stagger.in > *:nth-child(4) { transition-delay: 0.18s; }
-.reveal-stagger.in > *:nth-child(5) { transition-delay: 0.23s; }
-.reveal-stagger.in > *:nth-child(6) { transition-delay: 0.28s; }
-.reveal-stagger.in > *:nth-child(7) { transition-delay: 0.33s; }
-.reveal-stagger.in > *:nth-child(8) { transition-delay: 0.38s; }
+.reveal-stagger.in > *:nth-child(1) { animation-delay: 0.06s; }
+.reveal-stagger.in > *:nth-child(2) { animation-delay: 0.16s; }
+.reveal-stagger.in > *:nth-child(3) { animation-delay: 0.26s; }
+.reveal-stagger.in > *:nth-child(4) { animation-delay: 0.36s; }
+.reveal-stagger.in > *:nth-child(5) { animation-delay: 0.46s; }
+.reveal-stagger.in > *:nth-child(6) { animation-delay: 0.56s; }
+.reveal-stagger.in > *:nth-child(7) { animation-delay: 0.66s; }
+.reveal-stagger.in > *:nth-child(8) { animation-delay: 0.76s; }
+
+/* Elevação permanente dos planos destaque: só depois do reveal (sem pulo) */
+@media (min-width: 1100px) {
+  .reveal-stagger:not(.in) > .plan-cell.is-popular,
+  .reveal-stagger:not(.in) > .plan-cell.is-featured {
+    transform: translate3d(0, 22px, 0);
+  }
+  .reveal-stagger.in > .plan-cell.is-popular,
+  .reveal-stagger.in > .plan-cell.is-featured {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(0, -10px, 0);
+    transition:
+      opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-stagger.in > .plan-cell.is-popular { transition-delay: 0.16s; }
+  .reveal-stagger.in > .plan-cell.is-featured { transition-delay: 0.46s; }
+  .reveal-stagger:not(.in) > .plan-cell.is-popular,
+  .reveal-stagger:not(.in) > .plan-cell.is-featured {
+    opacity: 0;
+    transition: none;
+  }
+}

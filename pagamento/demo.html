@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prévia pós-pagamento — Elite40+</title>
+  <link rel="stylesheet" href="/css/flow.css" />
+</head>
+<body class="flow-body">
+  <main class="flow-shell">
+    <a class="flow-brand" href="/index-v2.html">
+      <img class="flow-brand-logo" src="/assets/elite40-shield.png" alt="Elite40+" />
+      <div class="flow-brand-text">
+        <p class="flow-brand-name">Elite40+</p>
+        <p class="flow-brand-sub">Marcos Aurílio</p>
+      </div>
+    </a>
+
+    <section class="flow-card">
+      <h1 class="flow-title">Prévia das telas</h1>
+      <p class="flow-lede">
+        Abra as telas pós-pagamento com um pedido mock, sem passar pelo WhatsApp.
+      </p>
+
+      <div class="flow-demo-list">
+        <button type="button" id="btn-demo-sucesso" class="flow-btn flow-btn-primary">
+          Ver “Compra realizada” (pago)
+        </button>
+        <button type="button" id="btn-demo-pendente" class="flow-btn flow-btn-ghost">
+          Ver “Aguardando pagamento”
+        </button>
+        <button type="button" id="btn-demo-erro" class="flow-btn flow-btn-ghost">
+          Ver “Pagamento não concluído”
+        </button>
+        <button type="button" id="btn-demo-quiz" class="flow-btn flow-btn-ghost">
+          Ver questionário
+        </button>
+        <button type="button" id="btn-demo-fluxo" class="flow-btn flow-btn-ghost">
+          Fluxo completo a partir de um plano
+        </button>
+      </div>
+      <p id="flow-error" class="flow-error-banner flow-hidden" role="alert"></p>
+    </section>
+  </main>
+  <script type="module" src="/js/flow/demo.js"></script>
+</body>
+</html>

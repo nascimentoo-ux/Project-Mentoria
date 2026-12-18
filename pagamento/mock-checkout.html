@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout mock — Elite40+</title>
+  <link rel="stylesheet" href="/css/flow.css" />
+</head>
+<body class="flow-body">
+  <main class="flow-shell">
+    <a class="flow-brand" href="/index-v2.html">
+      <img class="flow-brand-logo" src="/assets/elite40-shield.png" alt="Elite40+" />
+      <div class="flow-brand-text">
+        <p class="flow-brand-name">Elite40+</p>
+        <p class="flow-brand-sub">Marcos Aurílio</p>
+      </div>
+    </a>
+
+    <section class="flow-card">
+      <h1 class="flow-title">Checkout mock</h1>
+      <p class="flow-lede">
+        Ambiente de teste — não há cobrança real. Escolha o resultado do pagamento.
+      </p>
+
+      <div class="flow-mock-panel">
+        <div class="flow-mock-row"><span>Plano</span><strong id="mock-plan">—</strong></div>
+        <div class="flow-mock-row"><span>Valor</span><strong id="mock-value">—</strong></div>
+        <div class="flow-mock-row"><span>Pedido</span><strong id="mock-id">—</strong></div>
+      </div>
+
+      <div class="flow-actions">
+        <button type="button" id="btn-paid" class="flow-btn flow-btn-primary">Aprovar pagamento</button>
+        <button type="button" id="btn-pending" class="flow-btn flow-btn-ghost">Deixar pendente</button>
+        <button type="button" id="btn-failed" class="flow-btn flow-btn-ghost">Falhar</button>
+        <button type="button" id="btn-canceled" class="flow-btn flow-btn-ghost">Cancelar</button>
+      </div>
+      <p id="flow-error" class="flow-error-banner flow-hidden" role="alert"></p>
+    </section>
+  </main>
+  <script type="module" src="/js/flow/mock-checkout.js"></script>
+</body>
+</html>

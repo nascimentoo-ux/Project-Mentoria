@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pagamento não concluído — Elite40+</title>
+  <link rel="stylesheet" href="/css/flow.css" />
+</head>
+<body class="flow-body">
+  <main class="flow-shell">
+    <a class="flow-brand" href="/index-v2.html">
+      <img class="flow-brand-logo" src="/assets/elite40-shield.png" alt="Elite40+" />
+      <div class="flow-brand-text">
+        <p class="flow-brand-name">Elite40+</p>
+        <p class="flow-brand-sub">Marcos Aurílio</p>
+      </div>
+    </a>
+
+    <section class="flow-card">
+      <div class="flow-status-icon bad" aria-hidden="true">!</div>
+      <h1 class="flow-title">Pagamento não concluído</h1>
+      <p id="flow-lede" class="flow-lede">
+        Não recebemos a confirmação do pagamento. Você pode tentar de novo quando quiser.
+      </p>
+
+      <div class="flow-meta">
+        <div class="flow-meta-item">
+          <span class="flow-meta-label">Plano</span>
+          <span id="meta-plan" class="flow-meta-value">—</span>
+        </div>
+        <div class="flow-meta-item">
+          <span class="flow-meta-label">Valor</span>
+          <span id="meta-value" class="flow-meta-value">—</span>
+        </div>
+        <div class="flow-meta-item">
+          <span class="flow-meta-label">Pedido</span>
+          <span id="meta-id" class="flow-meta-value">—</span>
+        </div>
+      </div>
+
+      <div class="flow-actions">
+        <a class="flow-btn flow-btn-primary" href="/index-v2.html#planos">Escolher plano de novo</a>
+        <a class="flow-btn flow-btn-ghost" href="/index-v2.html">Voltar ao site</a>
+      </div>
+      <p id="flow-error" class="flow-error-banner flow-hidden" role="alert"></p>
+    </section>
+  </main>
+  <script type="module" src="/js/flow/erro.js"></script>
+</body>
+</html>
