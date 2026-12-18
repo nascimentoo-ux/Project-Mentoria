@@ -134,11 +134,11 @@ export function initScroll() {
   });
 }
 
-/** Esconde o CTA flutuante enquanto o hero está na viewport — evita cobrir “Ver o processo”. */
+/** Esconde o CTA flutuante só enquanto “Ver o processo” (hero) está na tela. */
 export function initCtaFloatVisibility() {
   const floatBtn = document.getElementById('cta-float');
-  const hero = document.getElementById('hero');
-  if (!floatBtn || !hero) return;
+  const heroCta = document.querySelector('#hero .hero-cta-row');
+  if (!floatBtn || !heroCta) return;
 
   const mq = window.matchMedia('(max-width: 899px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -165,12 +165,12 @@ export function initCtaFloatVisibility() {
 
   const io = new IntersectionObserver(
     ([entry]) => {
-      apply(entry.isIntersecting && entry.intersectionRatio > 0.28);
+      apply(entry.isIntersecting);
     },
-    { threshold: [0, 0.28, 0.5, 0.75] }
+    { threshold: 0, rootMargin: '0px 0px -72px 0px' }
   );
 
-  io.observe(hero);
+  io.observe(heroCta);
   mq.addEventListener?.('change', () => apply(false));
 }
 
