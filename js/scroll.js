@@ -134,7 +134,10 @@ export function initScroll() {
   });
 }
 
-/** Esconde o CTA flutuante só enquanto “Ver o processo” (hero) está na tela. */
+/**
+ * Esconde o CTA flutuante até “Ver o processo” sair pelo topo.
+ * Assim não cobre texto em telas baixas nem compete com o botão em telas altas.
+ */
 export function initCtaFloatVisibility() {
   const floatBtn = document.getElementById('cta-float');
   const heroCta = document.querySelector('#hero .hero-cta-row');
@@ -142,6 +145,8 @@ export function initCtaFloatVisibility() {
 
   const mq = window.matchMedia('(max-width: 899px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* reaparece quando a base do CTA do hero já passou ~do topo */
+  const CLEARANCE = 64;
 
   function apply(hide) {
     if (!mq.matches) {
@@ -158,20 +163,19 @@ export function initCtaFloatVisibility() {
     }
   }
 
-  if (!('IntersectionObserver' in window)) {
-    apply(false);
-    return;
+  function update() {
+    if (!mq.matches) {
+      apply(false);
+      return;
+    }
+    const bottom = heroCta.getBoundingClientRect().bottom;
+    apply(bottom > CLEARANCE);
   }
 
-  const io = new IntersectionObserver(
-    ([entry]) => {
-      apply(entry.isIntersecting);
-    },
-    { threshold: 0, rootMargin: '0px 0px -72px 0px' }
-  );
-
-  io.observe(heroCta);
-  mq.addEventListener?.('change', () => apply(false));
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  mq.addEventListener?.('change', update);
 }
 
 export function initScrollProgress() {

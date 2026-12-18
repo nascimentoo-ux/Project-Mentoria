@@ -410,18 +410,23 @@
   .hero-lede {
     margin-inline: auto;
     text-align: center;
-    max-width: min(40ch, 92%);
+    max-width: min(40ch, 100%);
+    width: 100%;
     padding-inline: 0.2rem;
     box-sizing: border-box;
     line-height: 1.55;
   }
 
   .h-hero {
-    max-width: 92%;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
   }
 
   .h-hero .hero-line {
     text-align: center;
+    max-width: 100%;
   }
 
   .hero-cta-row {
@@ -429,7 +434,9 @@
     align-items: center;
     gap: 0.65rem;
     width: 100%;
+    max-width: 100%;
     margin-top: 0.15rem;
+    box-sizing: border-box;
   }
 
   /* esconde o CTA do fluxo do hero; usa o float no canto */
@@ -577,19 +584,20 @@
     50% { transform: scale(1.1); }
   }
 
-  /* chips: 2+1, tipografia mais limpa e legível */
+  /* chips: 2+1 — colunas fluidas (evita overflow em 320px) */
   .hero-chips {
     display: grid;
-    grid-template-columns: repeat(2, max-content);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: center;
-    justify-items: center;
+    justify-items: stretch;
     align-items: center;
     gap: 0.55rem 0.65rem;
     margin-top: 0.35rem;
     width: 100%;
     max-width: 100%;
-    overflow: visible;
-    padding-inline: 2px;
+    overflow: hidden;
+    padding-inline: 0;
+    box-sizing: border-box;
   }
 
   .hero-chips li {
@@ -597,7 +605,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    width: max-content;
+    width: 100%;
     max-width: 100%;
     text-align: center;
     font-family: var(--font-body);
@@ -607,7 +615,7 @@
     line-height: 1.25;
     color: #f5f7fa;
     -webkit-font-smoothing: antialiased;
-    padding: 0.62rem 1.15rem;
+    padding: 0.62rem 0.7rem;
     white-space: nowrap;
     border-radius: 999px;
     border: 1px solid rgba(0, 183, 255, 0.48);
@@ -616,13 +624,16 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-sizing: border-box;
-    overflow: visible;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hero-chips li:nth-child(3) {
     grid-column: 1 / -1;
     justify-self: center;
-    width: max-content;
+    width: auto;
+    max-width: 100%;
+    padding-inline: 1.15rem;
   }
 
   .hero-chips svg {
@@ -643,6 +654,7 @@
     padding-top: 2.35rem;
     width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
     text-align: center;
     border-top: none;
     box-shadow: none;
@@ -767,6 +779,7 @@
     text-align: center;
     font-size: 0.66rem;
     letter-spacing: 0.05em;
+    overflow: hidden;
   }
 
   .hero-status-txt {
@@ -827,7 +840,12 @@
   .hero-lede {
     font-size: 0.9rem;
     line-height: 1.55;
-    max-width: min(38ch, 92%);
+    max-width: min(38ch, 100%);
+  }
+
+  .hero-chips li {
+    font-size: 0.76rem;
+    padding: 0.55rem 0.55rem;
   }
 
   .hero-badge {
