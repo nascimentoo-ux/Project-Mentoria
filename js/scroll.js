@@ -64,6 +64,14 @@ export function initScroll() {
   function scrollToSection(id, { updateHash = true } = {}) {
     const el = document.getElementById(id);
     if (!el) return false;
+    /* pré-revela antes do deslocamento — evita chegar em widgets invisíveis / “pulo” */
+    if (typeof window.elite40RevealSection === 'function') {
+      window.elite40RevealSection(el);
+    } else {
+      el.querySelectorAll('.reveal, .reveal-stagger').forEach((node) => {
+        node.classList.add('in');
+      });
+    }
     const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset());
     if (reduced) {
       cancelSmooth();
