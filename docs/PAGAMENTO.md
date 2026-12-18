@@ -4,13 +4,13 @@
 
 | Serviço | Porta | Comando |
 | --- | --- | --- |
-| Site (Vite) | **43125** | `npm run dev:web` |
+| Site (Vite) | **45217** | `npm run dev:web` |
 | API (Hono) | **43126** | `npm run dev:api` |
 | Ambos | — | `npm run dev` (`concurrently`) |
 
 O Vite faz proxy de `/api/*` → `http://127.0.0.1:43126`.
 
-> Portas **43123/43124** não são usadas por este projeto (reservadas / Afeganistão).
+> Site em **45217** (bind 127.0.0.1). Não usar 43123/3000/5173/8080.
 
 ## Fluxo
 

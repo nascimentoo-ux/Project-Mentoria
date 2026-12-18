@@ -40,7 +40,7 @@ export function getEnv() {
 
   return {
     PORT: Number(process.env.API_PORT || process.env.PORT || 43126),
-    APP_BASE_URL: process.env.APP_BASE_URL || 'http://127.0.0.1:43125',
+    APP_BASE_URL: process.env.APP_BASE_URL || 'http://127.0.0.1:45217',
     PAYMENT_PROVIDER: provider,
     ASAAS_API_KEY: asaasKey,
     ASAAS_ENV: (process.env.ASAAS_ENV || 'sandbox').toLowerCase(),

@@ -3,8 +3,8 @@ import { resolve } from 'path';
 
 export default defineConfig({
   server: {
-    host: '0.0.0.0',
-    port: 43125,
+    host: '127.0.0.1',
+    port: 45217,
     strictPort: true,
     open: false,
     proxy: {
@@ -15,8 +15,8 @@ export default defineConfig({
     },
   },
   preview: {
-    host: '0.0.0.0',
-    port: 43125,
+    host: '127.0.0.1',
+    port: 45217,
     strictPort: true,
     proxy: {
       '/api': {
