@@ -224,29 +224,29 @@
   }
 
   html.anim-ready .hero-method li::before{
-    animation:methodDotOn .55s var(--ease-out) forwards;
+    animation:methodDotOn 1s var(--ease-out) forwards;
   }
   html.anim-ready .hero-method li::after{
-    animation:methodLineOn .9s var(--ease-out) forwards;
+    animation:methodLineOn 1.6s var(--ease-out) forwards;
   }
   html.anim-ready .hero-method li .step-n{
-    animation:methodNumOn .55s var(--ease-out) forwards;
+    animation:methodNumOn 1s var(--ease-out) forwards;
   }
-  /* timeline do hero enxuta — termina antes do 1º scroll típico */
-  html.anim-ready .hero-method li:nth-child(1)::before{ animation-delay:.75s; }
-  html.anim-ready .hero-method li:nth-child(1) .step-n{ animation-delay:.75s; }
-  html.anim-ready .hero-method li:nth-child(1)::after{ animation-delay:1s; }
+  /* timeline 01→04: mais lenta pra dar tempo de ver cada passo */
+  html.anim-ready .hero-method li:nth-child(1)::before{ animation-delay:1.3s; }
+  html.anim-ready .hero-method li:nth-child(1) .step-n{ animation-delay:1.3s; }
+  html.anim-ready .hero-method li:nth-child(1)::after{ animation-delay:1.7s; }
 
-  html.anim-ready .hero-method li:nth-child(2)::before{ animation-delay:1.15s; }
-  html.anim-ready .hero-method li:nth-child(2) .step-n{ animation-delay:1.15s; }
-  html.anim-ready .hero-method li:nth-child(2)::after{ animation-delay:1.4s; }
+  html.anim-ready .hero-method li:nth-child(2)::before{ animation-delay:2.2s; }
+  html.anim-ready .hero-method li:nth-child(2) .step-n{ animation-delay:2.2s; }
+  html.anim-ready .hero-method li:nth-child(2)::after{ animation-delay:2.7s; }
 
-  html.anim-ready .hero-method li:nth-child(3)::before{ animation-delay:1.55s; }
-  html.anim-ready .hero-method li:nth-child(3) .step-n{ animation-delay:1.55s; }
-  html.anim-ready .hero-method li:nth-child(3)::after{ animation-delay:1.8s; }
+  html.anim-ready .hero-method li:nth-child(3)::before{ animation-delay:3.2s; }
+  html.anim-ready .hero-method li:nth-child(3) .step-n{ animation-delay:3.2s; }
+  html.anim-ready .hero-method li:nth-child(3)::after{ animation-delay:3.7s; }
 
-  html.anim-ready .hero-method li:nth-child(4)::before{ animation-delay:1.95s; }
-  html.anim-ready .hero-method li:nth-child(4) .step-n{ animation-delay:1.95s; }
+  html.anim-ready .hero-method li:nth-child(4)::before{ animation-delay:4.2s; }
+  html.anim-ready .hero-method li:nth-child(4) .step-n{ animation-delay:4.2s; }
 
   @media (prefers-reduced-motion: reduce){
     html.js-anim .hero-method li::before,

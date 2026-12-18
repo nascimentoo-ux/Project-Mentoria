@@ -72,47 +72,48 @@ html.js-anim:not(.anim-ready) .hero-stack .h-hero .accent::after {
   transform: scaleX(0);
 }
 
-/* ---- animações ao carregar (classe .anim-ready via JS) ---- */
+/* ---- animações ao carregar (classe .anim-ready via JS) ----
+   Ritmo mais lento (~1.8×) pra dar tempo de ver capa / underline / timeline. */
 html.anim-ready header#hd {
-  animation: headerEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headerEnter 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.anim-ready .hero-line-inner {
-  animation: headlineReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headlineReveal 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.anim-ready .hero-line:nth-child(1) .hero-line-inner {
-  animation-delay: 0.2s;
+  animation-delay: 0.35s;
 }
 
 html.anim-ready .hero-line:nth-child(2) .hero-line-inner {
-  animation-delay: 0.38s;
+  animation-delay: 0.65s;
 }
 
 html.anim-ready .hero-stack .h-hero .accent::after {
   transform: scaleX(0);
   transform-origin: left;
-  animation: underlineDraw 0.7s ease-out 0.85s both;
+  animation: underlineDraw 1.4s ease-out 1.45s both;
 }
 
 html.anim-ready .hero-enter {
-  animation: enterUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+  animation: enterUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
 }
 
 html.anim-ready .hero-photo {
-  animation: photoEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  animation: photoEnter 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 }
 
 /* fallback CSS puro se JS demorar — título anima mesmo sem .anim-ready */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.js-anim) .hero-line-inner {
-    animation: headlineReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: headlineReveal 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   html:not(.js-anim) .hero-line:nth-child(2) .hero-line-inner {
-    animation-delay: 0.18s;
+    animation-delay: 0.3s;
   }
   html:not(.js-anim) header#hd {
-    animation: headerEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: headerEnter 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   /* pulso dos traços: mesmo relógio desde o load, sem restart no reveal */
