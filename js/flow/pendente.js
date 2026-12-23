@@ -24,6 +24,8 @@ const supportBtn = document.getElementById('btn-support');
 const errEl = document.getElementById('flow-error');
 
 const CIRC = 2 * Math.PI * 62; // r=62
+const URGENT_MS = 10 * 60 * 1000;
+const ringWrap = document.querySelector('.pending-ring');
 
 function showError(msg) {
   if (!errEl) return;
@@ -65,7 +67,14 @@ function updateCountdown(order, now = Date.now()) {
     ringProgress.style.strokeDasharray = String(CIRC);
     ringProgress.style.strokeDashoffset = String(CIRC * (1 - pct));
   }
+  ringWrap?.classList.toggle('is-urgent', remain > 0 && remain <= URGENT_MS);
   return remain;
+}
+
+function syncClock() {
+  if (!latestOrder) return;
+  const remain = updateCountdown(latestOrder);
+  if (remain <= 0) verify({ silent: true });
 }
 
 function redirectFor(order) {
@@ -114,10 +123,21 @@ verifyBtn?.addEventListener('click', (e) => {
   verify({ silent: false });
 });
 
+function resumeFromBackground() {
+  syncClock();
+  verify({ silent: true });
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') resumeFromBackground();
+});
+window.addEventListener('pageshow', resumeFromBackground);
+window.addEventListener('focus', resumeFromBackground);
+
 if (titleEl) titleEl.textContent = 'Aguardando pagamento';
 if (ledeEl) {
-  ledeEl.textContent =
-    'Estamos confirmando sua compra na plataforma externa. Esta página atualiza sozinha, assim que o pagamento cair, liberamos o próximo passo.';
+  ledeEl.innerHTML =
+    'Estamos confirmando sua compra na<br>plataforma externa. Esta página atualiza<br>sozinha, assim que o pagamento cair,<br>liberamos o próximo passo.';
 }
 
 verify().then(startTimers);
