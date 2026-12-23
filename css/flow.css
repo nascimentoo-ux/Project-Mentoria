@@ -856,6 +856,88 @@ body.flow-pending {
   }
 }
 
+/* Celulares grandes, tipo iPhone 16 Pro Max. iPhone 14 (390px) fica como está. */
+@media (max-width: 719px) and (min-width: 420px) and (min-height: 900px) {
+  .pending-card {
+    padding: 1.15rem 1.15rem 1.05rem;
+    gap: 0.55rem;
+  }
+
+  .pending-brand .flow-brand-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .pending-brand .flow-brand-name {
+    font-size: 1.16rem;
+  }
+
+  .pending-brand .flow-brand-sub {
+    font-size: 0.7rem;
+  }
+
+  .pending-ring,
+  .pending-ring .flow-ring {
+    width: 184px;
+    height: 184px;
+  }
+
+  .pending-clock {
+    width: 17px;
+    height: 17px;
+  }
+
+  .pending-ring .flow-countdown {
+    font-size: 1.68rem;
+  }
+
+  .pending-ring .flow-countdown-label {
+    font-size: 0.54rem;
+  }
+
+  .pending-card .flow-title {
+    font-size: 1.82rem;
+  }
+
+  .pending-card .flow-lede {
+    max-width: 22rem;
+    font-size: 0.98rem;
+    line-height: 1.42;
+  }
+
+  .pending-meta {
+    gap: 0.58rem;
+  }
+
+  .pending-meta-row {
+    padding: 0.82rem 1rem 0.78rem;
+    border-radius: 18px;
+  }
+
+  .pending-meta-label {
+    font-size: 0.8rem;
+  }
+
+  #meta-plan.pending-meta-value,
+  #meta-value.pending-meta-value {
+    font-size: 1.02rem;
+  }
+
+  #meta-id.pending-meta-value {
+    font-size: 0.94rem;
+  }
+
+  .pending-actions .flow-btn {
+    min-height: 54px;
+    font-size: 0.9rem;
+  }
+
+  .pending-note {
+    max-width: 24rem;
+    font-size: 0.8rem;
+  }
+}
+
 @media (min-width: 720px) {
   .pending-shell {
     min-height: 100dvh;
