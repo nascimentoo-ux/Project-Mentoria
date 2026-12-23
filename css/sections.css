@@ -282,6 +282,15 @@
       width:68px;
       max-width:68px;
     }
+    #processo .section-intro .kicker,
+    .fit-intro .kicker,
+    #beneficios .section-intro .kicker,
+    .plans-intro .kicker,
+    #final .final-panel .kicker{
+      font-size:1.05rem;
+      font-weight:700;
+      color:#0090C8;
+    }
     .founder-role{
       text-align:center;
     }
@@ -1769,4 +1778,22 @@
     margin:.75rem 0 0;
     color:#ffb4b4;
     font-size:.82rem;
+  }
+
+  /* Desktop: mesmos traços do kicker FUNDADOR nas outras seções */
+  @media (min-width:980px){
+    #processo .section-intro .kicker::before,
+    #processo .section-intro .kicker::after,
+    .fit-intro .kicker::before,
+    .fit-intro .kicker::after,
+    #beneficios .section-intro .kicker::before,
+    #beneficios .section-intro .kicker::after,
+    .plans-intro .kicker::before,
+    .plans-intro .kicker::after,
+    #final .final-panel .kicker::before,
+    #final .final-panel .kicker::after{
+      flex-basis:68px;
+      width:68px;
+      max-width:68px;
+    }
   }
