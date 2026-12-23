@@ -643,9 +643,9 @@ body.flow-pending {
 
 .pending-meta-label {
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #6ad8ff;
 }
@@ -656,6 +656,11 @@ body.flow-pending {
   font-weight: 600;
   color: #f5f7fa;
   word-break: break-all;
+}
+
+#meta-plan.pending-meta-value,
+#meta-value.pending-meta-value {
+  font-size: 0.9rem;
 }
 
 #meta-id.pending-meta-value {
@@ -777,7 +782,7 @@ body.flow-pending {
   }
 
   .pending-meta-label {
-    font-size: 0.74rem;
+    font-size: 0.68rem;
   }
 
   .pending-meta {
