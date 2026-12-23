@@ -567,17 +567,20 @@
   .process-card:hover{ border-color:rgba(0,183,255,.4); transform:translateY(-3px); }
   .process-card-head{
     display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    gap:.75rem;
+    align-items:baseline;
+    justify-content:flex-start;
+    gap:.4rem;
     margin-bottom:.7rem;
   }
   .process-card-n{
-    font-family:var(--font-display); font-size:1.65rem; font-weight:600; line-height:1;
+    font-family:var(--font-display); font-size:1.45rem; font-weight:600; line-height:1;
     color:rgba(0,183,255,.55);
     -webkit-text-stroke:1px rgba(0,183,255,.65);
     flex:0 0 auto;
     transition:color .35s, -webkit-text-stroke .35s;
+  }
+  @media (min-width:1080px){
+    .process-card{ padding-left:1.1rem; padding-right:1.1rem; }
   }
   .process-card:hover .process-card-n{
     color:var(--accent);
@@ -592,7 +595,16 @@
     min-height:2.5em;
   }
   .process-card p{ margin:0; font-size:.9rem; color:var(--muted-on-ink); line-height:1.65; }
-  .process-card:nth-child(3) p,
+  .process-card:nth-child(2) p,
+  .process-card:nth-child(3) p{
+    text-align:justify;
+    text-justify:inter-word;
+    text-wrap:pretty;
+    hyphens:none;
+    -webkit-hyphens:none;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
   .process-card:nth-child(4) p{
     text-align:left;
     text-wrap:pretty;
