@@ -246,6 +246,7 @@
     .founder-kicker{
       font-size:1.05rem;
       font-weight:700;
+      color:#0077B3;
     }
     .founder-role{
       text-align:center;
@@ -253,11 +254,13 @@
     .founder-name{
       margin:0.95rem auto 0;
       text-align:center;
+      font-size:clamp(2.45rem,4.6vw,3.55rem);
+      letter-spacing:0.015em;
     }
     .founder-quote{
       margin:0 auto;
       text-align:center;
-      font-size:clamp(1.5rem,2.75vw,2.05rem);
+      font-size:clamp(1.4rem,2.5vw,1.88rem);
     }
   }
   .founder-quote-a,
@@ -265,6 +268,10 @@
   .founder-quote-a{ color:var(--paper); }
   .founder-quote-b{ color:var(--accent); margin-top:.12em; }
   .founder-quote em{ font-style:normal; color:var(--accent); }
+  @media (min-width:980px){
+    .founder-quote-b,
+    .founder-quote em{ color:#0077B3; }
+  }
   .founder-body{
     margin:0; font-size:.96rem; color:var(--muted-on-ink);
     max-width:52ch; line-height:1.75;
@@ -285,6 +292,13 @@
     display:inline-block; margin-bottom:.65rem;
     font-family:var(--font-mono); font-size:.62rem; letter-spacing:.14em;
     text-transform:uppercase; color:var(--accent);
+  }
+  @media (min-width:980px){
+    .founder-note-label{
+      font-size:.88rem;
+      font-weight:700;
+      letter-spacing:.1em;
+    }
   }
   .founder-note p{
     margin:0; font-size:.95rem; color:rgba(245,247,250,.92); line-height:1.65; max-width:48ch;
@@ -325,6 +339,11 @@
     background:rgba(0,183,255,.12);
     box-shadow:0 0 16px rgba(0,183,255,.18);
   }
+  @media (min-width:980px){
+    .founder-tags span{
+      font-weight:700;
+    }
+  }
 
   /* Full HD 1920×1080: a foto 4:5 crescia demais e o texto ficava estreito */
   @media (min-width: 1700px) and (max-width: 1920px) {
@@ -361,13 +380,14 @@
       padding: 1.9rem 2.35rem 1.75rem;
     }
     #fundador .founder-name{
-      font-size: clamp(2.35rem, 2.5vw, 2.85rem);
+      font-size: clamp(2.65rem, 2.8vw, 3.2rem);
+      letter-spacing: 0.015em;
     }
     #fundador .founder-name::after{
       width:100%;
     }
     #fundador .founder-quote{
-      font-size: clamp(1.55rem, 1.9vw, 2.05rem);
+      font-size: clamp(1.45rem, 1.75vw, 1.88rem);
       line-height: 1.42;
       max-width: 42ch;
     }
