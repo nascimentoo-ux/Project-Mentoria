@@ -323,11 +323,42 @@
     }
   }
   .founder-tags span{
+    position:relative;
+    isolation:isolate;
     display:inline-flex; align-items:center;
     font-family:var(--font-mono); font-size:.64rem; letter-spacing:.07em; text-transform:uppercase;
     border:1px solid var(--line-on-ink); padding:.48rem .8rem; color:var(--muted-on-ink);
     background:rgba(7,9,13,.35);
+    border-radius:8px;
+    --fit-border-angle:0deg;
     transition:border-color .3s, color .3s, background .3s, box-shadow .3s;
+  }
+  .founder-tags span::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    z-index:-1;
+    padding:2px;
+    pointer-events:none;
+    background:conic-gradient(
+      from var(--fit-border-angle),
+      transparent 0%,
+      rgba(0,183,255,.15) 6%,
+      rgba(0,183,255,.85) 12%,
+      rgba(0,183,255,.55) 18%,
+      transparent 28%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+    animation:fitBorderAngle 5s linear infinite;
   }
   .founder-tags span.is-accent{
     color:var(--accent);
@@ -342,6 +373,11 @@
   @media (min-width:980px){
     .founder-tags span{
       font-weight:700;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .founder-tags span::before{
+      animation:none;
     }
   }
 
