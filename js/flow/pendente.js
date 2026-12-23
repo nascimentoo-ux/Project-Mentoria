@@ -7,9 +7,9 @@ import {
 import {
   PENDING_WAIT_MS,
   pendingRemainingMs,
-  formatCountdown,
   statusToPath,
 } from '../../shared/payment.js';
+import { CONFIG } from '../config.js';
 
 const { orderId, token } = orderParams();
 const titleEl = document.getElementById('flow-title');
@@ -20,9 +20,12 @@ const idEl = document.getElementById('meta-id');
 const countdownEl = document.getElementById('countdown');
 const ringProgress = document.getElementById('ring-progress');
 const verifyBtn = document.getElementById('btn-verify');
+const supportBtn = document.getElementById('btn-support');
 const errEl = document.getElementById('flow-error');
 
 const CIRC = 2 * Math.PI * 62; // r=62
+const URGENT_MS = 10 * 60 * 1000;
+const ringWrap = document.querySelector('.pending-ring');
 
 function showError(msg) {
   if (!errEl) return;
@@ -30,24 +33,48 @@ function showError(msg) {
   errEl.classList.remove('flow-hidden');
 }
 
+function pendingPlanLabel(order) {
+  const raw = String(order.planName || order.planId || '');
+  const days = raw.match(/(\d+)\s*dias/i);
+  if (days?.[1] === '540') return 'Acompanhamento anual 540 dias';
+  if (days) return `Acompanhamento ${days[1]} dias`;
+  return raw || '—';
+}
+
+function formatWait(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
 function fillMeta(order) {
-  if (planEl) planEl.textContent = order.planName || order.planId || '—';
+  if (planEl) planEl.textContent = pendingPlanLabel(order);
   if (valueEl) valueEl.textContent = formatMoney(order.amountCents);
-  if (idEl) {
-    const short = String(order.id || '').replace(/^ord_/, '');
-    idEl.textContent = short.slice(0, 10) || order.id;
+  if (idEl) idEl.textContent = order.id || '—';
+  if (supportBtn && order.id) {
+    const msg = `Olá! Preciso de ajuda com o pagamento do pedido ${order.id}.`;
+    supportBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   }
 }
 
 function updateCountdown(order, now = Date.now()) {
   const remain = pendingRemainingMs(order.createdAt, now);
-  if (countdownEl) countdownEl.textContent = formatCountdown(remain);
+  if (countdownEl) countdownEl.textContent = formatWait(remain);
   if (ringProgress) {
     const pct = Math.min(1, remain / PENDING_WAIT_MS);
     ringProgress.style.strokeDasharray = String(CIRC);
     ringProgress.style.strokeDashoffset = String(CIRC * (1 - pct));
   }
+  ringWrap?.classList.toggle('is-urgent', remain > 0 && remain <= URGENT_MS);
   return remain;
+}
+
+function syncClock() {
+  if (!latestOrder) return;
+  const remain = updateCountdown(latestOrder);
+  if (remain <= 0) verify({ silent: true });
 }
 
 function redirectFor(order) {
@@ -96,10 +123,21 @@ verifyBtn?.addEventListener('click', (e) => {
   verify({ silent: false });
 });
 
+function resumeFromBackground() {
+  syncClock();
+  verify({ silent: true });
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') resumeFromBackground();
+});
+window.addEventListener('pageshow', resumeFromBackground);
+window.addEventListener('focus', resumeFromBackground);
+
 if (titleEl) titleEl.textContent = 'Aguardando pagamento';
 if (ledeEl) {
-  ledeEl.textContent =
-    'Estamos confirmando seu pagamento na plataforma. Você pode voltar aqui a qualquer momento.';
+  ledeEl.innerHTML =
+    'Estamos confirmando sua compra na<br>plataforma externa. Esta página atualiza<br>sozinha, assim que o pagamento cair,<br>liberamos o próximo passo.';
 }
 
 verify().then(startTimers);

@@ -472,3 +472,481 @@ body.flow-body {
     font-size: 0.9rem;
   }
 }
+
+/* Aguardando pagamento — visual do print (card único, timer, meta empilhada) */
+body.flow-pending {
+  background: #05070b;
+}
+
+.pending-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pending-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  display: block;
+}
+
+.pending-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 7, 11, 0.62) 0%, rgba(5, 7, 11, 0.74) 48%, rgba(5, 7, 11, 0.82) 100%);
+}
+
+.pending-shell {
+  position: relative;
+  z-index: 1;
+  padding: 0.85rem 0.7rem 1.4rem;
+  justify-content: center;
+}
+
+.pending-card {
+  width: min(430px, 100%);
+  padding: 1.15rem 1.15rem 1.2rem;
+  border-radius: 28px;
+  background: rgba(8, 12, 18, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(90, 190, 230, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(0, 183, 255, 0.05),
+    0 0 28px rgba(0, 140, 190, 0.12),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+  gap: 0.72rem;
+  text-align: center;
+}
+
+.pending-card::before {
+  display: none;
+}
+
+.pending-brand {
+  margin: 0.15rem 0 0.15rem;
+  gap: 0.62rem;
+}
+
+.pending-brand .flow-brand-logo {
+  width: 42px;
+  height: 42px;
+}
+
+.pending-brand .flow-brand-name {
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.pending-brand .flow-brand-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: rgba(245, 247, 250, 0.78);
+}
+
+.pending-ring {
+  width: 156px;
+  height: 156px;
+  margin: 0.2rem 0 0.15rem;
+}
+
+.pending-ring .flow-ring {
+  width: 156px;
+  height: 156px;
+}
+
+.pending-ring .flow-ring-track {
+  stroke: rgba(18, 70, 96, 0.85);
+  stroke-width: 6.5;
+}
+
+.pending-ring .flow-ring-progress {
+  stroke-width: 6.5;
+}
+
+.pending-clock {
+  width: 15px;
+  height: 15px;
+  color: rgba(245, 247, 250, 0.72);
+  margin-bottom: 0.18rem;
+}
+
+.pending-ring .flow-countdown {
+  font-size: 1.42rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.pending-ring .flow-countdown-label {
+  margin-top: 0.28rem;
+  font-size: 0.48rem;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  color: rgba(186, 196, 208, 0.88);
+  text-transform: uppercase;
+}
+
+.pending-ring.is-urgent .flow-countdown,
+.pending-ring.is-urgent .pending-clock,
+.pending-ring.is-urgent .flow-countdown-label {
+  color: #ff5c5c;
+}
+
+.pending-ring.is-urgent .flow-ring-progress {
+  stroke: #ff4d4d;
+}
+
+.pending-ring.is-urgent .flow-ring-track {
+  stroke: rgba(255, 80, 80, 0.28);
+}
+
+.pending-card .flow-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.pending-card .flow-lede {
+  max-width: 19.5rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: rgba(168, 178, 190, 0.95);
+}
+
+.pending-meta {
+  width: 100%;
+  margin-top: 0.35rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pending-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.72rem 0.9rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.pending-meta-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6ad8ff;
+}
+
+.pending-meta-value {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #f5f7fa;
+  word-break: break-all;
+}
+
+#meta-plan.pending-meta-value,
+#meta-value.pending-meta-value {
+  font-size: 0.9rem;
+}
+
+#meta-id.pending-meta-value {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.pending-actions {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.62rem;
+  margin-top: 0.35rem;
+}
+
+.pending-actions .flow-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pending-actions .flow-btn-primary {
+  background: #12b4f0;
+  color: #041018;
+  box-shadow: 0 8px 22px rgba(18, 180, 240, 0.28);
+}
+
+.pending-actions .flow-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f5f7fa;
+}
+
+.pending-note {
+  margin: 0.15rem 0 0;
+  max-width: 22rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgba(150, 160, 172, 0.9);
+}
+
+@media (max-width: 719px) {
+  body.flow-pending {
+    min-height: 100dvh;
+  }
+
+  .pending-shell {
+    min-height: 100dvh;
+    height: 100dvh;
+    padding:
+      max(10px, env(safe-area-inset-top, 0px))
+      12px
+      max(10px, env(safe-area-inset-bottom, 0px));
+    justify-content: stretch;
+  }
+
+  .pending-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.95rem 0.95rem 0.9rem;
+  }
+
+  .pending-card > * {
+    flex-shrink: 0;
+  }
+
+  .pending-meta {
+    margin-top: 0.1rem;
+    gap: 0.45rem;
+  }
+
+  .pending-actions {
+    margin-top: 0.1rem;
+  }
+}
+
+@media (max-width: 719px) and (max-height: 760px) {
+  .pending-card {
+    padding: 0.7rem 0.8rem 0.65rem;
+    gap: 0.28rem;
+  }
+
+  .pending-ring,
+  .pending-ring .flow-ring {
+    width: 118px;
+    height: 118px;
+  }
+
+  .pending-ring .flow-countdown {
+    font-size: 1.12rem;
+  }
+
+  .pending-ring .flow-countdown-label {
+    margin-top: 0.12rem;
+    font-size: 0.4rem;
+    letter-spacing: 0.08em;
+  }
+
+  .pending-clock {
+    width: 12px;
+    height: 12px;
+    margin-bottom: 0.08rem;
+  }
+
+  .pending-card .flow-title {
+    font-size: 1.28rem;
+  }
+
+  .pending-card .flow-lede {
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+
+  .pending-meta-label {
+    font-size: 0.68rem;
+  }
+
+  .pending-meta {
+    gap: 0.32rem;
+  }
+
+  .pending-meta-row {
+    padding: 0.42rem 0.72rem 0.4rem;
+  }
+
+  .pending-actions {
+    gap: 0.4rem;
+  }
+
+  .pending-actions .flow-btn {
+    min-height: 40px;
+    padding: 0.58rem 0.9rem;
+  }
+
+  .pending-note {
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 719px) and (max-height: 640px) {
+  .pending-ring,
+  .pending-ring .flow-ring {
+    width: 104px;
+    height: 104px;
+  }
+
+  .pending-brand .flow-brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pending-card .flow-title {
+    font-size: 1.18rem;
+  }
+}
+
+@media (max-width: 719px) and (max-height: 600px) {
+  .pending-card {
+    padding-top: 0.55rem;
+    padding-bottom: 0.35rem;
+    gap: 0.2rem;
+  }
+
+  .pending-card .flow-lede {
+    font-size: 0.74rem;
+    line-height: 1.28;
+  }
+
+  .pending-note {
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 359px) {
+  .pending-meta-value {
+    font-size: 0.84rem;
+  }
+
+  #meta-plan.pending-meta-value {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  #meta-id.pending-meta-value {
+    font-size: 0.72rem;
+  }
+}
+
+/* Celulares grandes, tipo iPhone 16 Pro Max. iPhone 14 (390px) fica como está. */
+@media (max-width: 719px) and (min-width: 420px) and (min-height: 900px) {
+  .pending-card {
+    padding: 1.15rem 1.15rem 1.05rem;
+    gap: 0.55rem;
+  }
+
+  .pending-brand .flow-brand-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .pending-brand .flow-brand-name {
+    font-size: 1.16rem;
+  }
+
+  .pending-brand .flow-brand-sub {
+    font-size: 0.7rem;
+  }
+
+  .pending-ring,
+  .pending-ring .flow-ring {
+    width: 184px;
+    height: 184px;
+  }
+
+  .pending-clock {
+    width: 17px;
+    height: 17px;
+  }
+
+  .pending-ring .flow-countdown {
+    font-size: 1.68rem;
+  }
+
+  .pending-ring .flow-countdown-label {
+    font-size: 0.54rem;
+  }
+
+  .pending-card .flow-title {
+    font-size: 1.82rem;
+  }
+
+  .pending-card .flow-lede {
+    max-width: 22rem;
+    font-size: 0.98rem;
+    line-height: 1.42;
+  }
+
+  .pending-meta {
+    gap: 0.58rem;
+  }
+
+  .pending-meta-row {
+    padding: 0.82rem 1rem 0.78rem;
+    border-radius: 18px;
+  }
+
+  .pending-meta-label {
+    font-size: 0.8rem;
+  }
+
+  #meta-plan.pending-meta-value,
+  #meta-value.pending-meta-value {
+    font-size: 1.02rem;
+  }
+
+  #meta-id.pending-meta-value {
+    font-size: 0.94rem;
+  }
+
+  .pending-actions .flow-btn {
+    min-height: 54px;
+    font-size: 0.9rem;
+  }
+
+  .pending-note {
+    max-width: 24rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .pending-shell {
+    min-height: 100dvh;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .pending-card {
+    width: min(460px, 100%);
+    padding: 1.4rem 1.45rem 1.35rem;
+  }
+}
