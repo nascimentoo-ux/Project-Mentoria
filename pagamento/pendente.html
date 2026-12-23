@@ -6,18 +6,18 @@
   <title>Aguardando pagamento — Elite40+</title>
   <link rel="stylesheet" href="/css/flow.css" />
 </head>
-<body class="flow-body">
-  <main class="flow-shell">
-    <a class="flow-brand" href="/index-v2.html">
-      <img class="flow-brand-logo" src="/assets/elite40-shield.png" alt="Elite40+" />
-      <div class="flow-brand-text">
-        <p class="flow-brand-name">Elite40+</p>
-        <p class="flow-brand-sub">Marcos Aurílio</p>
-      </div>
-    </a>
+<body class="flow-body flow-pending">
+  <main class="flow-shell pending-shell">
+    <section class="flow-card pending-card" aria-labelledby="flow-title">
+      <a class="flow-brand pending-brand" href="/index-v2.html">
+        <img class="flow-brand-logo" src="/assets/elite40-shield.png" alt="Elite40+" />
+        <div class="flow-brand-text">
+          <p class="flow-brand-name">Elite40+</p>
+          <p class="flow-brand-sub">Marcos Aurílio</p>
+        </div>
+      </a>
 
-    <section class="flow-card" aria-labelledby="flow-title">
-      <div class="flow-ring-wrap" style="position:relative">
+      <div class="flow-ring-wrap pending-ring">
         <svg class="flow-ring" viewBox="0 0 148 148" aria-hidden="true">
           <defs>
             <linearGradient id="flowRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -30,35 +30,40 @@
             stroke-dasharray="389.557" stroke-dashoffset="0" />
         </svg>
         <div class="flow-ring-center">
-          <div id="countdown" class="flow-countdown">60:00</div>
-          <div class="flow-countdown-label">restante</div>
+          <svg class="pending-clock" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M12 8.2v4.1l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div id="countdown" class="flow-countdown">01:00:00</div>
+          <div class="flow-countdown-label">Tempo<br />restante para<br />confirmação</div>
         </div>
       </div>
 
       <h1 id="flow-title" class="flow-title">Aguardando pagamento</h1>
       <p id="flow-lede" class="flow-lede">
-        Estamos confirmando seu pagamento na plataforma. Você pode voltar aqui a qualquer momento.
+        Estamos confirmando sua compra na plataforma externa. Esta página atualiza sozinha, assim que o pagamento cair, liberamos o próximo passo.
       </p>
 
-      <div class="flow-meta">
-        <div class="flow-meta-item">
-          <span class="flow-meta-label">Plano</span>
-          <span id="meta-plan" class="flow-meta-value">—</span>
+      <div class="pending-meta">
+        <div class="pending-meta-row">
+          <span class="pending-meta-label">Plano</span>
+          <span id="meta-plan" class="pending-meta-value">—</span>
         </div>
-        <div class="flow-meta-item">
-          <span class="flow-meta-label">Valor</span>
-          <span id="meta-value" class="flow-meta-value">—</span>
+        <div class="pending-meta-row">
+          <span class="pending-meta-label">Valor</span>
+          <span id="meta-value" class="pending-meta-value">—</span>
         </div>
-        <div class="flow-meta-item">
-          <span class="flow-meta-label">Pedido</span>
-          <span id="meta-id" class="flow-meta-value">—</span>
+        <div class="pending-meta-row">
+          <span class="pending-meta-label">Pedido</span>
+          <span id="meta-id" class="pending-meta-value">—</span>
         </div>
       </div>
 
-      <div class="flow-actions">
+      <div class="flow-actions pending-actions">
         <button type="button" id="btn-verify" class="flow-btn flow-btn-primary">Verificar novamente</button>
-        <a class="flow-btn flow-btn-ghost" href="/index-v2.html#planos">Voltar aos planos</a>
+        <a id="btn-support" class="flow-btn flow-btn-ghost" href="https://wa.me/5561999999999" target="_blank" rel="noopener">Falar com suporte</a>
       </div>
+      <p class="pending-note">A confirmação definitiva vem do nosso sistema, não apenas do retorno da plataforma de pagamento.</p>
       <p id="flow-error" class="flow-error-banner flow-hidden" role="alert"></p>
     </section>
   </main>
