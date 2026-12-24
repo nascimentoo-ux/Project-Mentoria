@@ -642,11 +642,6 @@
     max-width:100%;
     color:var(--accent);
   }
-  @media (min-width:980px){
-    .method-panel-copy .kicker{
-      font-size:.98rem;
-    }
-  }
   .method-panel-copy .kicker::before{
     content:"";
     flex:0 0 56px;
