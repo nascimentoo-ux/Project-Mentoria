@@ -755,6 +755,29 @@
     display:block;
     font-size:.8rem; color:var(--muted-on-ink); line-height:1.45;
   }
+  @media (min-width:980px){
+    .method-cycle{
+      height:auto;
+      align-self:start;
+    }
+    .method-cycle li{
+      height:90px;
+      justify-content:flex-start;
+      padding-top:19.8px;
+      padding-bottom:12px;
+      gap:0;
+    }
+    .method-cycle strong{
+      height:19px;
+      align-items:center;
+    }
+    .method-cycle-n{
+      font-size:1.38rem;
+    }
+    .method-cycle li > span:last-child{
+      margin-top:18.2px;
+    }
+  }
 
   /* ===== PARA QUEM — split interativo ===== */
   .fit-section{
