@@ -1016,6 +1016,74 @@
     }
   }
 
+  /* Desktop: títulos e "ou" em negrito, brilho vermelho no widget e X inteiro */
+  @media (min-width:980px){
+    .fit-col-badge,
+    .fit-divider-core{
+      font-weight:700;
+    }
+    .fit-col.no{
+      --fit-border-angle:0deg;
+    }
+    .fit-col.no::before{
+      inset:0;
+      border-radius:inherit;
+      padding:2px;
+      background:conic-gradient(
+        from var(--fit-border-angle),
+        transparent 0%,
+        rgba(255,72,72,.15) 6%,
+        rgba(255,72,72,.85) 12%,
+        rgba(255,72,72,.55) 18%,
+        transparent 28%,
+        transparent 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite:exclude;
+      animation:fitBorderAngle 5s linear infinite;
+    }
+    .fit-col.no::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background:
+        radial-gradient(ellipse 80% 55% at 80% 100%, rgba(255,72,72,.14), transparent 60%),
+        linear-gradient(135deg, rgba(255,72,72,.06), transparent 55%);
+    }
+    .fit-ico--no{
+      position:relative;
+    }
+    .fit-ico--no svg{
+      display:none;
+    }
+    .fit-ico--no::before,
+    .fit-ico--no::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:9px;
+      height:1.7px;
+      border-radius:1px;
+      background:#fff;
+    }
+    .fit-ico--no::before{ transform:translate(-50%,-50%) rotate(45deg); }
+    .fit-ico--no::after{ transform:translate(-50%,-50%) rotate(-45deg); }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    .fit-col.no::before{
+      animation:none !important;
+    }
+  }
+
   /* legado — mantém compat se restar .fit-grid em algum lugar */
   .fit-grid{
     display:grid; grid-template-columns:1fr; gap:1rem; margin-top:2.8rem;
