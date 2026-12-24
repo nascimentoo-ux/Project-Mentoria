@@ -274,7 +274,7 @@
     .founder-kicker{
       font-size:1.05rem;
       font-weight:700;
-      color:#0090C8;
+      color:#00B7FF;
     }
     .founder-kicker::before,
     .founder-kicker::after{
@@ -290,7 +290,7 @@
     #final .final-panel .kicker{
       font-size:1.05rem;
       font-weight:700;
-      color:#0090C8;
+      color:#00B7FF;
     }
     .founder-role{
       text-align:center;
