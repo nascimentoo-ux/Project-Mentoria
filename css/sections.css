@@ -1023,8 +1023,36 @@
     #para-quem .h-section .end-dot{
       display:none;
     }
-    #para-quem .fit-title-break{
+    #para-quem .h-section{
+      width:max-content;
+      max-width:none;
+    }
+    #para-quem .fit-title-line{
       display:block;
+      white-space:nowrap;
+    }
+    .fit-col.no::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background:radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255,72,72,.14), transparent 60%);
+      animation:fitColGlow 4s ease-in-out infinite alternate;
+    }
+    .fit-divider{
+      position:relative;
+    }
+    .fit-divider::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:7.5rem;
+      height:7.5rem;
+      transform:translate(-50%,-50%);
+      pointer-events:none;
+      background:radial-gradient(circle, rgba(255,72,72,.28) 0%, rgba(255,72,72,.1) 42%, transparent 70%);
     }
     .fit-tagline-base{ display:none; }
     .fit-tagline-desk{ display:inline; }
@@ -1033,6 +1061,10 @@
       font-weight:700;
       -webkit-text-stroke:.55px currentColor;
       paint-order:stroke fill;
+    }
+    .fit-divider-core{
+      box-shadow:0 0 22px rgba(255,72,72,.42);
+      animation-name:fitDividerPulseRed;
     }
     .fit-col.no{
       --fit-border-angle:0deg;
@@ -1063,9 +1095,6 @@
       mask-composite:exclude;
       animation:fitBorderAngle 5s linear infinite;
     }
-    .fit-col.no::after{
-      content:none;
-    }
     .fit-ico--no{
       position:relative;
     }
@@ -1086,8 +1115,14 @@
     .fit-ico--no::before{ transform:translate(-50%,-50%) rotate(45deg); }
     .fit-ico--no::after{ transform:translate(-50%,-50%) rotate(-45deg); }
   }
+  @keyframes fitDividerPulseRed{
+    0%, 100%{ transform:scale(1); box-shadow:0 0 14px rgba(255,72,72,.32); }
+    50%{ transform:scale(1.06); box-shadow:0 0 28px rgba(255,72,72,.6); }
+  }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
-    .fit-col.no::before{
+    .fit-col.no::before,
+    .fit-col.no::after,
+    .fit-divider-core{
       animation:none !important;
     }
   }
