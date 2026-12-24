@@ -569,22 +569,22 @@
     display:flex;
     align-items:baseline;
     justify-content:flex-start;
-    gap:.4rem;
+    gap:.7rem;
     margin-bottom:.7rem;
   }
   .process-card-n{
     font-family:var(--font-display); font-size:1.45rem; font-weight:600; line-height:1;
-    color:rgba(0,183,255,.55);
-    -webkit-text-stroke:1px rgba(0,183,255,.65);
+    color:var(--accent);
+    -webkit-text-stroke:1px var(--accent);
     flex:0 0 auto;
     transition:color .35s, -webkit-text-stroke .35s;
   }
   @media (min-width:1080px){
-    .process-card{ padding-left:1.1rem; padding-right:1.1rem; }
+    .process-card{ padding-left:.95rem; padding-right:.95rem; }
   }
   .process-card:hover .process-card-n{
-    color:var(--accent);
-    -webkit-text-stroke:1px var(--accent);
+    color:#4fd0ff;
+    -webkit-text-stroke:1px #4fd0ff;
   }
   .process-card-tag{ display:none; }
   .process-card h3{
