@@ -312,10 +312,6 @@
   .founder-quote-a{ color:var(--paper); }
   .founder-quote-b{ color:var(--accent); margin-top:.12em; }
   .founder-quote em{ font-style:normal; color:var(--accent); }
-  @media (min-width:980px){
-    .founder-quote-b,
-    .founder-quote em{ color:#0077B3; }
-  }
   .founder-body{
     margin:0; font-size:.96rem; color:var(--muted-on-ink);
     max-width:52ch; line-height:1.75;
