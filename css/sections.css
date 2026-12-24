@@ -317,9 +317,8 @@
     .founder-quote em{
       color:#0098DC;
       text-shadow:
-        0 0 8px rgba(0,152,220,.72),
-        0 0 18px rgba(0,152,220,.38),
-        0 0 32px rgba(0,152,220,.2);
+        0 0 6px rgba(0,152,220,.52),
+        0 0 14px rgba(0,152,220,.28);
     }
   }
   .founder-body{
