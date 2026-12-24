@@ -769,10 +769,7 @@
     }
     .method-cycle strong{
       height:19px;
-      align-items:center;
-    }
-    .method-cycle-n{
-      font-size:1.38rem;
+      align-items:baseline;
     }
     .method-cycle li > span:last-child{
       margin-top:18.2px;
