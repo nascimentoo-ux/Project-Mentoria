@@ -117,15 +117,15 @@
     display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.1rem; padding:0; list-style:none;
   }
   .hero-chips li{
-    display:flex; align-items:center; gap:.45rem;
-    font-size:.72rem; color:rgba(245,247,250,.8);
+    display:flex; align-items:center; gap:.55rem;
+    font-size:.9rem; color:rgba(245,247,250,.8);
     border:1px solid rgba(245,247,250,.16); border-radius:999px;
-    padding:.42rem .85rem; background:rgba(245,247,250,.04);
+    padding:.56rem 1.08rem; background:rgba(245,247,250,.04);
     backdrop-filter:blur(6px);
     transition:border-color .3s var(--ease), background .3s var(--ease);
   }
   .hero-chips li:hover{ border-color:rgba(0,183,255,.5); background:rgba(0,183,255,.08); }
-  .hero-chips svg{ width:13px; height:13px; color:var(--accent); flex-shrink:0; }
+  .hero-chips svg{ width:16px; height:16px; color:var(--accent); flex-shrink:0; }
 
   /* trilha do método: liga o hero à seção Processo */
   .hero-method{
@@ -169,8 +169,9 @@
     .hero-method li:nth-child(2n)::after{ display:none; }
   }
   .hero-method .step-n{
-    display:block; font-family:var(--font-mono); font-size:.62rem; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--accent); margin-bottom:.28rem;
+    display:block; font-family:var(--font-mono); font-size:.86rem; letter-spacing:.12em;
+    font-weight:600;
+    text-transform:uppercase; color:var(--accent); margin-bottom:.32rem;
     text-shadow:0 0 14px rgba(0,183,255,.35);
   }
   .hero-method .step-t{
@@ -224,29 +225,29 @@
   }
 
   html.anim-ready .hero-method li::before{
-    animation:methodDotOn .55s var(--ease-out) forwards;
+    animation:methodDotOn 1s var(--ease-out) forwards;
   }
   html.anim-ready .hero-method li::after{
-    animation:methodLineOn .9s var(--ease-out) forwards;
+    animation:methodLineOn 1.6s var(--ease-out) forwards;
   }
   html.anim-ready .hero-method li .step-n{
-    animation:methodNumOn .55s var(--ease-out) forwards;
+    animation:methodNumOn 1s var(--ease-out) forwards;
   }
-  /* timeline do hero enxuta — termina antes do 1º scroll típico */
-  html.anim-ready .hero-method li:nth-child(1)::before{ animation-delay:.75s; }
-  html.anim-ready .hero-method li:nth-child(1) .step-n{ animation-delay:.75s; }
-  html.anim-ready .hero-method li:nth-child(1)::after{ animation-delay:1s; }
+  /* timeline 01→04: mais lenta pra dar tempo de ver cada passo */
+  html.anim-ready .hero-method li:nth-child(1)::before{ animation-delay:1.3s; }
+  html.anim-ready .hero-method li:nth-child(1) .step-n{ animation-delay:1.3s; }
+  html.anim-ready .hero-method li:nth-child(1)::after{ animation-delay:1.7s; }
 
-  html.anim-ready .hero-method li:nth-child(2)::before{ animation-delay:1.15s; }
-  html.anim-ready .hero-method li:nth-child(2) .step-n{ animation-delay:1.15s; }
-  html.anim-ready .hero-method li:nth-child(2)::after{ animation-delay:1.4s; }
+  html.anim-ready .hero-method li:nth-child(2)::before{ animation-delay:2.2s; }
+  html.anim-ready .hero-method li:nth-child(2) .step-n{ animation-delay:2.2s; }
+  html.anim-ready .hero-method li:nth-child(2)::after{ animation-delay:2.7s; }
 
-  html.anim-ready .hero-method li:nth-child(3)::before{ animation-delay:1.55s; }
-  html.anim-ready .hero-method li:nth-child(3) .step-n{ animation-delay:1.55s; }
-  html.anim-ready .hero-method li:nth-child(3)::after{ animation-delay:1.8s; }
+  html.anim-ready .hero-method li:nth-child(3)::before{ animation-delay:3.2s; }
+  html.anim-ready .hero-method li:nth-child(3) .step-n{ animation-delay:3.2s; }
+  html.anim-ready .hero-method li:nth-child(3)::after{ animation-delay:3.7s; }
 
-  html.anim-ready .hero-method li:nth-child(4)::before{ animation-delay:1.95s; }
-  html.anim-ready .hero-method li:nth-child(4) .step-n{ animation-delay:1.95s; }
+  html.anim-ready .hero-method li:nth-child(4)::before{ animation-delay:4.2s; }
+  html.anim-ready .hero-method li:nth-child(4) .step-n{ animation-delay:4.2s; }
 
   @media (prefers-reduced-motion: reduce){
     html.js-anim .hero-method li::before,
@@ -355,13 +356,13 @@
   .hero-photo-frame{ position:relative; width:100%; height:100%; overflow:hidden; }
   .hero-photo-frame img{
     width:100%; height:100%; object-fit:cover; object-position:52% 18%;
-    filter:saturate(.98) contrast(1.03);
-    animation:heroZoom 22s var(--ease) forwards;
+    /* sem filter animado — filter+scale no scroll compete com reveals */
+    animation:heroZoom 8s var(--ease) forwards;
     -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
     mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
   }
   @keyframes heroZoom{
-    from{ transform:scale(1.07); }
+    from{ transform:scale(1.04); }
     to{ transform:scale(1); }
   }
   /* no mobile a foto vira fundo, então precisa de véu forte para o texto ler */

@@ -114,6 +114,7 @@
 
   .method-panel-copy .h-card {
     text-align: center;
+    align-items: center;
     margin-inline: auto;
   }
 
@@ -281,17 +282,30 @@
 
 @media (max-width: 379px) {
   .brand {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     gap: 0.2rem;
+    min-width: 0;
+    max-width: calc(100vw - 5.5rem);
   }
 
+  .brand > span {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* mantém subtítulo legível — tipografia um pouco mais compacta */
   .brand small {
-    display: none;
+    display: block;
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .brand img {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -371,10 +385,14 @@
     order: 1;
     width: 100%;
     padding-top: 1.35rem;
-    /* espaço para o CTA fixo no rodapé */
-    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+    /* espaço para o CTA fixo no rodapé (não cobrir “Ver o processo”) */
+    padding-bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
     background:
       linear-gradient(180deg, #07090D 0%, #0A1018 100%);
+  }
+
+  .hero-cta-row .btn-line-ink {
+    margin-bottom: 0.35rem;
   }
 
   .hero-stack {
@@ -393,18 +411,23 @@
   .hero-lede {
     margin-inline: auto;
     text-align: center;
-    max-width: min(40ch, 92%);
+    max-width: min(40ch, 100%);
+    width: 100%;
     padding-inline: 0.2rem;
     box-sizing: border-box;
     line-height: 1.55;
   }
 
   .h-hero {
-    max-width: 92%;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
   }
 
   .h-hero .hero-line {
     text-align: center;
+    max-width: 100%;
   }
 
   .hero-cta-row {
@@ -412,7 +435,9 @@
     align-items: center;
     gap: 0.65rem;
     width: 100%;
+    max-width: 100%;
     margin-top: 0.15rem;
+    box-sizing: border-box;
   }
 
   /* esconde o CTA do fluxo do hero; usa o float no canto */
@@ -430,15 +455,15 @@
     z-index: 95;
     width: auto;
     max-width: none;
-    min-height: 52px;
-    padding: 0.95rem 1.15rem;
-    font-size: 0.82rem;
+    min-height: 48px;
+    padding: 0.85rem 1rem;
+    font-size: clamp(0.68rem, 2.8vw, 0.8rem);
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     color: #071018;
     justify-content: center;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.4rem;
     border-radius: 999px;
     margin: 0;
     overflow: hidden;
@@ -447,6 +472,7 @@
     backface-visibility: hidden;
     -webkit-font-smoothing: antialiased;
     text-rendering: geometricPrecision;
+    white-space: nowrap;
     /* sem filter/brightness no botão inteiro — isso fazia o texto “tremer” */
     filter: none !important;
     animation: heroCtaGlow 2.2s ease-in-out infinite;
@@ -482,6 +508,7 @@
     line-height: 1;
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
   }
 
   #cta-float .cta-float-ico {
@@ -558,19 +585,20 @@
     50% { transform: scale(1.1); }
   }
 
-  /* chips: 2+1, tipografia mais limpa e legível */
+  /* chips: 2+1 — colunas fluidas (evita overflow em 320px) */
   .hero-chips {
     display: grid;
-    grid-template-columns: repeat(2, max-content);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: center;
-    justify-items: center;
+    justify-items: stretch;
     align-items: center;
     gap: 0.55rem 0.65rem;
     margin-top: 0.35rem;
     width: 100%;
     max-width: 100%;
-    overflow: visible;
-    padding-inline: 2px;
+    overflow: hidden;
+    padding-inline: 0;
+    box-sizing: border-box;
   }
 
   .hero-chips li {
@@ -578,17 +606,17 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    width: max-content;
+    width: 100%;
     max-width: 100%;
     text-align: center;
     font-family: var(--font-body);
-    font-size: 0.84rem;
+    font-size: 0.98rem;
     font-weight: 600;
     letter-spacing: 0.01em;
     line-height: 1.25;
     color: #f5f7fa;
     -webkit-font-smoothing: antialiased;
-    padding: 0.62rem 1.15rem;
+    padding: 0.74rem 0.78rem;
     white-space: nowrap;
     border-radius: 999px;
     border: 1px solid rgba(0, 183, 255, 0.48);
@@ -597,18 +625,21 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-sizing: border-box;
-    overflow: visible;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hero-chips li:nth-child(3) {
     grid-column: 1 / -1;
     justify-self: center;
-    width: max-content;
+    width: auto;
+    max-width: 100%;
+    padding-inline: 1.15rem;
   }
 
   .hero-chips svg {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
     color: var(--accent);
     opacity: 1;
     flex-shrink: 0;
@@ -624,6 +655,7 @@
     padding-top: 2.35rem;
     width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
     text-align: center;
     border-top: none;
     box-shadow: none;
@@ -665,12 +697,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    margin: 0 0 0.35rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: 0 0 0.4rem;
     border-radius: 50%;
     font-family: var(--font-mono);
-    font-size: 0.64rem;
+    font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: #071018;
@@ -707,13 +739,13 @@
   }
 
   html.anim-ready .hero-method li {
-    animation: enterUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: enterUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  html.anim-ready .hero-method li:nth-child(1) { animation-delay: 0.55s; }
-  html.anim-ready .hero-method li:nth-child(2) { animation-delay: 0.65s; }
-  html.anim-ready .hero-method li:nth-child(3) { animation-delay: 0.75s; }
-  html.anim-ready .hero-method li:nth-child(4) { animation-delay: 0.85s; }
+  html.anim-ready .hero-method li:nth-child(1) { animation-delay: 1.0s; }
+  html.anim-ready .hero-method li:nth-child(2) { animation-delay: 1.35s; }
+  html.anim-ready .hero-method li:nth-child(3) { animation-delay: 1.7s; }
+  html.anim-ready .hero-method li:nth-child(4) { animation-delay: 2.05s; }
 
   .hero-method .step-t {
     font-size: 0.86rem;
@@ -746,8 +778,9 @@
     margin-inline: auto;
     padding: 0.72rem 0.9rem;
     text-align: center;
-    font-size: 0.58rem;
-    letter-spacing: 0.06em;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    overflow: hidden;
   }
 
   .hero-status-txt {
@@ -808,7 +841,12 @@
   .hero-lede {
     font-size: 0.9rem;
     line-height: 1.55;
-    max-width: min(38ch, 92%);
+    max-width: min(38ch, 100%);
+  }
+
+  .hero-chips li {
+    font-size: 0.88rem;
+    padding: 0.64rem 0.55rem;
   }
 
   .hero-badge {
@@ -823,16 +861,16 @@
 
   /* mantém legibilidade em telas bem estreitas */
   .hero-chips li {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    padding: 0.58rem 1rem;
-    gap: 0.4rem;
+    padding: 0.66rem 0.7rem;
+    gap: 0.42rem;
     color: #f5f7fa;
   }
 
   .hero-chips svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 
   .hero-cta-row .btn-line-ink {
@@ -921,6 +959,17 @@
     text-align: center;
   }
 
+  #fundador .founder-role {
+    letter-spacing: 0.08em;
+    font-size: 0.64rem;
+    max-width: 100%;
+    text-wrap: balance;
+  }
+
+  #fundador .founder-note-label {
+    font-size: 0.68rem;
+  }
+
   #fundador .founder-quote {
     text-align: center;
     max-width: 100%;
@@ -928,6 +977,12 @@
     font-size: clamp(1.1rem, 4.6vw, 1.35rem);
     line-height: 1.4;
     margin-inline: auto;
+    text-wrap: pretty;
+  }
+
+  #fundador .founder-tags span {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
   }
 
   #fundador .founder-body {
@@ -1000,7 +1055,7 @@
   }
 
   .founder-photo img {
-    object-position: 50% 6%;
+    object-position: 50% 12%;
   }
 }
 
@@ -1041,8 +1096,7 @@
     text-align: center;
   }
 
-  #fundador .founder-body,
-  .method-panel-copy p {
+  #fundador .founder-body {
     text-align: justify;
     text-justify: inter-word;
     text-wrap: pretty;
@@ -1050,6 +1104,14 @@
     -webkit-hyphens: none;
     overflow-wrap: normal;
     word-break: normal;
+  }
+
+  .method-panel-copy p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    max-width: 100%;
   }
 
   .founder-tags {
@@ -1096,7 +1158,9 @@
   }
 
   .fit-item {
-    padding: 0.65rem 0.75rem;
+    padding: 0.4rem 0;
+    background: transparent;
+    border: none;
   }
 
   .fit-txt {
@@ -1205,10 +1269,43 @@
   }
 }
 
+@media (max-width: 389px) {
+  .hero-chips li {
+    font-size: 0.84rem;
+    padding: 0.62rem 0.38rem;
+    gap: 0.32rem;
+  }
+
+  .hero-chips svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 339px) {
+  .hero-chips li {
+    font-size: 0.78rem;
+    padding: 0.58rem 0.28rem;
+    gap: 0.28rem;
+  }
+}
+
 /* ---- CTA final + CTA fixo do hero ---- */
 @media (max-width: 899px) {
   #main {
-    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  #planos .plans-deck {
+    padding-bottom: 0.5rem;
+  }
+
+  #planos .plan-cell .btn {
+    margin-bottom: 0.15rem;
   }
 
   .final-panel {

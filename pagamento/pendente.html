@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aguardando pagamento — Elite40+</title>
+  <link rel="stylesheet" href="/css/flow.css" />
+</head>
+<body class="flow-body flow-pending">
+  <div class="pending-bg" aria-hidden="true">
+    <img src="/assets/trainer-hero.jpg" alt="" />
+  </div>
+  <main class="flow-shell pending-shell">
+    <section class="flow-card pending-card" aria-labelledby="flow-title">
+      <a class="flow-brand pending-brand" href="/index-v2.html">
+        <img class="flow-brand-logo" src="/assets/elite40-shield.png" alt="Elite40+" />
+        <div class="flow-brand-text">
+          <p class="flow-brand-name">Elite40+</p>
+          <p class="flow-brand-sub">Marcos Aurílio</p>
+        </div>
+      </a>
+
+      <div class="flow-ring-wrap pending-ring">
+        <svg class="flow-ring" viewBox="0 0 148 148" aria-hidden="true">
+          <defs>
+            <linearGradient id="flowRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5DD0FF" />
+              <stop offset="100%" stop-color="#00B7FF" />
+            </linearGradient>
+          </defs>
+          <circle class="flow-ring-track" cx="74" cy="74" r="62" />
+          <circle id="ring-progress" class="flow-ring-progress" cx="74" cy="74" r="62"
+            stroke-dasharray="389.557" stroke-dashoffset="0" />
+        </svg>
+        <div class="flow-ring-center">
+          <svg class="pending-clock" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M12 8.2v4.1l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div id="countdown" class="flow-countdown">01:00:00</div>
+          <div class="flow-countdown-label">Tempo<br />restante para<br />confirmação</div>
+        </div>
+      </div>
+
+      <h1 id="flow-title" class="flow-title">Aguardando pagamento</h1>
+      <p id="flow-lede" class="flow-lede">
+        Estamos confirmando sua compra na<br />
+        plataforma externa. Esta página atualiza<br />
+        sozinha, assim que o pagamento cair,<br />
+        liberamos o próximo passo.
+      </p>
+
+      <div class="pending-meta">
+        <div class="pending-meta-row">
+          <span class="pending-meta-label">Plano</span>
+          <span id="meta-plan" class="pending-meta-value">—</span>
+        </div>
+        <div class="pending-meta-row">
+          <span class="pending-meta-label">Valor</span>
+          <span id="meta-value" class="pending-meta-value">—</span>
+        </div>
+        <div class="pending-meta-row">
+          <span class="pending-meta-label">Pedido</span>
+          <span id="meta-id" class="pending-meta-value">—</span>
+        </div>
+      </div>
+
+      <div class="flow-actions pending-actions">
+        <button type="button" id="btn-verify" class="flow-btn flow-btn-primary">Verificar novamente</button>
+        <a id="btn-support" class="flow-btn flow-btn-ghost" href="https://wa.me/5561999999999" target="_blank" rel="noopener">Falar com suporte</a>
+      </div>
+      <p class="pending-note">A confirmação definitiva vem do nosso sistema, não apenas do retorno da plataforma de pagamento.</p>
+      <p id="flow-error" class="flow-error-banner flow-hidden" role="alert"></p>
+    </section>
+  </main>
+  <script type="module" src="/js/flow/pendente.js"></script>
+</body>
+</html>

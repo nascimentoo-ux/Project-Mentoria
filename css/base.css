@@ -1,5 +1,6 @@
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth; scroll-padding-top:var(--hd-h); background:var(--ink);}
+  /* auto: smooth no html deixa o scroll “preso” com reveals/GPU ao descer */
+  html{scroll-behavior:auto; scroll-padding-top:var(--hd-h); background:var(--ink);}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     *{animation-duration:.001ms !important; transition-duration:.001ms !important;}

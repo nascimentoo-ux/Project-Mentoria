@@ -1,6 +1,11 @@
   /* ===== HEADER ===== */
-  header#hd{ position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(7,9,13,0.72); backdrop-filter:blur(14px) saturate(1.2); border-bottom:1px solid var(--line-on-ink); }
-  .hd-inner{ position:relative; display:flex; align-items:center; justify-content:space-between; height:var(--hd-h); width:100%; padding:0 clamp(.85rem,1.6vw,1.4rem); }
+  header#hd{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding-top:env(safe-area-inset-top, 0px);
+    background:rgba(7,9,13,0.72); backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line-on-ink);
+  }
+  .hd-inner{ position:relative; display:flex; align-items:center; justify-content:space-between; height:var(--hd-h); width:100%; padding:0 clamp(.85rem,1.6vw,1.4rem); padding-left:max(clamp(.85rem,1.6vw,1.4rem), env(safe-area-inset-left, 0px)); padding-right:max(clamp(.85rem,1.6vw,1.4rem), env(safe-area-inset-right, 0px)); }
   .brand{ display:flex; align-items:center; gap:.35rem; color:var(--paper); font-family:var(--font-display); font-weight:700; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase; }
   .brand > span{ margin-left:-.2rem; }
   .brand img{
