@@ -283,6 +283,7 @@
       max-width:68px;
     }
     #processo .section-intro .kicker,
+    .method-panel-copy .kicker,
     .fit-intro .kicker,
     #beneficios .section-intro .kicker,
     .plans-intro .kicker,
@@ -624,33 +625,56 @@
     padding:clamp(1.5rem,3vw,2.2rem);
   }
   @media (min-width:960px){
-    .method-panel{ grid-template-columns:1.05fr 1fr; gap:2rem; align-items:center; }
+    .method-panel{ grid-template-columns:1fr 1.08fr; gap:2rem; align-items:center; }
   }
-  .method-panel-copy .kicker{ margin-bottom:.9rem; }
+  .method-panel-copy .kicker{
+    margin-bottom:.95rem;
+    width:fit-content;
+    max-width:100%;
+  }
+  .method-panel-copy .kicker::before{
+    content:"";
+    flex:0 0 56px;
+    width:56px;
+    max-width:56px;
+    height:2px;
+    border-radius:2px;
+    background:linear-gradient(270deg, var(--accent) 0%, rgba(0,183,255,.5) 55%, transparent 100%);
+    box-shadow:0 0 10px rgba(0,183,255,.3);
+    opacity:.72;
+  }
   .method-panel-copy .h-card{
-    font-size:clamp(1.15rem,2vw,1.45rem); line-height:1.3; margin-bottom:.85rem;
+    display:flex;
+    flex-direction:column;
+    gap:.18rem;
+    font-size:clamp(1.2rem,2vw,1.5rem);
+    line-height:1.28;
+    margin:0 0 1rem;
   }
+  .method-title-a{ color:var(--paper); }
+  .method-title-b{ color:var(--accent); }
   .method-panel-copy p{
-    margin:0; font-size:.92rem; color:var(--muted-on-ink); line-height:1.7;
-    max-width:48ch; text-align:justify; text-wrap:pretty;
+    margin:0;
+    padding-top:.15rem;
+    font-size:.92rem;
+    color:var(--muted-on-ink);
+    line-height:1.75;
+    max-width:46ch;
+    text-align:left;
+    text-wrap:pretty;
   }
   .method-cycle{
     list-style:none; margin:0; padding:0;
-    display:grid; grid-template-columns:1fr 1fr; gap:.65rem;
+    display:grid; grid-template-columns:1fr 1fr; gap:.7rem;
   }
   .method-cycle li{
     position:relative; overflow:hidden;
-    border:1px solid rgba(0,183,255,.22);
-    background:
-      linear-gradient(160deg, rgba(0,183,255,.1) 0%, transparent 55%),
-      rgba(7,9,13,.72);
-    padding:.85rem .9rem .95rem;
-    display:grid;
-    grid-template-columns:auto 1fr;
-    grid-template-rows:auto auto;
-    column-gap:.7rem;
-    row-gap:.2rem;
-    align-items:start;
+    border:1px solid rgba(0,183,255,.28);
+    background:rgba(7,9,13,.78);
+    padding:.9rem .85rem .95rem;
+    display:flex;
+    flex-direction:column;
+    gap:.22rem;
     transition:border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
   }
   .method-cycle li:hover{
@@ -659,22 +683,24 @@
     box-shadow:0 10px 28px rgba(0,0,0,.28), 0 0 20px rgba(0,183,255,.1);
   }
   .method-cycle-n{
-    grid-row:1 / span 2;
-    align-self:center;
-    display:grid; place-items:center;
-    width:2rem; height:2rem;
-    border-radius:6px;
-    font-family:var(--font-display); font-size:.95rem; font-weight:700; line-height:1;
-    letter-spacing:.02em; color:var(--accent);
-    background:rgba(0,183,255,.1);
-    border:1px solid rgba(0,183,255,.28);
-    text-shadow:0 0 18px rgba(0,183,255,.35);
+    display:inline;
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    font-weight:700;
+    line-height:1;
+    letter-spacing:.01em;
+    color:var(--accent);
+    margin-right:.45rem;
   }
   .method-cycle strong{
-    font-family:var(--font-body); font-size:.9rem; font-weight:700; color:var(--paper);
+    display:flex;
+    align-items:baseline;
+    font-family:var(--font-body); font-size:.95rem; font-weight:700; color:var(--paper);
+    line-height:1.25;
   }
   .method-cycle li > span:last-child{
-    font-size:.78rem; color:var(--muted-on-ink); line-height:1.45;
+    display:block;
+    font-size:.8rem; color:var(--muted-on-ink); line-height:1.45;
   }
 
   /* ===== PARA QUEM — split interativo ===== */
@@ -1796,6 +1822,8 @@
   @media (min-width:980px){
     #processo .section-intro .kicker::before,
     #processo .section-intro .kicker::after,
+    .method-panel-copy .kicker::before,
+    .method-panel-copy .kicker::after,
     .fit-intro .kicker::before,
     .fit-intro .kicker::after,
     #beneficios .section-intro .kicker::before,
