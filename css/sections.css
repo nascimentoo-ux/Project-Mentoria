@@ -569,7 +569,7 @@
     display:flex;
     align-items:baseline;
     justify-content:flex-start;
-    gap:.7rem;
+    gap:1rem;
     margin-bottom:.7rem;
   }
   .process-card-n{
@@ -580,7 +580,7 @@
     transition:color .35s, -webkit-text-stroke .35s;
   }
   @media (min-width:1080px){
-    .process-card{ padding-left:.95rem; padding-right:.95rem; }
+    .process-card{ padding-left:.8rem; padding-right:.8rem; }
   }
   .process-card:hover .process-card-n{
     color:#4fd0ff;
