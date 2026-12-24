@@ -719,6 +719,17 @@
       min-height:0;
     }
   }
+  @media (min-width:900px){
+    .method-cycle li{
+      border-color:rgba(0,183,255,.22);
+      background:
+        linear-gradient(160deg, rgba(0,183,255,.1) 0%, transparent 55%),
+        rgba(7,9,13,.72);
+    }
+    .method-cycle li > span:last-child{
+      margin-top:.4rem;
+    }
+  }
   .method-cycle li:hover{
     border-color:rgba(0,183,255,.5);
     transform:translateY(-2px);
