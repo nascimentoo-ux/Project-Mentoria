@@ -816,6 +816,7 @@
     font-size:clamp(.92rem, 1.6vw, 1.02rem);
   }
   .fit-tagline-desk{ display:none; }
+  .fit-title-break{ display:none; }
 
   .fit-split{
     position:relative; z-index:1;
@@ -1021,6 +1022,9 @@
   @media (min-width:980px){
     #para-quem .h-section .end-dot{
       display:none;
+    }
+    #para-quem .fit-title-break{
+      display:block;
     }
     .fit-tagline-base{ display:none; }
     .fit-tagline-desk{ display:inline; }
