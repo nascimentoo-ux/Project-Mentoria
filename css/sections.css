@@ -815,6 +815,7 @@
     color:rgba(245,247,250,.72);
     font-size:clamp(.92rem, 1.6vw, 1.02rem);
   }
+  .fit-tagline-desk{ display:none; }
 
   .fit-split{
     position:relative; z-index:1;
@@ -1018,12 +1019,22 @@
 
   /* Desktop: títulos e "ou" em negrito, brilho vermelho no widget e X inteiro */
   @media (min-width:980px){
+    #para-quem .h-section .end-dot{
+      display:none;
+    }
+    .fit-tagline-base{ display:none; }
+    .fit-tagline-desk{ display:inline; }
     .fit-col-badge,
     .fit-divider-core{
       font-weight:700;
+      -webkit-text-stroke:.55px currentColor;
+      paint-order:stroke fill;
     }
     .fit-col.no{
       --fit-border-angle:0deg;
+      box-shadow:
+        0 0 0 1px rgba(255,72,72,.08),
+        0 12px 36px rgba(0,0,0,.28);
     }
     .fit-col.no::before{
       inset:0;
@@ -1049,14 +1060,7 @@
       animation:fitBorderAngle 5s linear infinite;
     }
     .fit-col.no::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      z-index:0;
-      background:
-        radial-gradient(ellipse 80% 55% at 80% 100%, rgba(255,72,72,.14), transparent 60%),
-        linear-gradient(135deg, rgba(255,72,72,.06), transparent 55%);
+      content:none;
     }
     .fit-ico--no{
       position:relative;
