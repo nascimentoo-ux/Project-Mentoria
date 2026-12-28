@@ -816,7 +816,6 @@
     font-size:clamp(.92rem, 1.6vw, 1.02rem);
   }
   .fit-tagline-desk{ display:none; }
-  .fit-title-break{ display:none; }
 
   .fit-split{
     position:relative; z-index:1;
@@ -1023,9 +1022,9 @@
     #para-quem .h-section .end-dot{
       display:none;
     }
+    /* a linha 1 passa dos 720px do .fit-intro em telas largas: folga igual dos dois lados mantém o centro */
     #para-quem .h-section{
-      width:max-content;
-      max-width:none;
+      margin-inline:-4rem;
     }
     #para-quem .fit-title-line{
       display:block;
