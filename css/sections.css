@@ -774,6 +774,46 @@
     .method-cycle li > span:last-child{
       margin-top:18.2px;
     }
+    /* mesma borda, brilho girando e curva do widget Perfil alinhado */
+    .method-cycle li{
+      border-radius:12px;
+      --fit-border-angle:0deg;
+    }
+    .method-cycle li::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      z-index:0;
+      padding:2px;
+      pointer-events:none;
+      background:conic-gradient(
+        from var(--fit-border-angle),
+        transparent 0%,
+        rgba(0,183,255,.15) 6%,
+        rgba(0,183,255,.85) 12%,
+        rgba(0,183,255,.55) 18%,
+        transparent 28%,
+        transparent 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite:exclude;
+      animation:fitBorderAngle 5s linear infinite;
+    }
+    .method-cycle li > strong,
+    .method-cycle li > span:last-child{
+      position:relative;
+      z-index:1;
+    }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    .method-cycle li::before{ animation:none !important; }
   }
 
   /* ===== PARA QUEM — split interativo ===== */
