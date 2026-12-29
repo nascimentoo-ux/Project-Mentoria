@@ -2237,3 +2237,63 @@
       border-radius:12px;
     }
   }
+
+  /* Desktop: faixa Todos os planos incluem no visual anterior, sem alargar */
+  @media (min-width:980px){
+    .plans-includes-list{
+      flex-wrap:nowrap;
+      justify-content:space-between;
+      gap:1rem 1.5rem;
+      width:100%;
+    }
+    .plans-includes-list li{
+      font-weight:700;
+      color:#F5F7FA;
+      white-space:nowrap;
+    }
+    .plans-includes-list li::before{
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    /* planos 2 e 5: mesmo brilho girando da borda usado no site */
+    .plan-cell.is-popular,
+    .plan-cell.is-featured{
+      --fit-border-angle:0deg;
+      border-color:rgba(0,183,255,.45);
+    }
+    .plan-cell.is-popular::before,
+    .plan-cell.is-featured::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      z-index:2;
+      padding:2px;
+      pointer-events:none;
+      background:conic-gradient(
+        from var(--fit-border-angle),
+        transparent 0%,
+        rgba(0,183,255,.15) 6%,
+        rgba(0,183,255,.85) 12%,
+        rgba(0,183,255,.55) 18%,
+        transparent 28%,
+        transparent 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite:exclude;
+      animation:fitBorderAngle 5s linear infinite;
+    }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    .plan-cell.is-popular::before,
+    .plan-cell.is-featured::before{
+      animation:none !important;
+    }
+  }
