@@ -1587,10 +1587,6 @@
   }
   /* desktop: frase do meio no centro do título; Vídeos de execução de volta à direita */
   @media (min-width:980px){
-    .plans-includes{
-      padding-left:.6rem;
-      padding-right:.6rem;
-    }
     .plans-includes-list{
       grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
       align-items:center;
@@ -2311,22 +2307,6 @@
     }
     .plans-includes-list{
       width:100%;
-    }
-    /* faixa mais larga: Vídeos fica onde estava e a Anamnese ganha a mesma distância */
-    @media (min-width:1280px){
-      .plans-includes{
-        max-width:1180px;
-        padding-left:1.2rem;
-        padding-right:1.2rem;
-      }
-      .plans-includes-list{
-        width:881.6px;
-        max-width:100%;
-        margin-inline:auto;
-      }
-      .plans-includes-list li:first-child{
-        transform:translateX(-127.1px);
-      }
     }
     .plans-includes-list li{
       font-weight:700;

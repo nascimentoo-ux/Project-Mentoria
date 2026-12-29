@@ -7,6 +7,7 @@ import { initAnimations } from './animations.js';
 import { initPlanCheckout } from './checkout.js';
 import { initDemoPanel } from './flow/demo.js';
 import { initPlanGlow } from './plan-glow.js';
+import { initPlansIncludes } from './plans-includes.js';
 
 initScroll();
 initLinks();
@@ -17,6 +18,7 @@ initCtaFloatVisibility();
 initAnimations();
 initPlanCheckout();
 initPlanGlow();
+initPlansIncludes();
 
 const previewPay = document.getElementById('previa-pagamento');
 if (previewPay) initDemoPanel(previewPay);
