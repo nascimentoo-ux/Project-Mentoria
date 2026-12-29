@@ -2238,13 +2238,25 @@
     }
   }
 
-  /* Desktop: faixa Todos os planos incluem no visual anterior, sem alargar */
+  /* Desktop: faixa larga, borda luminosa e brilho; planos 02 e 05 com halo */
   @media (min-width:980px){
+    .plans-includes{
+      max-width:none;
+      width:100%;
+      border-color:rgba(73,202,255,.88);
+      background:rgba(0,168,235,.07);
+      box-shadow:
+        0 0 0 1px rgba(73,202,255,.28),
+        0 0 14px rgba(0,168,235,.42),
+        0 0 34px rgba(0,168,235,.22),
+        inset 0 0 18px rgba(0,168,235,.08);
+    }
     .plans-includes-list{
       flex-wrap:nowrap;
       justify-content:space-between;
       gap:1rem 1.5rem;
       width:100%;
+      padding:0 .35rem;
     }
     .plans-includes-list li{
       font-weight:700;
@@ -2256,11 +2268,34 @@
       color:var(--accent);
     }
 
-    /* planos 2 e 5: mesmo brilho girando da borda usado no site */
+    /* planos 2 e 5: borda clara, halo azul e brilho girando */
     .plan-cell.is-popular,
     .plan-cell.is-featured{
       --fit-border-angle:0deg;
-      border-color:rgba(0,168,235,.45);
+      border-color:rgba(73,202,255,.92);
+      box-shadow:
+        0 0 0 1px rgba(73,202,255,.42),
+        0 0 16px rgba(0,168,235,.55),
+        0 0 38px rgba(0,168,235,.34),
+        0 18px 42px rgba(0,0,0,.3);
+    }
+    .plan-cell.is-popular{
+      transform:translateY(-12px);
+    }
+    .plan-cell.is-popular:hover{
+      transform:translateY(-16px);
+    }
+    .plan-cell.is-featured{
+      animation:none;
+    }
+    .plan-cell.is-popular:hover,
+    .plan-cell.is-featured:hover{
+      border-color:rgba(73,202,255,.98);
+      box-shadow:
+        0 0 0 1px rgba(73,202,255,.5),
+        0 0 20px rgba(0,168,235,.62),
+        0 0 44px rgba(0,168,235,.38),
+        0 22px 48px rgba(0,0,0,.32);
     }
     .plan-cell.is-popular::before,
     .plan-cell.is-featured::before{
@@ -2274,9 +2309,9 @@
       background:conic-gradient(
         from var(--fit-border-angle),
         transparent 0%,
-        rgba(0,168,235,.15) 6%,
-        rgba(0,168,235,.85) 12%,
-        rgba(0,168,235,.55) 18%,
+        rgba(73,202,255,.28) 6%,
+        rgba(73,202,255,1) 12%,
+        rgba(0,168,235,.7) 18%,
         transparent 28%,
         transparent 100%
       );
