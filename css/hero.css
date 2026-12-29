@@ -124,7 +124,7 @@
     backdrop-filter:blur(6px);
     transition:border-color .3s var(--ease), background .3s var(--ease);
   }
-  .hero-chips li:hover{ border-color:rgba(0,183,255,.5); background:rgba(0,183,255,.08); }
+  .hero-chips li:hover{ border-color:rgba(0,168,235,.5); background:rgba(0,168,235,.08); }
   .hero-chips svg{ width:16px; height:16px; color:var(--accent); flex-shrink:0; }
 
   /* trilha do método: liga o hero à seção Processo */
@@ -144,11 +144,11 @@
     pointer-events:none;
     background:linear-gradient(
       90deg,
-      rgba(0,183,255,0) 0%,
-      rgba(0,183,255,.35) 18%,
-      #5DD0FF 50%,
-      rgba(0,183,255,.35) 82%,
-      rgba(0,183,255,0) 100%
+      rgba(0,168,235,0) 0%,
+      rgba(0,168,235,.35) 18%,
+      #49CAFF 50%,
+      rgba(0,168,235,.35) 82%,
+      rgba(0,168,235,0) 100%
     );
   }
   @media (min-width:620px){ .hero-method{ grid-template-columns:repeat(4,1fr); gap:1.2rem; } }
@@ -156,11 +156,11 @@
   .hero-method li::before{
     content:""; position:absolute; top:0; left:0; width:8px; height:8px; border-radius:50%;
     background:var(--accent);
-    box-shadow:0 0 0 3px rgba(0,183,255,.18), 0 0 12px rgba(0,183,255,.55);
+    box-shadow:0 0 0 3px rgba(0,168,235,.18), 0 0 12px rgba(0,168,235,.55);
   }
   .hero-method li::after{
     content:""; position:absolute; top:3.5px; left:12px; right:-1.2rem; height:1px;
-    background:linear-gradient(90deg, rgba(0,183,255,.85), rgba(0,183,255,.25));
+    background:linear-gradient(90deg, rgba(0,168,235,.85), rgba(0,168,235,.25));
     transform:scaleX(1);
     transform-origin:left center;
   }
@@ -172,7 +172,7 @@
     display:block; font-family:var(--font-mono); font-size:.86rem; letter-spacing:.12em;
     font-weight:600;
     text-transform:uppercase; color:var(--accent); margin-bottom:.32rem;
-    text-shadow:0 0 14px rgba(0,183,255,.35);
+    text-shadow:0 0 14px rgba(0,168,235,.35);
   }
   .hero-method .step-t{
     display:block; font-size:.84rem; font-weight:600; color:rgba(245,247,250,.95);
@@ -184,27 +184,27 @@
 
   /* estado inicial da animação (só com JS) */
   html.js-anim .hero-method li::before{
-    background:rgba(0,183,255,.28);
-    box-shadow:0 0 0 3px rgba(0,183,255,.08);
+    background:rgba(0,168,235,.28);
+    box-shadow:0 0 0 3px rgba(0,168,235,.08);
     transform:scale(.7);
     opacity:.45;
   }
   html.js-anim .hero-method li::after{ transform:scaleX(0); }
   html.js-anim .hero-method .step-n{
-    color:rgba(0,183,255,.4);
+    color:rgba(0,168,235,.4);
     text-shadow:none;
   }
 
   @keyframes methodDotOn{
     from{
-      background:rgba(0,183,255,.28);
-      box-shadow:0 0 0 3px rgba(0,183,255,.08);
+      background:rgba(0,168,235,.28);
+      box-shadow:0 0 0 3px rgba(0,168,235,.08);
       transform:scale(.7);
       opacity:.45;
     }
     to{
       background:var(--accent);
-      box-shadow:0 0 0 3px rgba(0,183,255,.18), 0 0 12px rgba(0,183,255,.55);
+      box-shadow:0 0 0 3px rgba(0,168,235,.18), 0 0 12px rgba(0,168,235,.55);
       transform:scale(1);
       opacity:1;
     }
@@ -215,12 +215,12 @@
   }
   @keyframes methodNumOn{
     from{
-      color:rgba(0,183,255,.4);
+      color:rgba(0,168,235,.4);
       text-shadow:none;
     }
     to{
       color:var(--accent);
-      text-shadow:0 0 14px rgba(0,183,255,.35);
+      text-shadow:0 0 14px rgba(0,168,235,.35);
     }
   }
 
@@ -253,7 +253,7 @@
     html.js-anim .hero-method li::before,
     html.anim-ready .hero-method li::before{
       background:var(--accent) !important;
-      box-shadow:0 0 0 3px rgba(0,183,255,.18), 0 0 12px rgba(0,183,255,.55) !important;
+      box-shadow:0 0 0 3px rgba(0,168,235,.18), 0 0 12px rgba(0,168,235,.55) !important;
       transform:scale(1) !important; opacity:1 !important; animation:none !important;
     }
     html.js-anim .hero-method li::after,
@@ -262,7 +262,7 @@
     }
     html.js-anim .hero-method .step-n,
     html.anim-ready .hero-method .step-n{
-      color:var(--accent) !important; text-shadow:0 0 14px rgba(0,183,255,.35) !important; animation:none !important;
+      color:var(--accent) !important; text-shadow:0 0 14px rgba(0,168,235,.35) !important; animation:none !important;
     }
   }
 
@@ -270,13 +270,13 @@
   @keyframes statusCtaGlow {
     0%, 100% {
       box-shadow:
-        0 0 0 0 rgba(0, 183, 255, 0.28),
-        0 8px 22px rgba(0, 183, 255, 0.16);
+        0 0 0 0 rgba(0, 168, 235, 0.28),
+        0 8px 22px rgba(0, 168, 235, 0.16);
     }
     50% {
       box-shadow:
-        0 0 0 7px rgba(0, 183, 255, 0),
-        0 10px 26px rgba(0, 183, 255, 0.28);
+        0 0 0 7px rgba(0, 168, 235, 0),
+        0 10px 26px rgba(0, 168, 235, 0.28);
     }
   }
   @keyframes statusCtaBg {
@@ -292,10 +292,10 @@
     font-family:var(--font-mono); font-size:.6rem; letter-spacing:.07em;
     text-transform:uppercase; color:rgba(214,243,255,.94);
     padding:.55rem 1.15rem;
-    border:1px solid rgba(0,183,255,.38);
+    border:1px solid rgba(0,168,235,.38);
     border-radius:999px;
     background:
-      linear-gradient(135deg, rgba(0,183,255,.14) 0%, rgba(7,9,13,.72) 48%, rgba(0,183,255,.08) 100%);
+      linear-gradient(135deg, rgba(0,168,235,.14) 0%, rgba(7,9,13,.72) 48%, rgba(0,168,235,.08) 100%);
     overflow:visible;
     isolation:isolate;
     transform:translateZ(0);
@@ -308,7 +308,7 @@
     border-radius:inherit;
     pointer-events:none;
     z-index:0;
-    background:rgba(0,183,255,.16);
+    background:rgba(0,168,235,.16);
     opacity:0.2;
     animation:statusCtaBg 2.8s ease-in-out infinite;
   }
@@ -431,8 +431,8 @@
   .hero-badge{
     display:inline-flex; align-items:center; gap:.5rem; justify-self:start;
     font-size:.74rem; font-weight:500; color:var(--accent);
-    border:1px solid rgba(0,183,255,.4); border-radius:999px;
-    padding:.45rem .95rem; background:rgba(0,183,255,.09);
+    border:1px solid rgba(0,168,235,.4); border-radius:999px;
+    padding:.45rem .95rem; background:rgba(0,168,235,.09);
     backdrop-filter:blur(6px);
   }
   .hero-badge svg{ width:14px; height:14px; flex-shrink:0; }

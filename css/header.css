@@ -10,10 +10,10 @@
   .brand > span{ margin-left:-.2rem; }
   .brand img{
     width:60px; height:60px; object-fit:contain; flex-shrink:0;
-    filter:drop-shadow(0 0 14px rgba(0,183,255,.32)) contrast(1.06) saturate(1.12);
+    filter:drop-shadow(0 0 14px rgba(0,168,235,.32)) contrast(1.06) saturate(1.12);
     transition:transform .35s var(--ease), filter .35s var(--ease);
   }
-  .brand:hover img{ transform:scale(1.05); filter:drop-shadow(0 0 18px rgba(0,183,255,.5)) contrast(1.08) saturate(1.18); }
+  .brand:hover img{ transform:scale(1.05); filter:drop-shadow(0 0 18px rgba(0,168,235,.5)) contrast(1.08) saturate(1.18); }
   @media (max-width:560px){ .brand img{ width:48px; height:48px; } }
   .brand small{ display:block; font-family:var(--font-mono); font-size:.58rem; font-weight:400; letter-spacing:.14em; color:var(--muted-on-ink); margin-top:.15rem; }
   nav.dnav{ display:none; gap:2rem; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }

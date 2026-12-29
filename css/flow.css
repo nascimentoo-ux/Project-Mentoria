@@ -5,10 +5,10 @@
   --ink: #07090d;
   --ink-soft: #0e131a;
   --paper: #f5f7fa;
-  --accent: #00b7ff;
-  --accent-soft: #5dd0ff;
+  --accent: #00a8eb;
+  --accent-soft: #49caff;
   --muted: #8b95a5;
-  --label: #7ad7ff;
+  --label: #66d1ff;
   --font-display: 'Outfit', sans-serif;
   --font-body: 'Sora', sans-serif;
   --flow-card-w: min(760px, calc(100vw - 2rem));
@@ -37,8 +37,8 @@ body.flow-body {
   font-family: var(--font-body);
   color: var(--paper);
   background:
-    radial-gradient(ellipse 70% 50% at 78% 12%, rgba(0, 183, 255, 0.16), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(0, 183, 255, 0.07), transparent 50%),
+    radial-gradient(ellipse 70% 50% at 78% 12%, rgba(0, 168, 235, 0.16), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(0, 168, 235, 0.07), transparent 50%),
     linear-gradient(180deg, #07090d 0%, #0a1018 100%);
   -webkit-font-smoothing: antialiased;
 }
@@ -103,9 +103,9 @@ body.flow-body {
   background: rgba(14, 19, 26, 0.72);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(0, 183, 255, 0.22);
+  border: 1px solid rgba(0, 168, 235, 0.22);
   box-shadow:
-    0 0 0 1px rgba(0, 183, 255, 0.06),
+    0 0 0 1px rgba(0, 168, 235, 0.06),
     0 24px 64px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
@@ -127,9 +127,9 @@ body.flow-body {
   background: conic-gradient(
     from var(--fit-border-angle),
     transparent 0%,
-    rgba(0, 183, 255, 0.15) 6%,
-    rgba(0, 183, 255, 0.85) 12%,
-    rgba(0, 183, 255, 0.55) 18%,
+    rgba(0, 168, 235, 0.15) 6%,
+    rgba(0, 168, 235, 0.85) 12%,
+    rgba(0, 168, 235, 0.55) 18%,
     transparent 28%,
     transparent 100%
   );
@@ -305,7 +305,7 @@ body.flow-body {
 .flow-btn-primary {
   background: var(--accent);
   color: #041018;
-  box-shadow: 0 0 24px rgba(0, 183, 255, 0.35);
+  box-shadow: 0 0 24px rgba(0, 168, 235, 0.35);
 }
 
 .flow-btn-primary:hover {
@@ -319,7 +319,7 @@ body.flow-body {
 }
 
 .flow-btn-ghost:hover {
-  border-color: rgba(0, 183, 255, 0.45);
+  border-color: rgba(0, 168, 235, 0.45);
   color: var(--accent-soft);
 }
 
@@ -339,9 +339,9 @@ body.flow-body {
 }
 
 .flow-status-icon.ok {
-  background: rgba(0, 183, 255, 0.12);
+  background: rgba(0, 168, 235, 0.12);
   color: var(--accent-soft);
-  box-shadow: 0 0 32px rgba(0, 183, 255, 0.25);
+  box-shadow: 0 0 32px rgba(0, 168, 235, 0.25);
 }
 
 .flow-status-icon.bad {
@@ -414,7 +414,7 @@ body.flow-body {
 .flow-field input:focus,
 .flow-field textarea:focus,
 .flow-field select:focus {
-  outline: 2px solid rgba(0, 183, 255, 0.45);
+  outline: 2px solid rgba(0, 168, 235, 0.45);
   outline-offset: 1px;
 }
 
@@ -518,7 +518,7 @@ body.flow-pending {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(90, 190, 230, 0.28);
   box-shadow:
-    0 0 0 1px rgba(0, 183, 255, 0.05),
+    0 0 0 1px rgba(0, 168, 235, 0.05),
     0 0 28px rgba(0, 140, 190, 0.12),
     0 24px 60px rgba(0, 0, 0, 0.5);
   gap: 0.72rem;
@@ -647,7 +647,7 @@ body.flow-pending {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6ad8ff;
+  color: #56D3FF;
 }
 
 .pending-meta-value {
@@ -688,9 +688,9 @@ body.flow-pending {
 }
 
 .pending-actions .flow-btn-primary {
-  background: #12b4f0;
+  background: #0EA7DF;
   color: #041018;
-  box-shadow: 0 8px 22px rgba(18, 180, 240, 0.28);
+  box-shadow: 0 8px 22px rgba(14, 167, 223, 0.28);
 }
 
 .pending-actions .flow-btn-ghost {
