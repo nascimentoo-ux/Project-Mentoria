@@ -2302,10 +2302,20 @@
   @media (min-width:980px){
     .plan-cell-term{
       font-weight:700;
-      font-size:.68rem;
+      font-size:.675rem;
+      /* fecha o espaçamento só o bastante para a frase caber em uma linha */
+      letter-spacing:0;
+      white-space:nowrap;
     }
     .plan-cell.is-popular .plan-cell-flag{
       animation:planPopularPulse 2.2s ease-in-out infinite, planFlagBounce 1.55s ease-in-out infinite;
+    }
+  }
+  /* cards estreitos: a frase continua em uma linha, sem sair do card */
+  @media (min-width:1100px) and (max-width:1359px){
+    .plan-cell{ container-type:inline-size; }
+    .plan-cell-term{
+      font-size:min(.675rem, calc(100cqi / 18.05));
     }
   }
   @keyframes planFlagBounce{
