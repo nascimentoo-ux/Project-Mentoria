@@ -205,3 +205,17 @@ html.anim-ready .hero-photo {
     transition: none;
   }
 }
+
+/* Desktop: o reveal zera a animação dos planos 02 e 05; o halo volta a pulsar depois */
+@media (min-width: 980px) {
+  .plans-deck.reveal-stagger.in > .plan-cell.is-popular,
+  .plans-deck.reveal-stagger.in > .plan-cell.is-featured {
+    animation: planHaloPulse 2.8s ease-in-out infinite;
+  }
+}
+@media (min-width: 980px) and (prefers-reduced-motion: reduce) {
+  .plans-deck.reveal-stagger.in > .plan-cell.is-popular,
+  .plans-deck.reveal-stagger.in > .plan-cell.is-featured {
+    animation: none;
+  }
+}

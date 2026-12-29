@@ -15,8 +15,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- CSS via js/main.js (Vite HMR) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- CSS no head: aplica antes da primeira pintura. O import em js/main.js continua para o HMR do Vite. -->
+<link rel="stylesheet" href="/css/main.css">
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js-anim');
@@ -277,8 +278,8 @@
   <div class="container">
     <div class="reveal-stagger section-intro fit-intro">
       <span class="kicker fit-kicker">Essa consultoria não é para todo mundo</span>
-      <h2 class="h-section">Ela faz sentido para quem está disposto a seguir um processo<span class="end-dot">.</span></h2>
-      <p class="lede fit-tagline">Dois perfis. Um caminho. Sem meio-termo.</p>
+      <h2 class="h-section"><span class="fit-title-line">Ela faz sentido para quem está disposto</span> <span class="fit-title-line">a seguir um processo</span><span class="end-dot">.</span></h2>
+      <p class="lede fit-tagline"><span class="fit-tagline-base">Dois perfis. Um caminho. Sem meio-termo.</span><span class="fit-tagline-desk">Dois perfis, um caminho, sem meio-termo</span></p>
     </div>
 
     <div class="fit-split reveal-stagger">
@@ -348,7 +349,7 @@
     <div class="reveal-stagger section-intro">
       <span class="kicker">O que você recebe</span>
       <h2 class="h-section">Tudo dentro de um único processo, sem app genérico<span class="end-dot">.</span></h2>
-      <p class="lede"><span class="beneficios-lede-a">Você fala direto comigo no WhatsApp,</span> <span class="beneficios-lede-b">não com um robô.</span></p>
+      <p class="lede"><span class="beneficios-lede-a">Você fala direto comigo no WhatsApp,</span> <span class="beneficios-lede-b">não com um robô<span class="beneficios-lede-dot">.</span></span></p>
     </div>
 
     <div class="bento-grid reveal-stagger">
