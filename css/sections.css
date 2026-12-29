@@ -1294,6 +1294,50 @@
     border-top:1px solid rgba(0,183,255,.75);
     transform:translateY(-50%) rotate(45deg);
   }
+  /* Desktop: O que você recebe — textos sem ponto, subtítulo em uma linha, chips acesos, cards mais claros e números em Outfit */
+  @media (min-width:980px){
+    #beneficios .h-section .end-dot,
+    #beneficios .beneficios-lede-dot{
+      display:none;
+    }
+    #beneficios .lede{
+      white-space:nowrap;
+    }
+    #beneficios .lede .beneficios-lede-a,
+    #beneficios .lede .beneficios-lede-b{
+      display:inline;
+    }
+    #beneficios .bento-card{
+      background:
+        linear-gradient(165deg, rgba(24,31,41,.95) 0%, #0c1017 55%),
+        #0c1017;
+    }
+    #beneficios .bento-idx{
+      font-family:var(--font-display);
+      font-size:.8rem;
+      font-weight:600;
+      letter-spacing:.04em;
+    }
+    #beneficios .bento-steps > span:not(.bento-steps-arrow){
+      color:#f5f7fa;
+      font-weight:700;
+      -webkit-text-stroke:.4px currentColor;
+      paint-order:stroke fill;
+      border-color:rgba(0,183,255,.8);
+      background:rgba(0,183,255,.1);
+      box-shadow:0 0 12px rgba(0,183,255,.35), inset 0 0 10px rgba(0,183,255,.12);
+    }
+    #beneficios .bento-steps-arrow{
+      background:linear-gradient(90deg, rgba(0,183,255,.35), var(--accent));
+      box-shadow:0 0 6px rgba(0,183,255,.45);
+    }
+    #beneficios .bento-steps-arrow::after{
+      border-right-color:var(--accent);
+      border-top-color:var(--accent);
+      filter:drop-shadow(0 0 3px rgba(0,183,255,.6));
+    }
+  }
+
   @media (prefers-reduced-motion: reduce){
     .bento-card.bento-featured::before,
     .bento-featured .bento-ico{
