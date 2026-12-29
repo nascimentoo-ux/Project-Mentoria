@@ -2412,7 +2412,7 @@
     }
   }
 
-  /* Desktop: selos dos planos 02 e 05 vêm para frente e para trás, juntos */
+  /* Desktop: selos dos planos 02 e 05 acompanham a sombra de 2.8s */
   @media (min-width:980px){
     .plan-cell-term{
       font-weight:700;
@@ -2426,7 +2426,7 @@
       z-index:3;
       font-weight:700;
       transform-origin:center center;
-      animation:planFlagFloat 2s ease-in-out infinite;
+      animation:planFlagFloat 2.8s ease-in-out infinite;
       animation-delay:0s;
     }
   }
