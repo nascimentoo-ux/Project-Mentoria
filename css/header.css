@@ -16,6 +16,16 @@
   .brand:hover img{ transform:scale(1.05); filter:drop-shadow(0 0 18px rgba(0,168,235,.5)) contrast(1.08) saturate(1.18); }
   @media (max-width:560px){ .brand img{ width:48px; height:48px; } }
   .brand small{ display:block; font-family:var(--font-mono); font-size:.58rem; font-weight:400; letter-spacing:.14em; color:var(--muted-on-ink); margin-top:.15rem; }
+  /* Desktop: só o nome do personal no logo do topo sai da JetBrains Mono */
+  @media (min-width:980px){
+    header#hd .brand small{
+      font-family:var(--font-body);
+      font-size:.72rem;
+      font-weight:500;
+      letter-spacing:.01em;
+      text-transform:none;
+    }
+  }
   nav.dnav{ display:none; gap:2rem; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
   nav.dnav a{
     font-size:.78rem; font-weight:500;
