@@ -2304,47 +2304,40 @@
       border:none;
       outline:none;
     }
+    /* duas faixas andam pela borda em distância constante: o canto não acelera nem salta */
+    .plan-cell.is-popular::before,
+    .plan-cell.is-featured::before,
     .plan-cell.is-popular::after,
     .plan-cell.is-featured::after{
-      content:none;
-    }
-    .plan-cell.is-popular::before,
-    .plan-cell.is-featured::before{
       content:"";
       position:absolute;
-      inset:-4px;
-      border-radius:inherit;
+      left:0;
+      top:0;
+      right:auto;
+      width:78px;
+      height:2px;
+      padding:0;
+      border-radius:2px;
       z-index:2;
-      padding:2px;
       pointer-events:none;
-      /* duas faixas curtas e opostas: o resto da volta fica transparente, sem trilho */
-      background:conic-gradient(
-        from var(--fit-border-angle),
-        transparent 0%,
-        rgba(73,202,255,.2) 2%,
-        rgba(73,202,255,.62) 6%,
-        rgba(0,168,235,.95) 10%,
-        #b7f3ff 12%,
-        transparent 12.8%,
-        transparent 50%,
-        rgba(73,202,255,.2) 52%,
-        rgba(73,202,255,.62) 56%,
-        rgba(0,168,235,.95) 60%,
-        #b7f3ff 62%,
-        transparent 62.8%,
-        transparent 100%
-      );
-      filter:drop-shadow(0 0 5px rgba(73,202,255,.8));
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite:xor;
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask-composite:exclude;
-      animation:fitBorderAngle 4s linear infinite;
+      opacity:1;
+      background:linear-gradient(90deg, transparent 0%, rgba(73,202,255,.28) 28%, rgba(0,168,235,.95) 68%, #d7f8ff 100%);
+      box-shadow:0 0 8px rgba(73,202,255,.75);
+      offset-path:inset(-4px round 8px);
+      offset-rotate:auto;
+      offset-anchor:100% 50%;
+      offset-distance:0%;
+      animation:planBandTravel 6s linear infinite;
     }
+    .plan-cell.is-popular::after,
+    .plan-cell.is-featured::after{
+      offset-distance:50%;
+      animation-delay:-3s;
+    }
+  }
+  @keyframes planBandTravel{
+    from{ offset-distance:0%; }
+    to{ offset-distance:100%; }
   }
   @keyframes planHaloPulse{
     0%,100%{
@@ -2370,7 +2363,9 @@
         0 18px 42px rgba(0,0,0,.28);
     }
     .plan-cell.is-popular::before,
-    .plan-cell.is-featured::before{
+    .plan-cell.is-featured::before,
+    .plan-cell.is-popular::after,
+    .plan-cell.is-featured::after{
       animation:none !important;
     }
   }
