@@ -1327,6 +1327,20 @@
       background:rgba(0,183,255,.1);
       box-shadow:0 0 12px rgba(0,183,255,.35), inset 0 0 10px rgba(0,183,255,.12);
     }
+    #beneficios .bento-steps{
+      gap:.6rem;
+    }
+    #beneficios .bento-steps > span:not(.bento-steps-arrow){
+      font-size:.68rem;
+      padding:.46rem .82rem;
+    }
+    #beneficios .bento-steps-arrow{
+      width:18px;
+    }
+    #beneficios .bento-steps-arrow::after{
+      width:6px;
+      height:6px;
+    }
     #beneficios .bento-steps-arrow{
       background:linear-gradient(90deg, rgba(0,183,255,.35), var(--accent));
       box-shadow:0 0 6px rgba(0,183,255,.45);
