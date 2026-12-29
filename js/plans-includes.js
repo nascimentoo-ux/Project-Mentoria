@@ -1,6 +1,6 @@
 const DESKTOP = 980;
 const ORIG_MAX = 920;
-const WIDE_MAX = 1047;
+const BASE_WIDE = 1047;
 const EDGE = 8;
 const MIN_GAP = 8;
 const MIN_INSET = 6;
@@ -72,8 +72,17 @@ export function initPlansIncludes() {
     const rowHeight = Math.max(...boxes.map((box) => box.height));
     const center = anchor.center;
 
-    const wideFits = center - WIDE_MAX / 2 >= EDGE && center + WIDE_MAX / 2 <= window.innerWidth - EDGE;
-    const width = wideFits ? WIDE_MAX : anchor.width;
+    const midTextLeft = center - texts[1].width / 2;
+    const midBoxLeft = midTextLeft - checkPad;
+    const border = parseFloat(getComputedStyle(strip).borderRightWidth) || 0;
+    const videoLeft = anchor.right - border - inset - boxes[2].width;
+    const gap = videoLeft - (center + texts[1].width / 2);
+    const equalLeft = midBoxLeft - gap - boxes[0].width;
+
+    const neededLeft = equalLeft - inset - border;
+    const neededWidth = Math.max(BASE_WIDE, Math.ceil((center - neededLeft) * 2));
+    const wideFits = neededWidth <= window.innerWidth - EDGE * 2;
+    const width = wideFits ? neededWidth : anchor.width;
     const stripLeft = center - width / 2;
     const stripRight = center + width / 2;
 
@@ -89,20 +98,19 @@ export function initPlansIncludes() {
     list.style.position = "relative";
     list.style.height = `${rowHeight}px`;
 
-    const midTextLeft = center - texts[1].width / 2;
-    const midBoxLeft = midTextLeft - checkPad;
-    const videoLeft = stripRight - inset - boxes[2].width;
-    const gap = videoLeft - (center + texts[1].width / 2);
-    const equalLeft = midBoxLeft - gap - boxes[0].width;
-    const minLeft = stripLeft + MIN_INSET;
     const edgeLeft = stripLeft + inset;
     let leftBoxLeft = equalLeft >= edgeLeft - 0.5 ? equalLeft : edgeLeft;
     const maxLeft = midBoxLeft - MIN_GAP - boxes[0].width;
-    if (leftBoxLeft > maxLeft) leftBoxLeft = Math.max(minLeft, maxLeft);
+    if (leftBoxLeft > maxLeft) leftBoxLeft = Math.max(stripLeft + MIN_INSET, maxLeft);
+
+    let placedVideoLeft = videoLeft;
+    if (placedVideoLeft + boxes[2].width > stripRight - MIN_INSET) {
+      placedVideoLeft = stripRight - inset - boxes[2].width;
+    }
 
     placeItem(items[0], leftBoxLeft, listRect.left);
     placeItem(items[1], midBoxLeft, listRect.left);
-    placeItem(items[2], videoLeft, listRect.left);
+    placeItem(items[2], placedVideoLeft, listRect.left);
   };
 
   layout();
