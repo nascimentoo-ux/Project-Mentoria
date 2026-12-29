@@ -762,11 +762,6 @@
       grid-template-columns:repeat(2, minmax(0, 1fr));
       --method-cycle-border-angle:0deg;
       animation:methodCycleBorderAngle 5s linear infinite;
-      /* o brilho do painel nasce à direita e atravessa B e D;
-         um fundo opaco iguala o entorno dos quatro cards sem mudar o tamanho */
-      background:var(--ink-soft);
-      border-radius:12px;
-      box-shadow:0 0 0 12px var(--ink-soft);
     }
     .method-cycle li{
       width:100%;
