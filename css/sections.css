@@ -2229,3 +2229,11 @@
       color:rgba(245,247,250,.72);
     }
   }
+
+  /* Desktop: mesma curva de 12px dos outros widgets */
+  @media (min-width:980px){
+    .process-card,
+    .method-panel{
+      border-radius:12px;
+    }
+  }
