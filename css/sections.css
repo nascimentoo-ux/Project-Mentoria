@@ -1542,7 +1542,7 @@
   }
   .plans-includes-kicker{
     margin:0 0 .75rem;
-    font-family:var(--font-mono);
+    font-family:var(--font-body);
     font-size:.72rem;
     letter-spacing:.14em;
     text-transform:uppercase;
@@ -1566,16 +1566,39 @@
     /* o texto, e não o check, fica no centro do título */
     transform:translateX(-0.575rem);
   }
-  /* lado a lado só quando a frase do meio cabe centralizada, com o mesmo espaço dos dois lados */
-  @media (min-width:1024px){
+  /* celular: as duas frases maiores em cima e a menor embaixo, centralizada */
+  @media (max-width:979px){
+    .plans-includes-kicker{
+      font-size:.88rem;
+    }
+    .plans-includes-list{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      align-items:start;
+      justify-items:center;
+      column-gap:.7rem;
+    }
+    .plans-includes-list li{
+      max-width:100%;
+      text-align:left;
+    }
+    .plans-includes-list li:last-child{
+      grid-column:1 / -1;
+    }
+  }
+  /* desktop: frase do meio no centro do título; Vídeos de execução de volta à direita */
+  @media (min-width:980px){
+    .plans-includes{
+      padding-left:.6rem;
+      padding-right:.6rem;
+    }
     .plans-includes-list{
       grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
       align-items:center;
       justify-items:stretch;
-      column-gap:1.6rem;
+      width:100%;
     }
     .plans-includes-list li:first-child{
-      justify-self:end;
+      justify-self:start;
       transform:none;
     }
     .plans-includes-list li:nth-child(2){
@@ -1583,8 +1606,8 @@
       transform:translateX(-0.575rem);
     }
     .plans-includes-list li:last-child{
-      justify-self:start;
-      transform:translateX(-1.15rem);
+      justify-self:end;
+      transform:none;
     }
   }
   .plans-includes-list li::before{
@@ -1747,7 +1770,7 @@
   }
   .plan-cell-term{
     margin:0 0 .35rem;
-    font-family:var(--font-mono); font-size:.62rem; letter-spacing:.14em;
+    font-family:var(--font-body); font-size:.62rem; letter-spacing:.14em;
     text-transform:uppercase; color:var(--accent);
   }
   .plan-cell-name{
@@ -2288,6 +2311,22 @@
     }
     .plans-includes-list{
       width:100%;
+    }
+    /* faixa mais larga: Vídeos fica onde estava e a Anamnese ganha a mesma distância */
+    @media (min-width:1280px){
+      .plans-includes{
+        max-width:1180px;
+        padding-left:1.2rem;
+        padding-right:1.2rem;
+      }
+      .plans-includes-list{
+        width:881.6px;
+        max-width:100%;
+        margin-inline:auto;
+      }
+      .plans-includes-list li:first-child{
+        transform:translateX(-127.1px);
+      }
     }
     .plans-includes-list li{
       font-weight:700;
