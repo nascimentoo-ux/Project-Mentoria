@@ -2323,7 +2323,9 @@
     .plans-includes-kicker{
       font-style:normal;
       color:var(--accent);
-      text-shadow:0 0 28px rgba(0,168,235,.45);
+      text-shadow:
+        0 0 6px rgba(0,168,235,.52),
+        0 0 14px rgba(0,168,235,.28);
     }
     .plans-includes-list{
       width:100%;
@@ -2475,10 +2477,14 @@
     .fit-intro .kicker,
     #beneficios .section-intro .kicker,
     .plans-intro .kicker,
-    #final .final-panel .kicker{
+    #final .final-panel .kicker,
+    .plans-intro .h-section em,
+    #final h2 em{
       font-style:normal;
       color:var(--accent);
-      text-shadow:0 0 28px rgba(0,168,235,.45);
+      text-shadow:
+        0 0 6px rgba(0,168,235,.52),
+        0 0 14px rgba(0,168,235,.28);
     }
     /* o brilho pedido fica fixo; a pulsação anterior trocava a sombra do texto */
     .fit-intro .fit-kicker{
