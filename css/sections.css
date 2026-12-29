@@ -2238,11 +2238,9 @@
     }
   }
 
-  /* Desktop: faixa larga, borda luminosa e brilho; planos 02 e 05 com halo */
+  /* Desktop: faixa dos planos na largura anterior; planos 02 e 05 com halo pulsando */
   @media (min-width:980px){
     .plans-includes{
-      max-width:none;
-      width:100%;
       border-color:rgba(73,202,255,.88);
       background:rgba(0,168,235,.07);
       box-shadow:
@@ -2256,7 +2254,6 @@
       justify-content:space-between;
       gap:1rem 1.5rem;
       width:100%;
-      padding:0 .35rem;
     }
     .plans-includes-list li{
       font-weight:700;
@@ -2268,16 +2265,17 @@
       color:var(--accent);
     }
 
-    /* planos 2 e 5: borda clara, halo azul e brilho girando */
+    /* planos 2 e 5: halo pulsando atrás e luz passando por fora, sem barra fixa */
     .plan-cell.is-popular,
     .plan-cell.is-featured{
       --fit-border-angle:0deg;
-      border-color:rgba(73,202,255,.92);
+      overflow:visible;
+      border-color:rgba(0,168,235,.55);
       box-shadow:
-        0 0 0 1px rgba(73,202,255,.42),
-        0 0 16px rgba(0,168,235,.55),
-        0 0 38px rgba(0,168,235,.34),
-        0 18px 42px rgba(0,0,0,.3);
+        0 0 18px rgba(0,168,235,.32),
+        0 0 40px rgba(0,168,235,.16),
+        0 18px 42px rgba(0,0,0,.28);
+      animation:planHaloPulse 2.8s ease-in-out infinite;
     }
     .plan-cell.is-popular{
       transform:translateY(-12px);
@@ -2285,23 +2283,15 @@
     .plan-cell.is-popular:hover{
       transform:translateY(-16px);
     }
-    .plan-cell.is-featured{
-      animation:none;
-    }
     .plan-cell.is-popular:hover,
     .plan-cell.is-featured:hover{
-      border-color:rgba(73,202,255,.98);
-      box-shadow:
-        0 0 0 1px rgba(73,202,255,.5),
-        0 0 20px rgba(0,168,235,.62),
-        0 0 44px rgba(0,168,235,.38),
-        0 22px 48px rgba(0,0,0,.32);
+      border-color:rgba(73,202,255,.78);
     }
     .plan-cell.is-popular::before,
     .plan-cell.is-featured::before{
       content:"";
       position:absolute;
-      inset:0;
+      inset:-4px;
       border-radius:inherit;
       z-index:2;
       padding:2px;
@@ -2326,7 +2316,29 @@
       animation:fitBorderAngle 5s linear infinite;
     }
   }
+  @keyframes planHaloPulse{
+    0%,100%{
+      box-shadow:
+        0 0 14px rgba(0,168,235,.18),
+        0 0 32px rgba(0,168,235,.1),
+        0 18px 42px rgba(0,0,0,.28);
+    }
+    50%{
+      box-shadow:
+        0 0 22px rgba(0,168,235,.52),
+        0 0 52px rgba(0,168,235,.3),
+        0 18px 42px rgba(0,0,0,.28);
+    }
+  }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    .plan-cell.is-popular,
+    .plan-cell.is-featured{
+      animation:none !important;
+      box-shadow:
+        0 0 18px rgba(0,168,235,.32),
+        0 0 40px rgba(0,168,235,.16),
+        0 18px 42px rgba(0,0,0,.28);
+    }
     .plan-cell.is-popular::before,
     .plan-cell.is-featured::before{
       animation:none !important;
@@ -2343,7 +2355,7 @@
       white-space:nowrap;
     }
     .plan-cell.is-popular .plan-cell-flag{
-      animation:planPopularPulse 2.2s ease-in-out infinite, planFlagBounce 1.55s ease-in-out infinite;
+      animation:planPopularPulse 2.2s ease-in-out infinite, planFlagBounce 2.4s ease-in-out infinite;
     }
   }
   /* cards estreitos: a frase continua em uma linha, sem sair do card */
@@ -2354,8 +2366,9 @@
     }
   }
   @keyframes planFlagBounce{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(-4px); }
+    0%, 64%, 100%{ transform:translateY(0); }
+    76%{ transform:translateY(-3px); }
+    88%{ transform:translateY(0); }
   }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
     .plan-cell.is-popular .plan-cell-flag{
