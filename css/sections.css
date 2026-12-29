@@ -1558,22 +1558,34 @@
     justify-items:center;
     gap:.55rem 1.35rem;
   }
-  /* a frase do meio fica no centro da faixa, alinhada ao título */
-  @media (min-width:980px){
-    .plans-includes-list{
-      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-      align-items:center;
-      justify-items:stretch;
-    }
-    .plans-includes-list li:first-child{ justify-self:start; }
-    .plans-includes-list li:nth-child(2){ justify-self:center; }
-    .plans-includes-list li:last-child{ justify-self:end; }
-  }
   .plans-includes-list li{
     position:relative;
     padding-left:1.15rem;
     font-size:.88rem;
     color:rgba(245,247,250,.88);
+    /* o texto, e não o check, fica no centro do título */
+    transform:translateX(-0.575rem);
+  }
+  /* lado a lado só quando a frase do meio cabe centralizada, com o mesmo espaço dos dois lados */
+  @media (min-width:1024px){
+    .plans-includes-list{
+      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+      align-items:center;
+      justify-items:stretch;
+      column-gap:1.6rem;
+    }
+    .plans-includes-list li:first-child{
+      justify-self:end;
+      transform:none;
+    }
+    .plans-includes-list li:nth-child(2){
+      justify-self:center;
+      transform:translateX(-0.575rem);
+    }
+    .plans-includes-list li:last-child{
+      justify-self:start;
+      transform:translateX(-1.15rem);
+    }
   }
   .plans-includes-list li::before{
     content:"✓";
@@ -1721,7 +1733,7 @@
 
   .plan-cell-flag{
     position:absolute; top:1rem; right:1rem;
-    font-family:var(--font-mono); font-size:.58rem; font-weight:700; letter-spacing:.12em;
+    font-family:var(--font-body); font-size:.58rem; font-weight:700; letter-spacing:.04em;
     text-transform:uppercase; color:#041018;
     background:var(--accent); padding:.28rem .5rem;
   }
@@ -2275,16 +2287,8 @@
         inset 0 0 18px rgba(0,168,235,.08);
     }
     .plans-includes-list{
-      display:grid;
-      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-      align-items:center;
-      justify-items:stretch;
-      gap:1rem 1.5rem;
       width:100%;
     }
-    .plans-includes-list li:first-child{ justify-self:start; }
-    .plans-includes-list li:nth-child(2){ justify-self:center; }
-    .plans-includes-list li:last-child{ justify-self:end; }
     .plans-includes-list li{
       font-weight:700;
       color:#F5F7FA;
