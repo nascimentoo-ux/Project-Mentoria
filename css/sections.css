@@ -1065,7 +1065,7 @@
     font-size:.92rem; line-height:1.5;
     color:rgba(245,247,250,.88);
   }
-  .fit-col.no .fit-txt{ color:rgba(245,247,250,.68); }
+  .fit-col.no .fit-txt{ color:rgba(245,247,250,.88); }
 
   @media (prefers-reduced-motion: reduce){
     .fit-kicker,
