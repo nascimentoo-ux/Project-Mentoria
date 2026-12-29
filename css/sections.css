@@ -2284,10 +2284,12 @@
     .plan-cell.is-featured{
       --fit-border-angle:0deg;
       overflow:visible;
-      border-color:transparent;
+      border:none;
+      outline:none;
+      /* sombra larga atrás do card, sem anel colado na borda */
       box-shadow:
-        0 0 18px rgba(0,168,235,.32),
-        0 0 40px rgba(0,168,235,.16),
+        0 14px 42px rgba(0,168,235,.28),
+        0 0 64px rgba(0,168,235,.16),
         0 18px 42px rgba(0,0,0,.28);
       animation:planHaloPulse 2.8s ease-in-out infinite;
     }
@@ -2299,7 +2301,12 @@
     }
     .plan-cell.is-popular:hover,
     .plan-cell.is-featured:hover{
-      border-color:transparent;
+      border:none;
+      outline:none;
+    }
+    .plan-cell.is-popular::after,
+    .plan-cell.is-featured::after{
+      content:none;
     }
     .plan-cell.is-popular::before,
     .plan-cell.is-featured::before{
@@ -2310,25 +2317,24 @@
       z-index:2;
       padding:2px;
       pointer-events:none;
-      /* duas faixas opostas: cabeça intensa e cauda que some, cerca de 1/3 da volta */
+      /* duas faixas curtas e opostas: o resto da volta fica transparente, sem trilho */
       background:conic-gradient(
         from var(--fit-border-angle),
         transparent 0%,
-        rgba(73,202,255,.12) 5%,
-        rgba(73,202,255,.38) 13%,
-        rgba(0,168,235,.78) 24%,
-        rgba(73,202,255,1) 31%,
-        #b7f3ff 33%,
-        transparent 33.5%,
+        rgba(73,202,255,.2) 2%,
+        rgba(73,202,255,.62) 6%,
+        rgba(0,168,235,.95) 10%,
+        #b7f3ff 12%,
+        transparent 12.8%,
         transparent 50%,
-        rgba(73,202,255,.12) 55%,
-        rgba(73,202,255,.38) 63%,
-        rgba(0,168,235,.78) 74%,
-        rgba(73,202,255,1) 81%,
-        #b7f3ff 83%,
-        transparent 83.5%,
+        rgba(73,202,255,.2) 52%,
+        rgba(73,202,255,.62) 56%,
+        rgba(0,168,235,.95) 60%,
+        #b7f3ff 62%,
+        transparent 62.8%,
         transparent 100%
       );
+      filter:drop-shadow(0 0 5px rgba(73,202,255,.8));
       -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
@@ -2343,14 +2349,14 @@
   @keyframes planHaloPulse{
     0%,100%{
       box-shadow:
-        0 0 14px rgba(0,168,235,.18),
-        0 0 32px rgba(0,168,235,.1),
+        0 12px 34px rgba(0,168,235,.16),
+        0 0 48px rgba(0,168,235,.1),
         0 18px 42px rgba(0,0,0,.28);
     }
     50%{
       box-shadow:
-        0 0 22px rgba(0,168,235,.52),
-        0 0 52px rgba(0,168,235,.3),
+        0 16px 52px rgba(0,168,235,.46),
+        0 0 72px rgba(0,168,235,.24),
         0 18px 42px rgba(0,0,0,.28);
     }
   }
@@ -2359,8 +2365,8 @@
     .plan-cell.is-featured{
       animation:none !important;
       box-shadow:
-        0 0 18px rgba(0,168,235,.32),
-        0 0 40px rgba(0,168,235,.16),
+        0 14px 42px rgba(0,168,235,.28),
+        0 0 64px rgba(0,168,235,.16),
         0 18px 42px rgba(0,0,0,.28);
     }
     .plan-cell.is-popular::before,
