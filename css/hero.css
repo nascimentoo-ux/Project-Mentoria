@@ -341,6 +341,16 @@
     .hero-status::before{ animation:none !important; }
     .hero-status::before{ opacity:.35; }
   }
+  /* Desktop: a linha do status sai da JetBrains Mono, pequena e em caixa alta */
+  @media (min-width:980px){
+    .hero-status{
+      font-family:var(--font-body);
+      font-size:.82rem;
+      font-weight:500;
+      letter-spacing:.01em;
+      text-transform:none;
+    }
+  }
 
   /* foto do personal sangrando pela direita e dissolvendo no fundo */
   .hero-photo{
