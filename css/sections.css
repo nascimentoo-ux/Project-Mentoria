@@ -2154,3 +2154,78 @@
       color:#0098DC;
     }
   }
+
+  /* Desktop: bloco da consultoria no formato da referência, com o mesmo conteúdo */
+  @media (min-width:980px){
+    #final .final-panel{
+      width:min(100%, 58rem);
+    }
+    #final h2{
+      white-space:normal;
+      font-family:"Oswald", var(--font-display);
+      font-weight:700;
+      font-size:clamp(2.7rem, 3.7vw, 3.55rem);
+      line-height:.92;
+      letter-spacing:.01em;
+    }
+    #final h2 .final-title-a,
+    #final h2 em{
+      display:block;
+    }
+    #final .final-flow{
+      width:100%;
+      margin-top:1.15rem;
+    }
+    #final .final-flow-head{
+      margin:0 0 1.35rem;
+      font-family:var(--font-body);
+      font-size:.95rem;
+      font-weight:500;
+      letter-spacing:.01em;
+      text-transform:none;
+      color:rgba(245,247,250,.78);
+    }
+    #final .final-flow-list{
+      grid-template-columns:1fr 1fr;
+      gap:.85rem;
+    }
+    #final .final-flow-list li{
+      grid-template-columns:2.35rem 1fr;
+      gap:.8rem;
+      align-items:start;
+      padding:1rem 1rem 1.05rem;
+      border:1px solid rgba(0,183,255,.22);
+      border-radius:14px;
+      background:
+        linear-gradient(160deg, rgba(0,183,255,.08) 0%, transparent 58%),
+        rgba(7,9,13,.78);
+    }
+    #final .final-flow-list li:last-child{
+      padding-bottom:1.05rem;
+    }
+    #final .final-flow-n{
+      display:grid;
+      place-items:center;
+      width:2.35rem;
+      height:2.35rem;
+      padding:0;
+      border-radius:8px;
+      background:var(--accent);
+      color:#041018;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.02em;
+      line-height:1;
+    }
+    #final .final-flow-list strong{
+      color:var(--accent);
+      font-size:1rem;
+      line-height:1.25;
+    }
+    #final .final-flow-list p{
+      margin-top:.38rem;
+      font-size:.8rem;
+      line-height:1.45;
+      color:rgba(245,247,250,.72);
+    }
+  }
