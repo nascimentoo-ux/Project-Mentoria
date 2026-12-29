@@ -1,6 +1,7 @@
 const DESKTOP = 980;
 const ORIG_MAX = 920;
-const EDGE = 4;
+const WIDE_MAX = 1047;
+const EDGE = 8;
 const MIN_GAP = 8;
 const MIN_INSET = 6;
 
@@ -40,7 +41,7 @@ function originalAnchor(strip) {
   const contentWidth = contentRight - contentLeft;
   const width = Math.min(ORIG_MAX, contentWidth);
   const left = contentLeft + (contentWidth - width) / 2;
-  return { left, right: left + width, width, center: left + width / 2 };
+  return { left, right: left + width, width, center: left + width / 2, contentLeft };
 }
 
 function placeItem(item, left, listLeft) {
@@ -69,52 +70,39 @@ export function initPlansIncludes() {
     const texts = items.map(textRect);
     const checkPad = parseFloat(getComputedStyle(items[0]).paddingLeft);
     const rowHeight = Math.max(...boxes.map((box) => box.height));
+    const center = anchor.center;
 
-    const videoRight = anchor.right - inset;
-    const videoLeft = videoRight - boxes[2].width;
-    const midTextLeft = anchor.center - texts[1].width / 2;
-    const midBoxLeft = midTextLeft - checkPad;
-    const gap = videoLeft - (anchor.center + texts[1].width / 2);
-    const leftBoxLeft = midBoxLeft - gap - boxes[0].width;
-    const stripLeft = leftBoxLeft - inset;
-    const stripRight = anchor.right;
-    const fits = gap > MIN_GAP
-      && stripLeft >= EDGE
-      && stripRight <= window.innerWidth - EDGE;
+    const wideFits = center - WIDE_MAX / 2 >= EDGE && center + WIDE_MAX / 2 <= window.innerWidth - EDGE;
+    const width = wideFits ? WIDE_MAX : anchor.width;
+    const stripLeft = center - width / 2;
+    const stripRight = center + width / 2;
 
-    const container = strip.closest(".container");
-    const containerRect = container.getBoundingClientRect();
-    const contentLeft = containerRect.left + parseFloat(getComputedStyle(container).paddingLeft);
-    if (fits) {
-      strip.style.width = `${stripRight - stripLeft}px`;
-      strip.style.maxWidth = "none";
-      strip.style.marginLeft = `${stripLeft - contentLeft}px`;
-      strip.style.marginRight = "auto";
-    } else {
-      strip.style.width = `${anchor.width}px`;
-      strip.style.maxWidth = "none";
-      strip.style.marginLeft = `${anchor.left - contentLeft}px`;
-      strip.style.marginRight = "auto";
-    }
+    strip.style.width = `${width}px`;
+    strip.style.maxWidth = "none";
+    strip.style.marginLeft = `${stripLeft - anchor.contentLeft}px`;
+    strip.style.marginRight = "auto";
 
     const kickerRect = kicker.getBoundingClientRect();
-    const kickerShift = anchor.center - (kickerRect.left + kickerRect.right) / 2;
-    kicker.style.transform = `translateX(${kickerShift}px)`;
+    kicker.style.transform = `translateX(${center - (kickerRect.left + kickerRect.right) / 2}px)`;
 
     const listRect = list.getBoundingClientRect();
     list.style.position = "relative";
     list.style.height = `${rowHeight}px`;
 
-    const placedVideoLeft = fits ? videoLeft : anchor.right - inset - boxes[2].width;
-    let placedLeft = fits ? leftBoxLeft : anchor.left + inset;
-    if (!fits) {
-      const maxLeft = midBoxLeft - MIN_GAP - boxes[0].width;
-      const minLeft = anchor.left + MIN_INSET;
-      if (placedLeft > maxLeft) placedLeft = Math.max(minLeft, maxLeft);
-    }
-    placeItem(items[0], placedLeft, listRect.left);
+    const midTextLeft = center - texts[1].width / 2;
+    const midBoxLeft = midTextLeft - checkPad;
+    const videoLeft = stripRight - inset - boxes[2].width;
+    const gap = videoLeft - (center + texts[1].width / 2);
+    const equalLeft = midBoxLeft - gap - boxes[0].width;
+    const minLeft = stripLeft + MIN_INSET;
+    const edgeLeft = stripLeft + inset;
+    let leftBoxLeft = equalLeft >= edgeLeft - 0.5 ? equalLeft : edgeLeft;
+    const maxLeft = midBoxLeft - MIN_GAP - boxes[0].width;
+    if (leftBoxLeft > maxLeft) leftBoxLeft = Math.max(minLeft, maxLeft);
+
+    placeItem(items[0], leftBoxLeft, listRect.left);
     placeItem(items[1], midBoxLeft, listRect.left);
-    placeItem(items[2], placedVideoLeft, listRect.left);
+    placeItem(items[2], videoLeft, listRect.left);
   };
 
   layout();
