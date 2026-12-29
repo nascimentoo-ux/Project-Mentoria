@@ -759,13 +759,26 @@
     .method-cycle{
       height:auto;
       align-self:start;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      --method-cycle-border-angle:0deg;
+      animation:methodCycleBorderAngle 5s linear infinite;
+      /* o brilho do painel nasce à direita e atravessa B e D;
+         um fundo opaco iguala o entorno dos quatro cards sem mudar o tamanho */
+      background:var(--ink-soft);
+      border-radius:12px;
+      box-shadow:0 0 0 12px var(--ink-soft);
     }
     .method-cycle li{
+      width:100%;
+      min-width:0;
       height:90px;
       justify-content:flex-start;
       padding-top:19.8px;
       padding-bottom:12px;
       gap:0;
+      background:
+        linear-gradient(160deg, rgba(0,168,235,.1) 0%, transparent 55%),
+        #07090d;
     }
     .method-cycle strong{
       height:19px;
@@ -774,10 +787,11 @@
     .method-cycle li > span:last-child{
       margin-top:18.2px;
     }
-    /* mesma borda, brilho girando e curva do widget Perfil alinhado */
+    /* mesma borda, brilho girando e curva do widget Perfil alinhado.
+       O ângulo vem do grupo, para a luz cair no mesmo trecho relativo
+       da borda nos quatro cards, mesmo que a caixa arredonde 1px. */
     .method-cycle li{
       border-radius:12px;
-      --fit-border-angle:0deg;
     }
     .method-cycle li::before{
       content:"";
@@ -788,7 +802,7 @@
       padding:2px;
       pointer-events:none;
       background:conic-gradient(
-        from var(--fit-border-angle),
+        from var(--method-cycle-border-angle),
         transparent 0%,
         rgba(0,168,235,.15) 6%,
         rgba(0,168,235,.85) 12%,
@@ -804,7 +818,7 @@
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
       mask-composite:exclude;
-      animation:fitBorderAngle 5s linear infinite;
+      animation:none;
     }
     .method-cycle li > strong,
     .method-cycle li > span:last-child{
@@ -812,7 +826,12 @@
       z-index:1;
     }
   }
+  @keyframes methodCycleBorderAngle{
+    from{ --method-cycle-border-angle:0deg; }
+    to{ --method-cycle-border-angle:360deg; }
+  }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    .method-cycle{ animation:none !important; }
     .method-cycle li::before{ animation:none !important; }
   }
 

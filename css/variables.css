@@ -36,3 +36,10 @@
     inherits: false;
     initial-value: 0deg;
   }
+
+  /* um único ângulo herdado pelos quatro cards do ciclo, no desktop */
+  @property --method-cycle-border-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+  }
