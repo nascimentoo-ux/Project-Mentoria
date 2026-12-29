@@ -37,6 +37,13 @@
     initial-value: 0deg;
   }
 
+  /* ângulo do brilho dos planos 02 e 05; herda para o pseudo que desenha a luz */
+  @property --plan-glow-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+  }
+
   /* um único ângulo herdado pelos quatro cards do ciclo, no desktop */
   @property --method-cycle-border-angle {
     syntax: "<angle>";

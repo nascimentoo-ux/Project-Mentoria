@@ -2279,17 +2279,16 @@
       color:var(--accent);
     }
 
-    /* planos 2 e 5: halo pulsando atrás e duas faixas de luz por fora, sem linha fixa */
+    /* planos 2 e 5: halo pulsando atrás e a luz de antes passando por fora, sem a linha fixa */
     .plan-cell.is-popular,
     .plan-cell.is-featured{
-      --fit-border-angle:0deg;
+      --plan-glow-angle:0deg;
       overflow:visible;
       border:none;
       outline:none;
-      /* sombra larga atrás do card, sem anel colado na borda */
       box-shadow:
-        0 14px 42px rgba(0,168,235,.28),
-        0 0 64px rgba(0,168,235,.16),
+        0 0 18px rgba(0,168,235,.32),
+        0 0 40px rgba(0,168,235,.16),
         0 18px 42px rgba(0,0,0,.28);
       animation:planHaloPulse 2.8s ease-in-out infinite;
     }
@@ -2304,52 +2303,51 @@
       border:none;
       outline:none;
     }
-    /* duas faixas andam pela borda em distância constante: o canto não acelera nem salta */
-    .plan-cell.is-popular::before,
-    .plan-cell.is-featured::before,
     .plan-cell.is-popular::after,
     .plan-cell.is-featured::after{
+      content:none;
+    }
+    .plan-cell.is-popular::before,
+    .plan-cell.is-featured::before{
       content:"";
       position:absolute;
-      left:0;
-      top:0;
-      right:auto;
-      width:78px;
-      height:2px;
-      padding:0;
-      border-radius:2px;
+      inset:-4px;
+      border-radius:inherit;
       z-index:2;
+      padding:2px;
       pointer-events:none;
-      opacity:1;
-      background:linear-gradient(90deg, transparent 0%, rgba(73,202,255,.28) 28%, rgba(0,168,235,.95) 68%, #d7f8ff 100%);
-      box-shadow:0 0 8px rgba(73,202,255,.75);
-      offset-path:inset(-4px round 8px);
-      offset-rotate:auto;
-      offset-anchor:100% 50%;
-      offset-distance:0%;
-      animation:planBandTravel 6s linear infinite;
+      background:conic-gradient(
+        from var(--plan-glow-angle),
+        transparent 0%,
+        rgba(73,202,255,.28) 6%,
+        rgba(73,202,255,1) 12%,
+        rgba(0,168,235,.7) 18%,
+        transparent 28%,
+        transparent 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite:exclude;
+      /* o ângulo anda em pixels por segundo; a volta fica um pouco mais lenta que os 5s de antes */
+      animation:none;
     }
-    .plan-cell.is-popular::after,
-    .plan-cell.is-featured::after{
-      offset-distance:50%;
-      animation-delay:-3s;
-    }
-  }
-  @keyframes planBandTravel{
-    from{ offset-distance:0%; }
-    to{ offset-distance:100%; }
   }
   @keyframes planHaloPulse{
     0%,100%{
       box-shadow:
-        0 12px 34px rgba(0,168,235,.16),
-        0 0 48px rgba(0,168,235,.1),
+        0 0 14px rgba(0,168,235,.18),
+        0 0 32px rgba(0,168,235,.1),
         0 18px 42px rgba(0,0,0,.28);
     }
     50%{
       box-shadow:
-        0 16px 52px rgba(0,168,235,.46),
-        0 0 72px rgba(0,168,235,.24),
+        0 0 22px rgba(0,168,235,.52),
+        0 0 52px rgba(0,168,235,.3),
         0 18px 42px rgba(0,0,0,.28);
     }
   }
@@ -2358,14 +2356,12 @@
     .plan-cell.is-featured{
       animation:none !important;
       box-shadow:
-        0 14px 42px rgba(0,168,235,.28),
-        0 0 64px rgba(0,168,235,.16),
+        0 0 18px rgba(0,168,235,.32),
+        0 0 40px rgba(0,168,235,.16),
         0 18px 42px rgba(0,0,0,.28);
     }
     .plan-cell.is-popular::before,
-    .plan-cell.is-featured::before,
-    .plan-cell.is-popular::after,
-    .plan-cell.is-featured::after{
+    .plan-cell.is-featured::before{
       animation:none !important;
     }
   }
