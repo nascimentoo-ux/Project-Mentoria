@@ -2286,6 +2286,10 @@
       overflow:visible;
       border:none;
       outline:none;
+      background:
+        radial-gradient(ellipse 85% 46% at 50% 0%, rgba(0,168,235,.22) 0%, transparent 58%),
+        linear-gradient(180deg, rgba(0,168,235,.1) 0%, transparent 40%),
+        rgba(8,14,22,.9);
       box-shadow:
         0 0 18px rgba(0,168,235,.32),
         0 0 40px rgba(0,168,235,.16),
@@ -2311,7 +2315,7 @@
     .plan-cell.is-featured::before{
       content:"";
       position:absolute;
-      inset:-4px;
+      inset:0;
       border-radius:inherit;
       z-index:2;
       padding:2px;
@@ -2366,7 +2370,7 @@
     }
   }
 
-  /* Desktop: badge do plano 2 sobe e desce; pagamento dos 5 planos um pouco maior e em negrito */
+  /* Desktop: selos dos planos 02 e 05 vêm para frente e para trás, em fases opostas */
   @media (min-width:980px){
     .plan-cell-term{
       font-weight:700;
@@ -2375,8 +2379,19 @@
       letter-spacing:0;
       white-space:nowrap;
     }
-    .plan-cell.is-popular .plan-cell-flag{
-      animation:planPopularPulse 2.2s ease-in-out infinite, planFlagBounce 2.4s ease-in-out infinite;
+    .plan-cell.is-popular .plan-cell-flag,
+    .plan-cell.is-featured .plan-cell-flag{
+      z-index:3;
+      top:.92rem;
+      right:.78rem;
+      font-size:.64rem;
+      letter-spacing:.08em;
+      padding:.34rem .56rem;
+      transform-origin:center center;
+      animation:planFlagFloat 2s ease-in-out infinite;
+    }
+    .plan-cell.is-featured .plan-cell-flag{
+      animation-delay:-1s;
     }
   }
   /* cards estreitos: a frase continua em uma linha, sem sair do card */
@@ -2386,13 +2401,14 @@
       font-size:min(.675rem, calc(100cqi / 18.05));
     }
   }
-  @keyframes planFlagBounce{
-    0%, 64%, 100%{ transform:translateY(0); }
-    76%{ transform:translateY(-3px); }
-    88%{ transform:translateY(0); }
+  @keyframes planFlagFloat{
+    0%, 100%{ transform:translateY(1.25px) scale(.985); }
+    50%{ transform:translateY(-1.5px) scale(1.018); }
   }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
-    .plan-cell.is-popular .plan-cell-flag{
-      animation:planPopularPulse 2.2s ease-in-out infinite;
+    .plan-cell.is-popular .plan-cell-flag,
+    .plan-cell.is-featured .plan-cell-flag{
+      animation:none;
+      transform:none;
     }
   }
