@@ -1585,7 +1585,7 @@
       grid-column:1 / -1;
     }
   }
-  /* desktop: frase do meio no centro do título; Vídeos de execução de volta à direita */
+  /* desktop: Vídeos de execução no meio, Treino à direita, faixa centralizada */
   @media (min-width:980px){
     .plans-includes-list{
       grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
@@ -1594,16 +1594,19 @@
       width:100%;
     }
     .plans-includes-list li:first-child{
+      order:1;
       justify-self:start;
       transform:none;
     }
     .plans-includes-list li:nth-child(2){
-      justify-self:center;
-      transform:translateX(-0.575rem);
-    }
-    .plans-includes-list li:last-child{
+      order:3;
       justify-self:end;
       transform:none;
+    }
+    .plans-includes-list li:last-child{
+      order:2;
+      justify-self:center;
+      transform:translateX(-0.575rem);
     }
   }
   .plans-includes-list li::before{
@@ -2409,7 +2412,7 @@
     }
   }
 
-  /* Desktop: selos dos planos 02 e 05 vêm para frente e para trás, em fases opostas */
+  /* Desktop: selos dos planos 02 e 05 vêm para frente e para trás, juntos */
   @media (min-width:980px){
     .plan-cell-term{
       font-weight:700;
@@ -2424,9 +2427,7 @@
       font-weight:700;
       transform-origin:center center;
       animation:planFlagFloat 2s ease-in-out infinite;
-    }
-    .plan-cell.is-featured .plan-cell-flag{
-      animation-delay:-1s;
+      animation-delay:0s;
     }
   }
   /* cards estreitos: a frase continua em uma linha, sem sair do card */

@@ -1,9 +1,6 @@
 const DESKTOP = 980;
 const ORIG_MAX = 920;
-const BASE_WIDE = 1047;
-const EDGE = 8;
-const MIN_GAP = 8;
-const MIN_INSET = 6;
+const MIN_GAP = 12;
 
 function textRect(el) {
   const texts = [...el.childNodes].filter((node) => node.nodeType === 3 && node.textContent.trim());
@@ -27,6 +24,7 @@ function clearInline(strip, kicker, list, items) {
     item.style.position = "";
     item.style.left = "";
     item.style.top = "";
+    item.style.order = "";
     item.style.transform = "";
     item.style.margin = "";
   });
@@ -66,51 +64,43 @@ export function initPlansIncludes() {
 
     const anchor = originalAnchor(strip);
     const inset = parseFloat(getComputedStyle(strip).paddingLeft);
+    const border = parseFloat(getComputedStyle(strip).borderLeftWidth) || 0;
     const boxes = items.map((item) => item.getBoundingClientRect());
     const texts = items.map(textRect);
     const checkPad = parseFloat(getComputedStyle(items[0]).paddingLeft);
     const rowHeight = Math.max(...boxes.map((box) => box.height));
     const center = anchor.center;
 
-    const midTextLeft = center - texts[1].width / 2;
-    const midBoxLeft = midTextLeft - checkPad;
-    const border = parseFloat(getComputedStyle(strip).borderRightWidth) || 0;
-    const videoLeft = anchor.right - border - inset - boxes[2].width;
-    const gap = videoLeft - (center + texts[1].width / 2);
-    const equalLeft = midBoxLeft - gap - boxes[0].width;
-
-    const neededLeft = equalLeft - inset - border;
-    const neededWidth = Math.max(BASE_WIDE, Math.ceil((center - neededLeft) * 2));
-    const wideFits = neededWidth <= window.innerWidth - EDGE * 2;
-    const width = wideFits ? neededWidth : anchor.width;
-    const stripLeft = center - width / 2;
-    const stripRight = center + width / 2;
-
-    strip.style.width = `${width}px`;
+    strip.style.width = `${anchor.width}px`;
     strip.style.maxWidth = "none";
-    strip.style.marginLeft = `${stripLeft - anchor.contentLeft}px`;
+    strip.style.marginLeft = "auto";
     strip.style.marginRight = "auto";
-
-    const kickerRect = kicker.getBoundingClientRect();
-    kicker.style.transform = `translateX(${center - (kickerRect.left + kickerRect.right) / 2}px)`;
 
     const listRect = list.getBoundingClientRect();
     list.style.position = "relative";
     list.style.height = `${rowHeight}px`;
 
-    const edgeLeft = stripLeft + inset;
-    let leftBoxLeft = equalLeft >= edgeLeft - 0.5 ? equalLeft : edgeLeft;
-    const maxLeft = midBoxLeft - MIN_GAP - boxes[0].width;
-    if (leftBoxLeft > maxLeft) leftBoxLeft = Math.max(stripLeft + MIN_INSET, maxLeft);
+    // Desktop: Anamnese, Vídeos de execução, Treino 100% individualizado no App.
+    const leftItem = items[0];
+    const rightItem = items[1];
+    const midItem = items[2];
+    const midTextLeft = center - texts[2].width / 2;
+    const midBoxLeft = midTextLeft - checkPad;
+    const midTextRight = center + texts[2].width / 2;
 
-    let placedVideoLeft = videoLeft;
-    if (placedVideoLeft + boxes[2].width > stripRight - MIN_INSET) {
-      placedVideoLeft = stripRight - inset - boxes[2].width;
-    }
+    const stripBox = strip.getBoundingClientRect();
+    const innerLeft = stripBox.left + border + inset;
+    const innerRight = stripBox.right - border - inset;
+    const gapLeft = midBoxLeft - boxes[0].width - innerLeft;
+    const gapRight = innerRight - boxes[1].width - midTextRight;
+    const gap = Math.max(MIN_GAP, Math.min(gapLeft, gapRight));
 
-    placeItem(items[0], leftBoxLeft, listRect.left);
-    placeItem(items[1], midBoxLeft, listRect.left);
-    placeItem(items[2], placedVideoLeft, listRect.left);
+    const leftBoxLeft = midBoxLeft - gap - boxes[0].width;
+    const rightBoxLeft = midTextRight + gap;
+
+    placeItem(leftItem, leftBoxLeft, listRect.left);
+    placeItem(midItem, midBoxLeft, listRect.left);
+    placeItem(rightItem, rightBoxLeft, listRect.left);
   };
 
   layout();
