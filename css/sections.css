@@ -1345,6 +1345,32 @@
     #beneficios .bento-ico svg{
       stroke-width:1.9;
     }
+    /* título ao lado do ícone, centrado com ele; texto e chips continuam abaixo */
+    #beneficios .bento-card{
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      grid-template-rows:auto auto 1fr;
+      align-content:start;
+      column-gap:.85rem;
+    }
+    #beneficios .bento-card .bento-ico{
+      grid-column:1;
+      grid-row:1;
+      align-self:center;
+    }
+    #beneficios .bento-card h3{
+      grid-column:2;
+      grid-row:1;
+      align-self:center;
+      padding-right:1.6rem;
+    }
+    #beneficios .bento-card p,
+    #beneficios .bento-card .bento-steps{
+      grid-column:1 / -1;
+    }
+    #beneficios .bento-card .bento-steps{
+      align-self:end;
+    }
     #beneficios .bento-steps-arrow{
       background:linear-gradient(90deg, rgba(0,183,255,.35), var(--accent));
       box-shadow:0 0 6px rgba(0,183,255,.45);
