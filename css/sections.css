@@ -1113,11 +1113,13 @@
       -webkit-text-stroke:.55px currentColor;
       paint-order:stroke fill;
     }
+    /* sem a sombra preta em volta dos widgets; fica só o contorno colorido */
+    .fit-col.yes{
+      box-shadow:0 0 0 1px rgba(0,168,235,.08);
+    }
     .fit-col.no{
       --fit-border-angle:0deg;
-      box-shadow:
-        0 0 0 1px rgba(255,72,72,.08),
-        0 12px 36px rgba(0,0,0,.28);
+      box-shadow:0 0 0 1px rgba(255,72,72,.08);
     }
     .fit-col.no::before{
       inset:0;
