@@ -126,6 +126,15 @@
   }
   .hero-chips li:hover{ border-color:rgba(0,168,235,.5); background:rgba(0,168,235,.08); }
   .hero-chips svg{ width:16px; height:16px; color:var(--accent); flex-shrink:0; }
+  .hero-chips .chip-ico-d{ display:none; }
+  /* Desktop: texto branco e ícones com traço mais grosso */
+  @media (min-width:980px){
+    .hero-chips li{ color:#fff; }
+    /* a margem negativa mantém a largura do chip */
+    .hero-chips svg{ width:18px; height:18px; margin:0 -1px; overflow:visible; }
+    .hero-chips svg > :not(.chip-ico-d){ display:none; }
+    .hero-chips .chip-ico-d{ display:inline; }
+  }
 
   /* trilha do método: liga o hero à seção Processo */
   .hero-method{
