@@ -772,8 +772,6 @@
       height:auto;
       align-self:start;
       grid-template-columns:repeat(2, minmax(0, 1fr));
-      --method-cycle-border-angle:0deg;
-      animation:methodCycleBorderAngle 5s linear infinite;
     }
     .method-cycle li{
       width:100%;
@@ -794,29 +792,21 @@
     .method-cycle li > span:last-child{
       margin-top:18.2px;
     }
-    /* mesma borda, brilho girando e curva do widget Perfil alinhado.
-       O ângulo vem do grupo, para a luz cair no mesmo trecho relativo
-       da borda nos quatro cards, mesmo que a caixa arredonde 1px. */
+    /* mesma luz de borda do card "Treino individualizado".
+       O degradê vem do grupo, para os quatro cards andarem juntos. */
     .method-cycle li{
       border-radius:12px;
+      overflow:visible;
     }
     .method-cycle li::before{
       content:"";
       position:absolute;
-      inset:0;
-      border-radius:inherit;
-      z-index:0;
+      inset:-1px;
+      border-radius:12px;
+      z-index:2;
       padding:2px;
       pointer-events:none;
-      background:conic-gradient(
-        from var(--method-cycle-border-angle),
-        transparent 0%,
-        rgba(0,168,235,.15) 6%,
-        rgba(0,168,235,.85) 12%,
-        rgba(0,168,235,.55) 18%,
-        transparent 28%,
-        transparent 100%
-      );
+      background:var(--border-glow, none);
       -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
@@ -825,21 +815,12 @@
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
       mask-composite:exclude;
-      animation:none;
     }
     .method-cycle li > strong,
     .method-cycle li > span:last-child{
       position:relative;
       z-index:1;
     }
-  }
-  @keyframes methodCycleBorderAngle{
-    from{ --method-cycle-border-angle:0deg; }
-    to{ --method-cycle-border-angle:360deg; }
-  }
-  @media (min-width:980px) and (prefers-reduced-motion: reduce){
-    .method-cycle{ animation:none !important; }
-    .method-cycle li::before{ animation:none !important; }
   }
 
   /* ===== PARA QUEM — split interativo ===== */
@@ -1476,7 +1457,7 @@
       border-radius:14px;
       z-index:2;
       padding:2px;
-      background:var(--bento-glow, none);
+      background:var(--border-glow, none);
       animation:none;
     }
   }

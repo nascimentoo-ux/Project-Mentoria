@@ -44,13 +44,6 @@
     initial-value: 0deg;
   }
 
-  /* um único ângulo herdado pelos quatro cards do ciclo, no desktop */
-  @property --method-cycle-border-angle {
-    syntax: "<angle>";
-    inherits: true;
-    initial-value: 0deg;
-  }
-
   /* Desktop: barra fixa do topo um pouco mais baixa */
   @media (min-width:980px){
     :root{ --hd-h:clamp(66px, calc(74px * var(--scale)), 82px); }
