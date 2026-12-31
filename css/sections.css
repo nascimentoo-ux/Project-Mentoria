@@ -1759,8 +1759,8 @@
       letter-spacing:.04em;
     }
     #beneficios .bento-steps > span:not(.bento-steps-arrow){
-      /* texto leve e brilho contido */
-      color:#D5DDE7;
+      /* letra branca, com peso e brilho contidos */
+      color:#fff;
       font-weight:500;
       border-color:rgba(0,168,235,.5);
       background:rgba(0,168,235,.1);
