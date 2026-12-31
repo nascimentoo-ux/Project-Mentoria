@@ -1107,11 +1107,19 @@
     }
     .fit-tagline-base{ display:none; }
     .fit-tagline-desk{ display:inline; }
-    .fit-col-badge,
     .fit-divider-core{
       font-weight:700;
       -webkit-text-stroke:.55px currentColor;
       paint-order:stroke fill;
+    }
+    /* mesma fonte do selo "Método Elite40+" da capa */
+    .fit-col-badge{
+      font-family:'Exo 2',var(--font-body);
+      font-size:.84rem;
+      font-weight:600;
+      letter-spacing:.01em;
+      text-transform:none;
+      padding:.36rem .85rem;
     }
     /* sem a sombra preta em volta dos widgets; fica só o contorno colorido */
     .fit-col.yes{
@@ -1143,6 +1151,17 @@
         linear-gradient(#fff 0 0);
       mask-composite:exclude;
       animation:fitBorderAngle 5s linear infinite;
+    }
+    /* a luz cobre a própria borda, com o mesmo raio: sem falha na curva dos cantos */
+    .fit-col.yes,
+    .fit-col.no{ overflow:visible; }
+    .fit-col-glow,
+    .fit-col.no::after{ border-radius:11px; }
+    .fit-col.yes::before,
+    .fit-col.no::before{
+      inset:-1px;
+      border-radius:12px;
+      padding:2.5px;
     }
     .fit-ico--no{
       position:relative;
