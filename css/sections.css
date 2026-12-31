@@ -2168,6 +2168,7 @@
     color:var(--accent);
     font-weight:700;
   }
+  .plans-inc-ico{ display:none; }
 
   .plans-deck{
     position:relative;
@@ -2874,10 +2875,24 @@
       color:#F5F7FA;
       white-space:nowrap;
     }
-    .plans-includes-list li::before{
-      font-weight:700;
+    .plans-includes-kicker{ font-size:.86rem; }
+    .plans-includes-list li{ padding-left:1.4rem; }
+    .plans-includes-list li:last-child{ transform:translateX(-0.7rem); }
+    .plans-includes-list li::before{ content:none; }
+    .plans-inc-ico{
+      display:block;
+      position:absolute;
+      left:0;
+      top:50%;
+      width:15px;
+      height:15px;
+      margin-top:-7.5px;
       color:var(--accent);
+      overflow:visible;
     }
+    /* ponta de cima curvada nos cards de plano; a de baixo continua reta */
+    .plan-cell{ border-radius:12px 12px 0 0; }
+    .plan-cell::after{ border-radius:12px 12px 0 0; }
 
     /* planos 2 e 5: halo pulsando atrás e a luz de antes passando por fora, sem a linha fixa */
     .plan-cell.is-popular,
@@ -2954,6 +2969,40 @@
         0 0 52px rgba(0,168,235,.3),
         0 18px 42px rgba(0,0,0,.28);
     }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: no-preference){
+    .plans-inc-draw,
+    .plans-inc-draw--short,
+    .plans-inc-lift,
+    .plans-inc-play{
+      transform-box:fill-box;
+      transform-origin:center;
+      animation-duration:1.8s;
+      animation-timing-function:ease-in-out;
+      animation-iteration-count:infinite;
+    }
+    .plans-inc-draw{ stroke-dasharray:6; animation-name:plansIncDraw; animation-timing-function:linear; }
+    .plans-inc-draw--short{ stroke-dasharray:4; animation-name:plansIncDrawShort; }
+    .plans-inc-lift{ animation-name:plansIncLift; }
+    .plans-inc-play{ animation-name:plansIncPlay; }
+  }
+  @keyframes plansIncDraw{
+    0%{ stroke-dashoffset:6; }
+    45%{ stroke-dashoffset:0; }
+    100%{ stroke-dashoffset:6; }
+  }
+  @keyframes plansIncDrawShort{
+    0%{ stroke-dashoffset:4; }
+    45%{ stroke-dashoffset:0; }
+    100%{ stroke-dashoffset:4; }
+  }
+  @keyframes plansIncLift{
+    0%, 100%{ transform:translateY(1.2px); }
+    50%{ transform:translateY(-1.2px); }
+  }
+  @keyframes plansIncPlay{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.16); }
   }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
     .plan-cell.is-popular,
