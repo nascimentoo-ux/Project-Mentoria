@@ -1641,6 +1641,27 @@
     #beneficios .bento-card .bento-ico{ animation:none !important; }
   }
 
+  /* Desktop: borda mais grossa nos cards 02 a 05. Um traço interno soma 1px à borda,
+     porque uma borda de 2px pode ser arredondada para 1px em algumas telas. */
+  @media (min-width:980px){
+    #beneficios .bento-card:not(.bento-featured){
+      --bento-edge:rgba(0,168,235,.2);
+      border-color:var(--bento-edge);
+    }
+    #beneficios .bento-card:not(.bento-featured):hover{
+      --bento-edge:rgba(0,168,235,.42);
+    }
+    #beneficios .bento-card:not(.bento-featured)::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:13px;
+      pointer-events:none;
+      box-shadow:inset 0 0 0 1px var(--bento-edge);
+      transition:box-shadow .4s var(--ease);
+    }
+  }
+
   .bento-ico-dots{ display:none; }
   /* Desktop: cada ícone faz um movimento próprio dentro da caixa.
      Os cinco se mexem juntos por 3s e descansam 2s (ciclo de 5s, movimento até 60%).
