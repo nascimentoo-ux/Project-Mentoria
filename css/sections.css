@@ -1001,10 +1001,14 @@
     .cycle-ico--pulse .cycle-trace{ stroke-dasharray:.65 .35; animation:cycleTrace 1.8s linear infinite; }
     /* protocolo ativo: o raio vibra com energia */
     .cycle-ico--bolt g{ --ico-loop:1.6s; animation-name:cycleBolt; }
-    /* feedback direto: o celular vibra e as mensagens chegam */
-    .cycle-ico--phone g{ --ico-loop:2s; animation-name:cyclePhone; }
-    .cycle-ico--phone .cycle-msg1{ --ico-loop:2s; transform-origin:9.5px 7.5px; animation-name:cycleMsg; }
-    .cycle-ico--phone .cycle-msg2{ --ico-loop:2s; transform-origin:9.5px 11.5px; animation-name:cycleMsg; animation-delay:-1s; }
+    /* feedback direto: as linhas do celular se escrevem, como uma mensagem sendo digitada */
+    .cycle-ico--phone .cycle-msg1,
+    .cycle-ico--phone .cycle-msg2{
+      --ico-loop:3.6s;
+      animation-timing-function:linear;
+    }
+    .cycle-ico--phone .cycle-msg1{ animation-name:cycleWrite1; }
+    .cycle-ico--phone .cycle-msg2{ animation-name:cycleWrite2; }
     /* recalibragem: o ponteiro do medidor procura o ajuste */
     .cycle-ico--gauge .cycle-needle{ --ico-loop:3.2s; transform-origin:12px 15px; animation-name:cycleNeedle; }
   }
@@ -1019,17 +1023,17 @@
     60%{ transform:scale(1.12) rotate(10deg); }
     80%{ transform:scale(.97) rotate(-6deg); }
   }
-  @keyframes cyclePhone{
-    0%, 100%{ transform:rotate(0deg); }
-    16.67%{ transform:rotate(-10deg); }
-    33.33%{ transform:rotate(10deg); }
-    50%{ transform:rotate(-8deg); }
-    66.67%{ transform:rotate(8deg); }
-    83.33%{ transform:rotate(-4deg); }
+  @keyframes cycleWrite1{
+    0%{ stroke-dasharray:5; stroke-dashoffset:5; }
+    32%{ stroke-dasharray:5; stroke-dashoffset:0; }
+    78%{ stroke-dasharray:5; stroke-dashoffset:0; }
+    90%, 100%{ stroke-dasharray:5; stroke-dashoffset:5; }
   }
-  @keyframes cycleMsg{
-    0%, 100%{ transform:scaleX(1); }
-    50%{ transform:scaleX(.3); }
+  @keyframes cycleWrite2{
+    0%, 34%{ stroke-dasharray:3; stroke-dashoffset:3; }
+    62%{ stroke-dasharray:3; stroke-dashoffset:0; }
+    78%{ stroke-dasharray:3; stroke-dashoffset:0; }
+    90%, 100%{ stroke-dasharray:3; stroke-dashoffset:3; }
   }
   @keyframes cycleNeedle{
     0%, 100%{ transform:rotate(0deg); }
