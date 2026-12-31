@@ -2889,13 +2889,13 @@
       z-index:-1;
       pointer-events:none;
       box-shadow:
-        0 0 10px rgba(0,168,235,.12),
-        0 0 22px rgba(0,168,235,.07);
+        0 0 12px rgba(0,168,235,.18),
+        0 0 26px rgba(0,168,235,.1);
       animation:plansIncludesHalo 2.8s ease-in-out infinite;
     }
     .plans-includes-kicker{ font-size:.86rem; }
-    .plans-includes-list li{ padding-left:1.85rem; }
-    .plans-includes-list li:last-child{ transform:translateX(-0.92rem); }
+    .plans-includes-list li{ padding-left:1.62rem; }
+    .plans-includes-list li:last-child{ transform:translateX(-0.81rem); }
     .plans-includes-list li::before{ content:none; }
     .plans-inc-ico{
       display:block;
@@ -3025,13 +3025,13 @@
   @keyframes plansIncludesHalo{
     0%,100%{
       box-shadow:
-        0 0 8px rgba(0,168,235,.10),
-        0 0 18px rgba(0,168,235,.05);
+        0 0 10px rgba(0,168,235,.16),
+        0 0 22px rgba(0,168,235,.08);
     }
     50%{
       box-shadow:
-        0 0 14px rgba(0,168,235,.26),
-        0 0 28px rgba(0,168,235,.12);
+        0 0 16px rgba(0,168,235,.34),
+        0 0 32px rgba(0,168,235,.16);
     }
   }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
@@ -3050,8 +3050,8 @@
     .plans-includes::after{
       animation:none !important;
       box-shadow:
-        0 0 10px rgba(0,168,235,.12),
-        0 0 22px rgba(0,168,235,.07);
+        0 0 12px rgba(0,168,235,.18),
+        0 0 26px rgba(0,168,235,.1);
     }
   }
 
