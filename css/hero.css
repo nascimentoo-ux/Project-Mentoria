@@ -130,10 +130,95 @@
   /* Desktop: texto branco e ícones com traço mais grosso */
   @media (min-width:980px){
     .hero-chips li{ color:#fff; }
+    /* mesmo fundo e mesma borda azul de 2px dos cards de "O que você recebe" */
+    .hero-chips li,
+    .hero-chips li:hover{
+      --chip-edge:rgba(0,168,235,.2);
+      border-color:var(--chip-edge);
+      box-shadow:inset 0 0 0 1px var(--chip-edge);
+      background:
+        linear-gradient(165deg, rgba(24,31,41,.95) 0%, #0c1017 55%),
+        #0c1017;
+      transition:border-color .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .hero-chips li:hover{ --chip-edge:rgba(0,168,235,.42); }
     /* a margem negativa mantém a largura do chip */
     .hero-chips svg{ width:18px; height:18px; margin:0 -1px; overflow:visible; }
     .hero-chips svg > :not(.chip-ico-d){ display:none; }
     .hero-chips .chip-ico-d{ display:inline; }
+  }
+  /* Desktop: movimento próprio de cada ícone dos chips.
+     Os três se mexem juntos por 3s e descansam 2s (ciclo de 5s, movimento até 60%). */
+  @media (min-width:980px){
+    .hero-chips .chip-ico-d,
+    .hero-chips .chip-ico-d path{
+      transform-box:view-box;
+      transform-origin:12px 12px;
+      animation-duration:5s;
+      animation-timing-function:ease-in-out;
+      animation-iteration-count:infinite;
+    }
+    /* relógio: os ponteiros giram e o relógio treme como um despertador */
+    .hero-chips .chip-ico--clock{ animation-name:chipClockRing; }
+    .hero-chips .chip-hand-m{ animation-name:chipHandMin; }
+    .hero-chips .chip-hand-h{ animation-name:chipHandHour; }
+    /* check: apaga, se redesenha e confirma com dois pulsos */
+    .hero-chips .chip-ico--check{ animation-name:chipCheckPop; }
+    .hero-chips .chip-ico--check path{ stroke-dasharray:1 2; animation-name:chipCheckDraw; }
+    /* seta de alta: a linha sobe, a ponta aparece e a seta avança */
+    .hero-chips .chip-ico--trend{ animation-name:chipTrendPush; }
+    .hero-chips .chip-trend-line{ stroke-dasharray:1 2; animation-name:chipTrendDraw; }
+    .hero-chips .chip-trend-head{ transform-origin:21px 7px; animation-name:chipTrendHead; }
+  }
+  @keyframes chipClockRing{
+    0%, 60%, 100%{ transform:rotate(0deg) scale(1); }
+    6%, 40%{ transform:rotate(0deg) scale(1.12); }
+    42.4%{ transform:rotate(-14deg) scale(1.12); }
+    45%{ transform:rotate(14deg) scale(1.12); }
+    47.6%{ transform:rotate(-12deg) scale(1.12); }
+    50.2%{ transform:rotate(12deg) scale(1.12); }
+    52.8%{ transform:rotate(-8deg) scale(1.12); }
+    55.4%{ transform:rotate(6deg) scale(1.12); }
+  }
+  @keyframes chipHandMin{
+    0%{ transform:rotate(0deg); }
+    42%, 60%, 100%{ transform:rotate(720deg); }
+  }
+  @keyframes chipHandHour{
+    0%{ transform:rotate(0deg); }
+    42%, 60%, 100%{ transform:rotate(360deg); }
+  }
+  @keyframes chipCheckPop{
+    0%, 22%, 60%, 100%{ transform:scale(1) rotate(0deg); }
+    8%{ transform:scale(.85) rotate(0deg); }
+    29%{ transform:scale(1.3) rotate(-8deg); }
+    37%{ transform:scale(.95) rotate(0deg); }
+    45%{ transform:scale(1.22) rotate(6deg); }
+    53%{ transform:scale(.97) rotate(0deg); }
+  }
+  @keyframes chipCheckDraw{
+    0%, 26%, 60%, 100%{ stroke-dashoffset:0; opacity:1; }
+    8%, 12.6%{ stroke-dashoffset:1; opacity:1; }
+    9.6%, 11%{ stroke-dashoffset:1; opacity:0; }
+  }
+  @keyframes chipTrendPush{
+    0%, 32%, 46%, 60%, 100%{ transform:translate(0,0) scale(1); }
+    39%{ transform:translate(2.5px,-2.5px) scale(1.12); }
+    53%{ transform:translate(2px,-2px) scale(1.1); }
+  }
+  @keyframes chipTrendDraw{
+    0%, 27%, 60%, 100%{ stroke-dashoffset:0; opacity:1; }
+    8%, 12.6%{ stroke-dashoffset:1; opacity:1; }
+    9.6%, 11%{ stroke-dashoffset:1; opacity:0; }
+  }
+  @keyframes chipTrendHead{
+    0%, 34%, 60%, 100%{ transform:scale(1); opacity:1; }
+    5%, 25%{ transform:scale(0); opacity:0; }
+    30%{ transform:scale(1.2); opacity:1; }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    .hero-chips .chip-ico-d,
+    .hero-chips .chip-ico-d path{ animation:none !important; }
   }
 
   /* trilha do método: liga o hero à seção Processo */
