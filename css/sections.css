@@ -2980,65 +2980,73 @@
     /* borda inteira curvada nos cards de plano e na faixa */
     .plan-cell{ border-radius:12px; }
     .plan-cell::after{ border-radius:12px 12px 0 0; }
-    /* planos 01, 03 e 04: borda um pouco mais suave que .78, ainda acima do tom antigo .36.
-       O ::after continua na linha do topo; o traço interno vai no ::before.
+    /* planos 01, 03 e 04: borda um pouco mais suave que .64, ainda acima do tom antigo .36.
+       Um traço só, no mesmo raio, para a curva não abrir falha entre duas linhas.
+       A linha do topo fica só no trecho reto.
        A sombra em volta fica parada. */
     .plan-cell:not(.is-popular):not(.is-featured){
-      --plan-edge:rgba(0,168,235,.64);
-      border-color:var(--plan-edge);
+      --plan-edge:rgba(0,168,235,.52);
+      border:2.5px solid var(--plan-edge);
       box-shadow:
         0 0 0 1px rgba(0,168,235,.22),
         0 0 16px rgba(0,168,235,.2),
         0 12px 28px rgba(0,0,0,.22);
     }
     .plan-cell:not(.is-popular):not(.is-featured):hover{
-      --plan-edge:rgba(0,168,235,.78);
+      --plan-edge:rgba(0,168,235,.66);
       border-color:var(--plan-edge);
       box-shadow:0 22px 48px rgba(0,0,0,.32), 0 0 36px rgba(0,168,235,.22);
     }
     .plan-cell:not(.is-popular):not(.is-featured)::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      border-radius:12px;
-      pointer-events:none;
-      box-shadow:inset 0 0 0 1.5px var(--plan-edge);
-      transition:box-shadow .35s var(--ease);
+      content:none;
+    }
+    .plan-cell:not(.is-popular):not(.is-featured)::after{
+      left:12px;
+      right:12px;
+      border-radius:0;
     }
 
     .plan-cell .btn{
       border-radius:10px;
     }
 
-    /* planos 02 e 05: faixa azul mais clara atravessa o botão sem parar */
+    /* planos 02 e 05: faixa azul mais clara atravessa o botão.
+       O movimento usa transform e repete o mesmo desenho, sem salto no loop. */
     .plan-cell.is-popular .btn-accent,
     .plan-cell.is-featured .btn-accent{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
       background-color:var(--accent);
-      background-image:linear-gradient(
+      background-image:none;
+    }
+    .plan-cell.is-popular .btn-accent::after,
+    .plan-cell.is-featured .btn-accent::after{
+      content:"";
+      position:absolute;
+      top:0;
+      bottom:0;
+      left:0;
+      width:200%;
+      z-index:0;
+      pointer-events:none;
+      background:linear-gradient(
         110deg,
-        #00A8EB 0%,
-        #00A8EB 38%,
-        #7ad8ff 50%,
-        #00A8EB 62%,
-        #00A8EB 100%
+        transparent 0%,
+        transparent 16%,
+        rgba(168,232,255,.55) 25%,
+        transparent 34%,
+        transparent 66%,
+        rgba(168,232,255,.55) 75%,
+        transparent 84%,
+        transparent 100%
       );
-      background-size:220% 100%;
-      background-repeat:repeat;
-      animation:planBtnSheen 2.6s linear infinite;
+      animation:planBtnSheen 2.8s linear infinite;
     }
     .plan-cell.is-popular .btn-accent:hover,
     .plan-cell.is-featured .btn-accent:hover{
       background-color:var(--accent-soft);
-      background-image:linear-gradient(
-        110deg,
-        var(--accent-soft) 0%,
-        var(--accent-soft) 38%,
-        #9ae4ff 50%,
-        var(--accent-soft) 62%,
-        var(--accent-soft) 100%
-      );
-      background-size:220% 100%;
-      background-repeat:repeat;
+      background-image:none;
     }
 
     /* planos 01, 03 e 04: botão em contorno azul, sem o preenchimento dos planos 02 e 05 */
@@ -3118,8 +3126,8 @@
     }
   }
   @keyframes planBtnSheen{
-    from{ background-position:0 0; }
-    to{ background-position:220% 0; }
+    from{ transform:translate3d(0,0,0); }
+    to{ transform:translate3d(-50%,0,0); }
   }
   @keyframes planHaloPulse{
     0%,100%{
@@ -3194,10 +3202,9 @@
     .plan-cell.is-featured::before{
       animation:none !important;
     }
-    .plan-cell.is-popular .btn-accent,
-    .plan-cell.is-featured .btn-accent{
+    .plan-cell.is-popular .btn-accent::after,
+    .plan-cell.is-featured .btn-accent::after{
       animation:none !important;
-      background-image:none;
     }
     .plans-includes::after{
       animation:none !important;
