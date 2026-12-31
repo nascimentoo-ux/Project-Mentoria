@@ -955,6 +955,90 @@
     }
   }
 
+  .cycle-ico{ display:none; }
+  /* Desktop: ícone animado no espaço livre à direita de cada card do ciclo.
+     O tamanho e a posição seguem a largura do próprio card, sem encostar no texto. */
+  @media (min-width:980px){
+    .method-cycle{ container-type:inline-size; }
+    .cycle-ico{
+      --ico:24px;
+      display:block;
+      position:absolute;
+      z-index:1;
+      right:12px;
+      top:calc(28px - var(--ico) / 2);
+      width:var(--ico); height:var(--ico);
+      overflow:visible;
+      color:var(--accent);
+      pointer-events:none;
+    }
+  }
+  /* cards estreitos: a descrição abre espaço para o ícone e o card pode crescer */
+  @container (max-width:470px){
+    @media (min-width:980px){
+      .method-cycle li{ height:auto; min-height:90px; padding-bottom:14px; }
+      .method-cycle li > span:last-child{ margin-top:12px; padding-right:30px; }
+      .cycle-ico{ --ico:22px; right:10px; top:auto; bottom:18px; }
+    }
+  }
+  @container (min-width:560px){
+    .cycle-ico{ --ico:28px; right:16px; }
+  }
+  /* cards largos: o ícone fica centralizado na altura */
+  @container (min-width:690px){
+    .cycle-ico{ --ico:36px; right:24px; top:calc(50% - var(--ico) / 2); }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: no-preference){
+    .cycle-ico g,
+    .cycle-ico g > *{
+      transform-box:view-box;
+      transform-origin:12px 12px;
+      animation-duration:var(--ico-loop,2.4s);
+      animation-timing-function:ease-in-out;
+      animation-iteration-count:infinite;
+    }
+    /* dados reais: o batimento percorre a linha sem parar */
+    .cycle-ico--pulse .cycle-trace{ stroke-dasharray:.65 .35; animation:cycleTrace 1.8s linear infinite; }
+    /* protocolo ativo: o raio vibra com energia */
+    .cycle-ico--bolt g{ --ico-loop:1.6s; animation-name:cycleBolt; }
+    /* feedback direto: o celular vibra e as mensagens chegam */
+    .cycle-ico--phone g{ --ico-loop:2s; animation-name:cyclePhone; }
+    .cycle-ico--phone .cycle-msg1{ --ico-loop:2s; transform-origin:9.5px 7.5px; animation-name:cycleMsg; }
+    .cycle-ico--phone .cycle-msg2{ --ico-loop:2s; transform-origin:9.5px 11.5px; animation-name:cycleMsg; animation-delay:-1s; }
+    /* recalibragem: o ponteiro do medidor procura o ajuste */
+    .cycle-ico--gauge .cycle-needle{ --ico-loop:3.2s; transform-origin:12px 15px; animation-name:cycleNeedle; }
+  }
+  @keyframes cycleTrace{
+    from{ stroke-dashoffset:1; }
+    to{ stroke-dashoffset:0; }
+  }
+  @keyframes cycleBolt{
+    0%, 100%{ transform:scale(1) rotate(0deg); }
+    20%{ transform:scale(1.15) rotate(-10deg); }
+    40%{ transform:scale(.95) rotate(6deg); }
+    60%{ transform:scale(1.12) rotate(10deg); }
+    80%{ transform:scale(.97) rotate(-6deg); }
+  }
+  @keyframes cyclePhone{
+    0%, 100%{ transform:rotate(0deg); }
+    16.67%{ transform:rotate(-10deg); }
+    33.33%{ transform:rotate(10deg); }
+    50%{ transform:rotate(-8deg); }
+    66.67%{ transform:rotate(8deg); }
+    83.33%{ transform:rotate(-4deg); }
+  }
+  @keyframes cycleMsg{
+    0%, 100%{ transform:scaleX(1); }
+    50%{ transform:scaleX(.3); }
+  }
+  @keyframes cycleNeedle{
+    0%, 100%{ transform:rotate(0deg); }
+    20%{ transform:rotate(-95deg); }
+    40%{ transform:rotate(-30deg); }
+    60%{ transform:rotate(-70deg); }
+    80%{ transform:rotate(25deg); }
+  }
+
   /* ===== PARA QUEM — split interativo ===== */
   .fit-section{
     position:relative;
