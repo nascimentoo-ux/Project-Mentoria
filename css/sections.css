@@ -956,7 +956,7 @@
   }
 
   .cycle-ico{ display:none; }
-  .cycle-badge{ display:none; }
+  .cycle-wa{ display:none; }
   /* Desktop: ícone animado no espaço livre à direita de cada card do ciclo.
      O tamanho e a posição seguem a largura do próprio card, sem encostar no texto. */
   @media (min-width:980px){
@@ -986,6 +986,17 @@
     .cycle-ico{ --ico:28px; right:16px; }
   }
   /* cards largos: o ícone fica centralizado na altura */
+  /* símbolo do WhatsApp ao lado do título do card C */
+  @media (min-width:980px){
+    .method-cycle .cycle-wa{
+      display:inline-block;
+      flex:0 0 auto;
+      align-self:center;
+      width:14px; height:14px;
+      margin-left:7px;
+      color:var(--accent);
+    }
+  }
   @container (min-width:690px){
     .cycle-ico{ --ico:36px; right:24px; top:calc(50% - var(--ico) / 2); }
   }
@@ -1003,16 +1014,8 @@
     /* protocolo ativo: o raio vibra com energia */
     .cycle-ico--bolt g{ --ico-loop:1.6s; animation-name:cycleBolt; }
     /* feedback direto: o celular recebe uma mensagem e dá vibradas curtas,
-       finas e rápidas, com pausa entre elas. Um ponto de notificação aparece
-       no canto e some. Mensagens ficam paradas. */
+       finas e rápidas, com pausa entre elas. Mensagens ficam paradas. */
     .cycle-ico--phone g{ --ico-loop:4.6s; animation-timing-function:linear; animation-name:cyclePhoneBuzz; }
-    .cycle-badge{ display:none; }
-    .cycle-ico--phone .cycle-badge{
-      display:block;
-      transform-box:view-box;
-      transform-origin:19.5px 2.8px;
-      animation:cycleBadgeIn 4.6s ease-in-out infinite;
-    }
     /* recalibragem: o ponteiro do medidor procura o ajuste */
     .cycle-ico--gauge .cycle-needle{ --ico-loop:3.2s; transform-origin:12px 15px; animation-name:cycleNeedle; }
   }
@@ -1045,13 +1048,6 @@
     42%{ transform:translate(-.6px,.2px); }
     44%{ transform:translate(.5px,0); }
     46%{ transform:translate(0,0); }
-  }
-  @keyframes cycleBadgeIn{
-    0%{ transform:scale(.4); opacity:0; }
-    6%{ transform:scale(1.15); opacity:1; }
-    10%{ transform:scale(1); opacity:1; }
-    62%{ transform:scale(1); opacity:1; }
-    72%, 100%{ transform:scale(.6); opacity:0; }
   }
   @keyframes cycleNeedle{
     0%, 100%{ transform:rotate(0deg); }
