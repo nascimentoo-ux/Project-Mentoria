@@ -1641,6 +1641,100 @@
     #beneficios .bento-card .bento-ico{ animation:none !important; }
   }
 
+  .bento-ico-dots{ display:none; }
+  /* Desktop: cada ícone faz um movimento próprio dentro da caixa e depois pausa.
+     Só o desenho se mexe; a caixa mantém o brilho pulsante. */
+  @media (min-width:980px){
+    #beneficios .bento-ico{ --ico-delay:0s; }
+    #beneficios .bento-ico svg,
+    #beneficios .bento-ico svg *{
+      animation-duration:4.8s;
+      animation-timing-function:ease-in-out;
+      animation-iteration-count:infinite;
+      animation-delay:var(--ico-delay);
+      transform-box:view-box;
+    }
+    #beneficios .bento-ico svg{ overflow:visible; transform-box:border-box; }
+
+    /* pessoa: acena com a cabeça e balança o corpo */
+    #beneficios .bento-ico--person svg{ transform-origin:50% 90%; animation-name:icoPersonSway; }
+    #beneficios .bento-ico--person circle{ transform-origin:12px 12px; animation-name:icoPersonNod; }
+
+    /* prancheta: inclina e as linhas são escritas uma a uma */
+    #beneficios .bento-ico--board{ --ico-delay:.5s; }
+    #beneficios .bento-ico--board svg{ animation-name:icoBoardTilt; }
+    #beneficios .bento-ico--board path{ stroke-dasharray:1 2; animation-name:icoBoardWrite; }
+    #beneficios .bento-ico--board path:nth-of-type(2){ --ico-delay:.8s; }
+    #beneficios .bento-ico--board path:nth-of-type(3){ --ico-delay:1.1s; }
+
+    /* balão: balança como quem fala e mostra os pontinhos de digitação */
+    #beneficios .bento-ico--chat{ --ico-delay:1s; }
+    #beneficios .bento-ico--chat svg{ transform-origin:15% 90%; animation-name:icoChatTalk; }
+    #beneficios .bento-ico-dots{ display:inline; }
+    #beneficios .bento-ico-dots circle{ opacity:0; animation-name:icoChatDot; }
+    #beneficios .bento-ico-dots circle:nth-child(2){ --ico-delay:1.15s; }
+    #beneficios .bento-ico-dots circle:nth-child(3){ --ico-delay:1.3s; }
+
+    /* setas: dão uma volta no sentido em que apontam */
+    #beneficios .bento-ico--spin svg{ --ico-delay:1.5s; animation-name:icoSpin; }
+
+    /* estrela: pula duas vezes */
+    #beneficios .bento-ico--star svg{ --ico-delay:2s; transform-origin:50% 80%; animation-name:icoStarJump; }
+  }
+  @keyframes icoPersonSway{
+    0%, 32%, 100%{ transform:rotate(0deg) scale(1); }
+    8%{ transform:rotate(-10deg) scale(1.1); }
+    16%{ transform:rotate(10deg) scale(1.1); }
+    24%{ transform:rotate(-5deg) scale(1.05); }
+  }
+  @keyframes icoPersonNod{
+    0%, 32%, 100%{ transform:translateY(0) scale(1); }
+    5%, 15%, 25%{ transform:translateY(-2.5px) scale(1); }
+    10%, 20%{ transform:translateY(1.5px) scale(1.08,.92); }
+  }
+  @keyframes icoBoardTilt{
+    0%, 36%, 100%{ transform:rotate(0deg) scale(1); }
+    8%, 26%{ transform:rotate(-8deg) scale(1.1); }
+    31%{ transform:rotate(4deg) scale(1.04); }
+  }
+  @keyframes icoBoardWrite{
+    0%{ stroke-dashoffset:0; }
+    5%, 7%{ stroke-dashoffset:1.1; }
+    17%, 100%{ stroke-dashoffset:0; }
+  }
+  @keyframes icoChatTalk{
+    0%, 38%, 100%{ transform:scale(1) rotate(0deg); }
+    6%{ transform:scale(1.25) rotate(-8deg); }
+    12%{ transform:scale(1.12) rotate(6deg); }
+    18%{ transform:scale(1.2) rotate(-4deg); }
+    24%, 32%{ transform:scale(1.15) rotate(0deg); }
+  }
+  @keyframes icoChatDot{
+    0%, 3%{ opacity:0; transform:translateY(0); }
+    7%, 15%, 23%, 29%{ opacity:1; transform:translateY(0); }
+    11%, 19%, 26%{ opacity:1; transform:translateY(-2.5px); }
+    33%, 100%{ opacity:0; transform:translateY(0); }
+  }
+  @keyframes icoSpin{
+    0%{ transform:rotate(0deg); }
+    5%{ transform:rotate(18deg); }
+    27%{ transform:rotate(-372deg); }
+    32%, 100%{ transform:rotate(-360deg); }
+  }
+  @keyframes icoStarJump{
+    0%, 36%, 100%{ transform:translateY(0) scale(1) rotate(0deg); }
+    4%{ transform:translateY(1px) scale(1.15,.82) rotate(0deg); animation-timing-function:ease-out; }
+    11%{ transform:translateY(-9px) scale(1.12,1.12) rotate(-14deg); animation-timing-function:ease-in; }
+    18%{ transform:translateY(1px) scale(1.15,.82) rotate(0deg); animation-timing-function:ease-out; }
+    24%{ transform:translateY(-5px) scale(1.06,1.06) rotate(10deg); animation-timing-function:ease-in; }
+    30%{ transform:translateY(0) scale(1.08,.92) rotate(0deg); }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    #beneficios .bento-ico svg,
+    #beneficios .bento-ico svg *{ animation:none !important; }
+    #beneficios .bento-ico-dots{ display:none; }
+  }
+
   /* ===== SEPARADOR ENTRE BENEFÍCIOS E PLANOS ===== */
   .section-rule{
     position:relative;
