@@ -1839,7 +1839,7 @@
     /* mesma luz de borda dos planos 02 e 05, por cima da borda e com o mesmo raio do card */
     #beneficios .bento-card.bento-featured{
       overflow:visible;
-      border-color:rgba(0,168,235,.42);
+      border-color:rgba(0,168,235,.54);
     }
     #beneficios .bento-card.bento-featured::before{
       inset:-1px;
@@ -1866,15 +1866,15 @@
      Duas linhas, a borda e um traço interno, se separam no canto curvo. */
   @media (min-width:980px){
     #beneficios .bento-card:not(.bento-featured){
-      --bento-edge:rgba(0,168,235,.36);
+      --bento-edge:rgba(0,168,235,.5);
       border:2.5px solid var(--bento-edge);
     }
     #beneficios .bento-card:not(.bento-featured):hover{
-      --bento-edge:rgba(0,168,235,.52);
+      --bento-edge:rgba(0,168,235,.64);
     }
     /* card 01: a borda fixa engrossa e a luz de borda acompanha */
     #beneficios .bento-card.bento-featured{
-      border:2px solid rgba(0,168,235,.42);
+      border:2px solid rgba(0,168,235,.54);
     }
     #beneficios .bento-card p{ color:#AEB7C5; }
   }
@@ -1886,10 +1886,10 @@
   @media (min-width:980px){
     /* borda do ícone: um traço só, para o canto não abrir falha */
     #beneficios .bento-ico{
-      border:2px solid rgba(0,168,235,.3);
+      border:2px solid rgba(0,168,235,.46);
     }
     #beneficios .bento-card:hover .bento-ico{
-      border-color:rgba(0,168,235,.55);
+      border-color:rgba(0,168,235,.64);
     }
     #beneficios .bento-ico svg,
     #beneficios .bento-ico svg *{
