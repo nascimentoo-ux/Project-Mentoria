@@ -66,6 +66,7 @@ export function initPlanGlow() {
 /* Cards largos: mesma luz dos planos, com o comprimento medido na borda
    para não esticar nos lados longos nem encolher nos curtos. */
 const GLOW_LENGTH = 0.26; /* fração do contorno ocupada pela luz */
+const TAG_GLOW_LENGTH = 0.34;
 const GLOW_STOPS = [
   [0, [73, 202, 255, 0]],
   [6 / 28, [73, 202, 255, 0.28]],
@@ -84,9 +85,9 @@ function glowColor(f) {
   return `rgba(${r.toFixed(0)},${g.toFixed(0)},${b.toFixed(0)},${a.toFixed(3)})`;
 }
 
-function glowGradient(peak, width, height) {
+function glowGradient(peak, width, height, fraction = GLOW_LENGTH) {
   const perim = 2 * (width + height);
-  const length = perim * GLOW_LENGTH;
+  const length = perim * fraction;
   const begin = peak - length * (12 / 28);
   const marks = new Set(GLOW_STOPS.map(([f]) => f));
   for (let i = 1; i < 16; i++) marks.add(i / 16);
@@ -104,7 +105,7 @@ function glowGradient(peak, width, height) {
 }
 
 /* `target` recebe o degradê; `card` dá as medidas */
-function initGlow(target, card) {
+function initGlow(target, card, fraction = GLOW_LENGTH) {
   if (!target || !card) return;
 
   const desktop = window.matchMedia('(min-width: 980px)');
@@ -116,7 +117,7 @@ function initGlow(target, card) {
 
   function paint(t) {
     if (width < 8 || height < 8) return;
-    target.style.setProperty('--border-glow', glowGradient(t * 2 * (width + height), width, height));
+    target.style.setProperty('--border-glow', glowGradient(t * 2 * (width + height), width, height, fraction));
   }
 
   function frame(now) {
@@ -158,4 +159,8 @@ export function initBorderGlow() {
   /* um único degradê no grupo mantém os quatro cards do ciclo sincronizados */
   const cycle = document.querySelector('.method-cycle');
   initGlow(cycle, cycle && cycle.querySelector('li'));
+  /* tags do fundador: cada uma usa as próprias medidas e o mesmo relógio,
+     então a luz fica no mesmo ponto relativo em todas. A luz ocupa um
+     trecho um pouco maior do contorno para continuar visível no tamanho menor. */
+  document.querySelectorAll('.founder-tags span').forEach((tag) => initGlow(tag, tag, TAG_GLOW_LENGTH));
 }

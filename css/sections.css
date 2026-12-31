@@ -435,6 +435,18 @@
       padding-left:.55rem;
       padding-right:.55rem;
     }
+    /* mesma borda e mesma luz de borda dos cards do ciclo */
+    .founder-tags span.is-accent:not(:hover){
+      border-color:rgba(0,168,235,.28);
+    }
+    .founder-tags span::before{
+      inset:-1px;
+      border-radius:8px;
+      z-index:2;
+      padding:2px;
+      background:var(--border-glow, none);
+      animation:none;
+    }
   }
   @media (prefers-reduced-motion: reduce){
     .founder-photo::before,
