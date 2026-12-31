@@ -1444,6 +1444,8 @@
       grid-column:1;
       grid-row:1;
       align-self:center;
+      /* mesmo brilho pulsante do ícone do card 01 */
+      animation:bentoIcoPulse 2.8s ease-in-out infinite;
     }
     #beneficios .bento-card h3{
       grid-column:2;
@@ -1475,6 +1477,9 @@
       animation:none !important;
     }
     .bento-card:hover{ transform:none; }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    #beneficios .bento-card .bento-ico{ animation:none !important; }
   }
 
   /* ===== SEPARADOR ENTRE BENEFÍCIOS E PLANOS ===== */
