@@ -1548,10 +1548,58 @@
   }
 
   /* Desktop: a sombra do OU pulsa no mesmo ciclo de 2,8s dos widgets ao lado.
-     O atraso continua 0, então o pulso começa no mesmo instante. */
+     O atraso continua 0, então o pulso começa no mesmo instante.
+     A sombra fica metade azul no lado do Perfil alinhado e metade vermelha
+     no lado do Fora do perfil. O círculo, a borda e o texto OU não mudam. */
   @media (min-width:980px){
     .fit-divider-core{
+      position:relative;
+      isolation:isolate;
+      animation-name:fitDividerScale;
       animation-duration:2.8s;
+      box-shadow:none;
+    }
+    .fit-divider-core::before,
+    .fit-divider-core::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      border-radius:50%;
+      pointer-events:none;
+      animation-duration:2.8s;
+      animation-timing-function:ease-in-out;
+      animation-iteration-count:infinite;
+    }
+    .fit-divider-core::before{
+      clip-path:inset(-40px 50% -40px -40px);
+      animation-name:fitOuShadowBlue;
+    }
+    .fit-divider-core::after{
+      clip-path:inset(-40px -40px -40px 50%);
+      animation-name:fitOuShadowRed;
+    }
+  }
+  @keyframes fitDividerScale{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.06); }
+  }
+  @keyframes fitOuShadowBlue{
+    0%, 100%{ box-shadow:0 0 14px rgba(0,168,235,.32); }
+    50%{ box-shadow:0 0 28px rgba(0,168,235,.6); }
+  }
+  @keyframes fitOuShadowRed{
+    0%, 100%{ box-shadow:0 0 14px rgba(255,72,72,.32); }
+    50%{ box-shadow:0 0 28px rgba(255,72,72,.6); }
+  }
+  @media (min-width:980px) and (prefers-reduced-motion: reduce){
+    .fit-divider-core::before,
+    .fit-divider-core::after{
+      animation:none !important;
+      box-shadow:0 0 22px rgba(0,168,235,.42);
+    }
+    .fit-divider-core::after{
+      box-shadow:0 0 22px rgba(255,72,72,.42);
     }
   }
 
