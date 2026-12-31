@@ -1759,13 +1759,12 @@
       letter-spacing:.04em;
     }
     #beneficios .bento-steps > span:not(.bento-steps-arrow){
-      color:#f5f7fa;
-      font-weight:700;
-      -webkit-text-stroke:.4px currentColor;
-      paint-order:stroke fill;
-      border-color:rgba(0,168,235,.8);
+      /* letra branca, com peso e brilho contidos */
+      color:#fff;
+      font-weight:500;
+      border-color:rgba(0,168,235,.5);
       background:rgba(0,168,235,.1);
-      box-shadow:0 0 12px rgba(0,168,235,.35), inset 0 0 10px rgba(0,168,235,.12);
+      box-shadow:0 0 8px rgba(0,168,235,.15);
     }
     #beneficios .bento-steps{
       gap:.6rem;
@@ -1773,13 +1772,6 @@
     #beneficios .bento-steps > span:not(.bento-steps-arrow){
       font-size:.68rem;
       padding:.46rem .82rem;
-    }
-    #beneficios .bento-steps-arrow{
-      width:18px;
-    }
-    #beneficios .bento-steps-arrow::after{
-      width:6px;
-      height:6px;
     }
     /* traço um pouco mais grosso: 1.6 -> 1.9 (cerca de 1,33 px -> 1,58 px na tela) */
     #beneficios .bento-ico svg{
@@ -1813,11 +1805,21 @@
     #beneficios .bento-card .bento-steps{
       align-self:end;
     }
+    /* setas mais grossas */
     #beneficios .bento-steps-arrow{
-      background:linear-gradient(90deg, rgba(0,168,235,.35), var(--accent));
+      width:18px;
+      height:2.5px;
+      border-radius:2px;
+      margin-right:2px;
+      background:linear-gradient(90deg, rgba(0,168,235,.45), var(--accent));
       box-shadow:0 0 6px rgba(0,168,235,.45);
     }
     #beneficios .bento-steps-arrow::after{
+      right:1px;
+      width:8px; height:8px;
+      border-right-width:2.5px;
+      border-top-width:2.5px;
+      border-radius:1px;
       border-right-color:var(--accent);
       border-top-color:var(--accent);
       filter:drop-shadow(0 0 3px rgba(0,168,235,.6));
@@ -1828,7 +1830,7 @@
       inset:-1px;
       border-radius:14px;
       z-index:2;
-      padding:2px;
+      padding:2.5px;
       background:var(--border-glow, none);
       animation:none;
     }
@@ -1845,8 +1847,8 @@
     #beneficios .bento-card .bento-ico{ animation:none !important; }
   }
 
-  /* Desktop: borda mais grossa nos cards 02 a 05. Um traço interno soma 1px à borda,
-     porque uma borda de 2px pode ser arredondada para 1px em algumas telas. */
+  /* Desktop: borda mais grossa nos cards. Um traço interno soma espessura à borda de 1px,
+     porque bordas fracionadas podem ser arredondadas em algumas telas. */
   @media (min-width:980px){
     #beneficios .bento-card:not(.bento-featured){
       --bento-edge:rgba(0,168,235,.2);
@@ -1861,14 +1863,25 @@
       inset:0;
       border-radius:13px;
       pointer-events:none;
-      box-shadow:inset 0 0 0 1px var(--bento-edge);
+      box-shadow:inset 0 0 0 1.5px var(--bento-edge);
       transition:box-shadow .4s var(--ease);
     }
+    /* card 01: a borda fixa engrossa por baixo e a luz de borda acompanha */
+    #beneficios .bento-card.bento-featured::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:0;
+      border-radius:13px;
+      pointer-events:none;
+      box-shadow:inset 0 0 0 1px rgba(0,168,235,.28);
+    }
+    #beneficios .bento-card p{ color:#AEB7C5; }
   }
 
-  .bento-ico-dots{ display:none; }
-  /* Desktop: cada ícone faz um movimento próprio dentro da caixa.
-     Os cinco se mexem juntos por 3s e descansam 2s (ciclo de 5s, movimento até 60%).
+  .bento-ico-dots,
+  .bento-ico-d{ display:none; }
+  /* Desktop: cada ícone faz um movimento próprio, sem parar, dentro da caixa.
      Só o desenho se mexe; a caixa mantém o brilho pulsante. */
   @media (min-width:980px){
     /* borda mais grossa: um traço interno somado à borda de 1px,
@@ -1887,103 +1900,90 @@
     }
     #beneficios .bento-ico svg,
     #beneficios .bento-ico svg *{
-      animation-duration:5s;
+      animation-duration:var(--ico-loop,2.4s);
       animation-timing-function:ease-in-out;
       animation-iteration-count:infinite;
       transform-box:view-box;
     }
     #beneficios .bento-ico svg{ overflow:visible; transform-box:border-box; }
+    #beneficios .bento-ico--target svg > :not(.bento-ico-d),
+    #beneficios .bento-ico--gear svg > :not(.bento-ico-d){ display:none; }
+    #beneficios .bento-ico-d{ display:inline; }
 
-    /* pessoa: acena com a cabeça e balança o corpo */
-    #beneficios .bento-ico--person svg{ transform-origin:50% 90%; animation-name:icoPersonSwaySync; }
-    #beneficios .bento-ico--person circle{ transform-origin:12px 12px; animation-name:icoPersonNodSync; }
+    /* alvo: a flecha recua e acerta o centro */
+    #beneficios .bento-ico--target svg{ --ico-loop:1.8s; }
+    #beneficios .ico-target{ transform-origin:11px 13px; animation-name:icoTargetHit; }
+    #beneficios .ico-dart{ animation-name:icoDartHit; }
 
-    /* prancheta: inclina e as linhas são escritas uma a uma */
-    #beneficios .bento-ico--board svg{ animation-name:icoBoardTiltSync; }
-    #beneficios .bento-ico--board path{ stroke-dasharray:1 2; animation-name:icoBoardWrite1Sync; }
-    #beneficios .bento-ico--board path:nth-of-type(2){ animation-name:icoBoardWrite2Sync; }
-    #beneficios .bento-ico--board path:nth-of-type(3){ animation-name:icoBoardWrite3Sync; }
+    /* prancheta: balança e as linhas são reescritas uma a uma */
+    #beneficios .bento-ico--board svg{ --ico-loop:2.4s; animation-name:icoBoardLoop; }
+    #beneficios .bento-ico--board path{ stroke-dasharray:1 2; animation-name:icoWriteLoop; }
+    #beneficios .bento-ico--board path:nth-of-type(2){ animation-delay:-1.9s; }
+    #beneficios .bento-ico--board path:nth-of-type(3){ animation-delay:-1.4s; }
 
-    /* balão: balança como quem fala e mostra os pontinhos de digitação */
-    #beneficios .bento-ico--chat svg{ transform-origin:15% 90%; animation-name:icoChatTalkSync; }
+    /* balão: balança como quem fala, com os pontinhos de digitação */
+    #beneficios .bento-ico--chat svg{ --ico-loop:1.6s; transform-origin:15% 90%; animation-name:icoChatLoop; }
     #beneficios .bento-ico-dots{ display:inline; }
-    #beneficios .bento-ico-dots circle{ opacity:0; animation-name:icoChatDot1Sync; }
-    #beneficios .bento-ico-dots circle:nth-child(2){ animation-name:icoChatDot2Sync; }
-    #beneficios .bento-ico-dots circle:nth-child(3){ animation-name:icoChatDot3Sync; }
+    #beneficios .bento-ico-dots circle{ --ico-loop:.8s; animation-name:icoDotLoop; }
+    #beneficios .bento-ico-dots circle:nth-child(2){ animation-delay:-.65s; }
+    #beneficios .bento-ico-dots circle:nth-child(3){ animation-delay:-.5s; }
 
-    /* setas: dão duas voltas no sentido em que apontam */
-    #beneficios .bento-ico--spin svg{ animation-name:icoSpinSync; }
+    /* engrenagem: gira em etapas, como ajustes periódicos */
+    #beneficios .bento-ico--gear svg{ --ico-loop:3.6s; animation-name:icoGearLoop; }
 
-    /* estrela: pula três vezes */
-    #beneficios .bento-ico--star svg{ transform-origin:50% 80%; animation-name:icoStarJumpSync; }
+    /* estrela: pula sem parar */
+    #beneficios .bento-ico--star svg{ --ico-loop:1.8s; transform-origin:50% 80%; animation-name:icoStarLoop; }
   }
-  @keyframes icoPersonSwaySync{
-    0%, 60%, 100%{ transform:rotate(0deg) scale(1); }
-    9%, 33%{ transform:rotate(-10deg) scale(1.1); }
-    21%{ transform:rotate(10deg) scale(1.1); }
-    44%{ transform:rotate(8deg) scale(1.08); }
-    53%{ transform:rotate(-4deg) scale(1.04); }
+  /* setas do fluxo avançam uma depois da outra */
+  @media (min-width:980px) and (prefers-reduced-motion: no-preference){
+    #beneficios .bento-steps-arrow{ animation:bentoArrowStep 1.6s ease-in-out infinite; }
+    #beneficios .bento-steps-arrow ~ .bento-steps-arrow{ animation-delay:-1.1s; }
   }
-  @keyframes icoPersonNodSync{
-    0%, 60%, 100%{ transform:translateY(0) scale(1,1); }
-    5%, 16%, 27%, 38%, 49%{ transform:translateY(-2.5px) scale(1,1); }
-    10.4%, 21.4%, 32.4%, 43.4%, 54.4%{ transform:translateY(1.5px) scale(1.08,.92); }
+  @keyframes icoDartHit{
+    0%, 100%{ transform:translate(0,0); }
+    50%{ transform:translate(5px,-5px); animation-timing-function:ease-in; }
+    64%{ transform:translate(-.8px,.8px); }
+    80%{ transform:translate(.6px,-.6px); }
   }
-  @keyframes icoBoardTiltSync{
-    0%, 60%, 100%{ transform:rotate(0deg) scale(1); }
-    8%, 46%{ transform:rotate(-8deg) scale(1.1); }
-    26%{ transform:rotate(-5deg) scale(1.1); }
-    54%{ transform:rotate(4deg) scale(1.04); }
+  @keyframes icoTargetHit{
+    0%, 100%{ transform:scale(1); }
+    60%{ transform:scale(.95); }
+    70%{ transform:scale(1.12); }
+    85%{ transform:scale(.97); }
   }
-  @keyframes icoBoardWrite1Sync{
-    0%, 23%, 60%, 100%{ stroke-dashoffset:0; }
-    6%, 9%{ stroke-dashoffset:1.1; }
+  @keyframes icoBoardLoop{
+    0%, 100%{ transform:rotate(-7deg) scale(1.08); }
+    50%{ transform:rotate(5deg) scale(1.04); }
   }
-  @keyframes icoBoardWrite2Sync{
-    0%, 36%, 60%, 100%{ stroke-dashoffset:0; }
-    6%, 22%{ stroke-dashoffset:1.1; }
+  @keyframes icoWriteLoop{
+    0%, 50%, 100%{ stroke-dashoffset:0; }
+    16.67%{ stroke-dashoffset:1.1; }
   }
-  @keyframes icoBoardWrite3Sync{
-    0%, 49%, 60%, 100%{ stroke-dashoffset:0; }
-    6%, 35%{ stroke-dashoffset:1.1; }
+  @keyframes icoChatLoop{
+    0%, 100%{ transform:scale(1.12) rotate(0deg); }
+    25%{ transform:scale(1.22) rotate(-7deg); }
+    50%{ transform:scale(1.12) rotate(5deg); }
+    75%{ transform:scale(1.2) rotate(-3deg); }
   }
-  @keyframes icoChatTalkSync{
-    0%, 60%, 100%{ transform:scale(1) rotate(0deg); }
-    7%{ transform:scale(1.25) rotate(-8deg); }
-    14%{ transform:scale(1.12) rotate(6deg); }
-    21%{ transform:scale(1.2) rotate(-4deg); }
-    28%, 52%{ transform:scale(1.15) rotate(0deg); }
-    36%{ transform:scale(1.2) rotate(4deg); }
-    44%{ transform:scale(1.15) rotate(-3deg); }
+  @keyframes icoDotLoop{
+    0%, 100%{ transform:translateY(0); }
+    50%{ transform:translateY(-2.5px); }
   }
-  @keyframes icoChatDot1Sync{
-    0%, 2%, 60%, 100%{ opacity:0; transform:translateY(0); }
-    6%, 15%, 25%, 35%, 45%{ opacity:1; transform:translateY(0); }
-    10%, 20%, 30%, 40%{ opacity:1; transform:translateY(-2.5px); }
-  }
-  @keyframes icoChatDot2Sync{
-    0%, 5%, 60%, 100%{ opacity:0; transform:translateY(0); }
-    9%, 18%, 28%, 38%, 48%{ opacity:1; transform:translateY(0); }
-    13%, 23%, 33%, 43%{ opacity:1; transform:translateY(-2.5px); }
-  }
-  @keyframes icoChatDot3Sync{
-    0%, 8%, 60%, 100%{ opacity:0; transform:translateY(0); }
-    12%, 21%, 31%, 41%, 51%{ opacity:1; transform:translateY(0); }
-    16%, 26%, 36%, 46%{ opacity:1; transform:translateY(-2.5px); }
-  }
-  @keyframes icoSpinSync{
+  @keyframes icoGearLoop{
     0%{ transform:rotate(0deg); }
-    6%{ transform:rotate(18deg); }
-    52%{ transform:rotate(-732deg); }
-    60%, 100%{ transform:rotate(-720deg); }
+    25%{ transform:rotate(90deg); }
+    50%{ transform:rotate(180deg); }
+    75%{ transform:rotate(270deg); }
+    100%{ transform:rotate(360deg); }
   }
-  @keyframes icoStarJumpSync{
-    0%, 60%, 100%{ transform:translateY(0px) scale(1,1) rotate(0deg); }
-    5%, 21%, 37%{ transform:translateY(1px) scale(1.15,0.82) rotate(0deg); animation-timing-function:ease-out; }
-    13%{ transform:translateY(-9px) scale(1.12,1.12) rotate(-14deg); animation-timing-function:ease-in; }
-    29%{ transform:translateY(-8px) scale(1.1,1.1) rotate(12deg); animation-timing-function:ease-in; }
-    45%{ transform:translateY(-6px) scale(1.06,1.06) rotate(-8deg); animation-timing-function:ease-in; }
-    53%{ transform:translateY(0px) scale(1.08,0.92) rotate(0deg); }
+  @keyframes icoStarLoop{
+    0%, 50%, 100%{ transform:translateY(1px) scale(1.15,0.82) rotate(0deg); animation-timing-function:ease-out; }
+    25%{ transform:translateY(-9px) scale(1.12,1.12) rotate(-14deg); animation-timing-function:ease-in; }
+    75%{ transform:translateY(-7px) scale(1.1,1.1) rotate(12deg); animation-timing-function:ease-in; }
+  }
+  @keyframes bentoArrowStep{
+    0%, 56.25%, 100%{ transform:translateX(-2px); opacity:0.5; }
+    25%{ transform:translateX(3px); opacity:1; }
   }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
     #beneficios .bento-ico svg,
