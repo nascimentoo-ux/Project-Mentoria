@@ -956,7 +956,6 @@
   }
 
   .cycle-ico{ display:none; }
-  .cycle-wa{ display:none; }
   /* Desktop: ícone animado no espaço livre à direita de cada card do ciclo.
      O tamanho e a posição seguem a largura do próprio card, sem encostar no texto. */
   @media (min-width:980px){
@@ -986,17 +985,6 @@
     .cycle-ico{ --ico:28px; right:16px; }
   }
   /* cards largos: o ícone fica centralizado na altura */
-  /* símbolo do WhatsApp ao lado do título do card C */
-  @media (min-width:980px){
-    .method-cycle .cycle-wa{
-      display:inline-block;
-      flex:0 0 auto;
-      align-self:center;
-      width:14px; height:14px;
-      margin-left:7px;
-      color:var(--accent);
-    }
-  }
   @container (min-width:690px){
     .cycle-ico{ --ico:36px; right:24px; top:calc(50% - var(--ico) / 2); }
   }
@@ -1013,9 +1001,14 @@
     .cycle-ico--pulse .cycle-trace{ stroke-dasharray:.65 .35; animation:cycleTrace 1.8s linear infinite; }
     /* protocolo ativo: o raio vibra com energia */
     .cycle-ico--bolt g{ --ico-loop:1.6s; animation-name:cycleBolt; }
-    /* feedback direto: o celular recebe uma mensagem e dá vibradas curtas,
-       finas e rápidas, com pausa entre elas. Mensagens ficam paradas. */
-    .cycle-ico--phone g{ --ico-loop:4.6s; animation-timing-function:linear; animation-name:cyclePhoneBuzz; }
+    /* feedback direto: as linhas do celular se escrevem, como uma mensagem sendo digitada */
+    .cycle-ico--phone .cycle-msg1,
+    .cycle-ico--phone .cycle-msg2{
+      --ico-loop:3.6s;
+      animation-timing-function:linear;
+    }
+    .cycle-ico--phone .cycle-msg1{ animation-name:cycleWrite1; }
+    .cycle-ico--phone .cycle-msg2{ animation-name:cycleWrite2; }
     /* recalibragem: o ponteiro do medidor procura o ajuste */
     .cycle-ico--gauge .cycle-needle{ --ico-loop:3.2s; transform-origin:12px 15px; animation-name:cycleNeedle; }
   }
@@ -1030,24 +1023,17 @@
     60%{ transform:scale(1.12) rotate(10deg); }
     80%{ transform:scale(.97) rotate(-6deg); }
   }
-  @keyframes cyclePhoneBuzz{
-    0%, 100%{ transform:translate(0,0); }
-    /* primeira vibrada: cerca de 0,7s, com desvio de menos de 1px */
-    2%{ transform:translate(-.8px,0); }
-    4%{ transform:translate(.8px,-.3px); }
-    6%{ transform:translate(-.7px,.3px); }
-    8%{ transform:translate(.7px,0); }
-    10%{ transform:translate(-.6px,.2px); }
-    12%{ transform:translate(.5px,0); }
-    14%, 32%{ transform:translate(0,0); }
-    /* segunda vibrada, um pouco depois */
-    34%{ transform:translate(-.8px,0); }
-    36%{ transform:translate(.8px,-.3px); }
-    38%{ transform:translate(-.7px,.3px); }
-    40%{ transform:translate(.7px,0); }
-    42%{ transform:translate(-.6px,.2px); }
-    44%{ transform:translate(.5px,0); }
-    46%{ transform:translate(0,0); }
+  @keyframes cycleWrite1{
+    0%{ stroke-dasharray:5; stroke-dashoffset:5; }
+    32%{ stroke-dasharray:5; stroke-dashoffset:0; }
+    78%{ stroke-dasharray:5; stroke-dashoffset:0; }
+    90%, 100%{ stroke-dasharray:5; stroke-dashoffset:5; }
+  }
+  @keyframes cycleWrite2{
+    0%, 34%{ stroke-dasharray:3; stroke-dashoffset:3; }
+    62%{ stroke-dasharray:3; stroke-dashoffset:0; }
+    78%{ stroke-dasharray:3; stroke-dashoffset:0; }
+    90%, 100%{ stroke-dasharray:3; stroke-dashoffset:3; }
   }
   @keyframes cycleNeedle{
     0%, 100%{ transform:rotate(0deg); }
