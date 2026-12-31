@@ -2980,6 +2980,25 @@
     /* borda inteira curvada nos cards de plano e na faixa */
     .plan-cell{ border-radius:12px; }
     .plan-cell::after{ border-radius:12px 12px 0 0; }
+    /* planos 01, 03 e 04: mesma borda e mesma cor dos widgets de O que você recebe.
+       O ::after continua na linha do topo; o traço interno vai no ::before. */
+    .plan-cell:not(.is-popular):not(.is-featured){
+      --plan-edge:rgba(0,168,235,.36);
+      border-color:var(--plan-edge);
+    }
+    .plan-cell:not(.is-popular):not(.is-featured):hover{
+      --plan-edge:rgba(0,168,235,.52);
+      border-color:var(--plan-edge);
+    }
+    .plan-cell:not(.is-popular):not(.is-featured)::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:12px;
+      pointer-events:none;
+      box-shadow:inset 0 0 0 1.5px var(--plan-edge);
+      transition:box-shadow .35s var(--ease);
+    }
 
     /* planos 2 e 5: halo pulsando atrás e a luz de antes passando por fora, sem a linha fixa */
     .plan-cell.is-popular,
