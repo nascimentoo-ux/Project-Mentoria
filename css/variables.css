@@ -44,6 +44,13 @@
     initial-value: 0deg;
   }
 
+  /* ângulo da luz que gira na borda dos botões dos planos 02 e 05 */
+  @property --plan-btn-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
   /* escala do selo "Perfil alinhado", animada fora do compositor para o texto ficar nítido */
   @property --fit-badge-scale {
     syntax: "<number>";

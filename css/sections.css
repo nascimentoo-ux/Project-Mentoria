@@ -2980,15 +2980,21 @@
     /* borda inteira curvada nos cards de plano e na faixa */
     .plan-cell{ border-radius:12px; }
     .plan-cell::after{ border-radius:12px 12px 0 0; }
-    /* planos 01, 03 e 04: mesma borda e mesma cor dos widgets de O que você recebe.
-       O ::after continua na linha do topo; o traço interno vai no ::before. */
+    /* planos 01, 03 e 04: borda mais presente que a dos widgets, ainda abaixo do brilho dos planos 02 e 05.
+       O ::after continua na linha do topo; o traço interno vai no ::before.
+       A sombra em volta fica parada. */
     .plan-cell:not(.is-popular):not(.is-featured){
-      --plan-edge:rgba(0,168,235,.36);
+      --plan-edge:rgba(0,168,235,.78);
       border-color:var(--plan-edge);
+      box-shadow:
+        0 0 0 1px rgba(0,168,235,.22),
+        0 0 16px rgba(0,168,235,.2),
+        0 12px 28px rgba(0,0,0,.22);
     }
     .plan-cell:not(.is-popular):not(.is-featured):hover{
-      --plan-edge:rgba(0,168,235,.52);
+      --plan-edge:rgba(0,168,235,.92);
       border-color:var(--plan-edge);
+      box-shadow:0 22px 48px rgba(0,0,0,.32), 0 0 36px rgba(0,168,235,.22);
     }
     .plan-cell:not(.is-popular):not(.is-featured)::before{
       content:"";
@@ -2998,6 +3004,60 @@
       pointer-events:none;
       box-shadow:inset 0 0 0 1.5px var(--plan-edge);
       transition:box-shadow .35s var(--ease);
+    }
+
+    .plan-cell .btn{
+      border-radius:10px;
+    }
+
+    /* planos 02 e 05: luz na borda do botão, girando sem parar */
+    .plan-cell.is-popular .btn-accent,
+    .plan-cell.is-featured .btn-accent{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .plan-cell.is-popular .btn-accent::before,
+    .plan-cell.is-featured .btn-accent::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      padding:2px;
+      pointer-events:none;
+      background:conic-gradient(
+        from var(--plan-btn-angle),
+        rgba(255,255,255,.12) 0%,
+        #fff 14%,
+        rgba(4,48,72,.15) 32%,
+        rgba(255,255,255,.12) 50%,
+        #fff 64%,
+        rgba(4,48,72,.15) 82%,
+        rgba(255,255,255,.12) 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite:exclude;
+      animation:planBtnOrbit 2.4s linear infinite;
+    }
+
+    /* planos 01, 03 e 04: botão em contorno azul, sem o preenchimento dos planos 02 e 05 */
+    .plan-cell:not(.is-popular):not(.is-featured) .btn-line-ink{
+      border-color:rgba(0,168,235,.78);
+      color:#e7f7ff;
+      background:rgba(0,168,235,.12);
+      box-shadow:0 0 14px rgba(0,168,235,.16), inset 0 0 0 1px rgba(0,168,235,.18);
+    }
+    .plan-cell:not(.is-popular):not(.is-featured) .btn-line-ink:hover{
+      border-color:rgba(73,202,255,.95);
+      color:#fff;
+      background:rgba(0,168,235,.26);
+      box-shadow:0 0 18px rgba(0,168,235,.28), inset 0 0 0 1px rgba(73,202,255,.28);
     }
 
     /* planos 2 e 5: halo pulsando atrás e a luz de antes passando por fora, sem a linha fixa */
@@ -3061,6 +3121,9 @@
       /* o ângulo anda em pixels por segundo; a volta fica um pouco mais lenta que os 5s de antes */
       animation:none;
     }
+  }
+  @keyframes planBtnOrbit{
+    to{ --plan-btn-angle:360deg; }
   }
   @keyframes planHaloPulse{
     0%,100%{
@@ -3132,7 +3195,9 @@
         0 18px 42px rgba(0,0,0,.28);
     }
     .plan-cell.is-popular::before,
-    .plan-cell.is-featured::before{
+    .plan-cell.is-featured::before,
+    .plan-cell.is-popular .btn-accent::before,
+    .plan-cell.is-featured .btn-accent::before{
       animation:none !important;
     }
     .plans-includes::after{
