@@ -646,8 +646,8 @@
 
   .process-card-ico{ display:none; }
   /* Desktop: ícones animados no lugar dos números dos cards da metodologia.
-     Depois da entrada (termina em 1,41s), os quatro se mexem juntos por 4s e descansam 1,5s,
-     no mesmo ciclo de 5,5s do brilho atrás dos cards. */
+     Depois da entrada (termina em 1,41s), os ícones se mexem sem parar e o brilho atrás dos cards
+     pulsa continuamente, no ritmo de 2,8s dos planos. */
   @media (min-width:980px){
     .process-card-n{ display:none; }
     .process-card h3{ margin-top:1.6px; }
@@ -674,95 +674,94 @@
       border-radius:12px;
       z-index:-1;
       pointer-events:none;
-      animation:processHaloHold 5.5s ease-in-out 1.5s infinite;
+      animation:processHaloIn .6s ease-out 1.5s forwards, processHaloLoop 2.8s ease-in-out 2.1s infinite;
     }
     .process-cards.in .process-card-ico g,
     .process-cards.in .process-card-ico g > *{
       transform-box:view-box;
       transform-origin:12px 12px;
-      animation-duration:5.5s;
+      animation-duration:var(--ico-loop,4s);
       animation-timing-function:ease-in-out;
       animation-delay:1.5s;
       animation-iteration-count:infinite;
     }
     /* diagnóstico: a lupa procura de um lado para o outro */
-    .process-cards.in .process-card-ico--scan g{ animation-name:processScanLong; }
+    .process-cards.in .process-card-ico--scan g{ --ico-loop:3.6s; animation-name:processScanLoop; }
     /* plano sob medida: os controles deslizam para ajustar */
-    .process-cards.in .process-card-ico--tune circle:nth-of-type(1){ animation-name:processTuneLong1; }
-    .process-cards.in .process-card-ico--tune circle:nth-of-type(2){ animation-name:processTuneLong2; }
-    .process-cards.in .process-card-ico--tune circle:nth-of-type(3){ animation-name:processTuneLong3; }
+    .process-cards.in .process-card-ico--tune circle:nth-of-type(1){ animation-name:processTuneLoop1; }
+    .process-cards.in .process-card-ico--tune circle:nth-of-type(2){ animation-name:processTuneLoop2; }
+    .process-cards.in .process-card-ico--tune circle:nth-of-type(3){ animation-name:processTuneLoop3; }
     /* execução: o haltere faz repetições */
-    .process-cards.in .process-card-ico--lift g{ animation-name:processLiftLong; }
+    .process-cards.in .process-card-ico--lift g{ --ico-loop:2s; animation-name:processLiftLoop; }
     /* evolução: as barras crescem uma depois da outra */
-    .process-cards.in .process-card-ico--grow path{ transform-origin:12px 20px; }
-    .process-cards.in .process-card-ico--grow path:nth-of-type(1){ animation-name:processGrowLong1; }
-    .process-cards.in .process-card-ico--grow path:nth-of-type(2){ animation-name:processGrowLong2; }
-    .process-cards.in .process-card-ico--grow path:nth-of-type(3){ animation-name:processGrowLong3; }
+    .process-cards.in .process-card-ico--grow path{ --ico-loop:2.8s; transform-origin:12px 20px; }
+    .process-cards.in .process-card-ico--grow path:nth-of-type(1){ animation-name:processGrowLoop1; }
+    .process-cards.in .process-card-ico--grow path:nth-of-type(2){ animation-name:processGrowLoop2; }
+    .process-cards.in .process-card-ico--grow path:nth-of-type(3){ animation-name:processGrowLoop3; }
   }
-  @keyframes processHaloHold{
-    0%{ box-shadow:0 0 10px rgba(0,168,235,0.00), 0 0 22px rgba(0,168,235,0.00); animation-timing-function:ease-out; }
-    9.09%, 36.36%{ box-shadow:0 0 18px rgba(0,168,235,0.45), 0 0 40px rgba(0,168,235,0.25); animation-timing-function:ease-in-out; }
-    22.73%, 50%{ box-shadow:0 0 16px rgba(0,168,235,0.32), 0 0 35px rgba(0,168,235,0.17); animation-timing-function:ease-in-out; }
-    63.64%{ box-shadow:0 0 18px rgba(0,168,235,0.45), 0 0 40px rgba(0,168,235,0.25); animation-timing-function:ease-in; }
-    72.73%, 100%{ box-shadow:0 0 10px rgba(0,168,235,0.00), 0 0 22px rgba(0,168,235,0.00); animation-timing-function:ease-in-out; }
+  @keyframes processHaloIn{
+    0%{ box-shadow:0 0 10px rgba(0,168,235,0.00), 0 0 22px rgba(0,168,235,0.00); }
+    100%{ box-shadow:0 0 12px rgba(0,168,235,0.11), 0 0 26px rgba(0,168,235,0.06); }
   }
-  @keyframes processScanLong{
-    0%, 72.73%, 100%{ transform:translate(0,0) rotate(0deg) scale(1); }
-    9.09%{ transform:translate(-3px,-2px) rotate(-12deg) scale(1.1); }
-    20%{ transform:translate(3px,-2.5px) rotate(10deg) scale(1.1); }
-    30.91%{ transform:translate(2.5px,2px) rotate(6deg) scale(1.15); }
-    41.82%{ transform:translate(-2.5px,1.5px) rotate(-8deg) scale(1.1); }
-    52.73%{ transform:translate(-1px,-2.5px) rotate(-4deg) scale(1.15); }
-    63.64%{ transform:translate(2.5px,1px) rotate(8deg) scale(1.1); }
+  @keyframes processHaloLoop{
+    0%, 100%{ box-shadow:0 0 12px rgba(0,168,235,0.11), 0 0 26px rgba(0,168,235,0.06); }
+    50%{ box-shadow:0 0 18px rgba(0,168,235,0.45), 0 0 40px rgba(0,168,235,0.25); }
   }
-  @keyframes processTuneLong1{
-    0%, 72.73%, 100%{ transform:translateX(0); }
-    14.55%{ transform:translateX(8px); }
-    29.09%{ transform:translateX(2px); }
-    43.64%{ transform:translateX(7px); }
-    58.18%{ transform:translateX(3px); }
+  @keyframes processScanLoop{
+    0%, 100%{ transform:translate(0,0) rotate(0deg) scale(1); }
+    16.67%{ transform:translate(-3px,-2px) rotate(-12deg) scale(1.1); }
+    33.33%{ transform:translate(3px,-2.5px) rotate(10deg) scale(1.1); }
+    50%{ transform:translate(2.5px,2px) rotate(6deg) scale(1.15); }
+    66.67%{ transform:translate(-2.5px,1.5px) rotate(-8deg) scale(1.1); }
+    83.33%{ transform:translate(2px,-1.5px) rotate(8deg) scale(1.1); }
   }
-  @keyframes processTuneLong2{
-    0%, 72.73%, 100%{ transform:translateX(0); }
-    14.55%{ transform:translateX(-9px); }
-    29.09%{ transform:translateX(-3px); }
-    43.64%{ transform:translateX(-8px); }
-    58.18%{ transform:translateX(-2px); }
+  @keyframes processTuneLoop1{
+    0%, 100%{ transform:translateX(0px); }
+    20%{ transform:translateX(8px); }
+    40%{ transform:translateX(2px); }
+    60%{ transform:translateX(7px); }
+    80%{ transform:translateX(3px); }
   }
-  @keyframes processTuneLong3{
-    0%, 72.73%, 100%{ transform:translateX(0); }
-    14.55%{ transform:translateX(6px); }
-    29.09%{ transform:translateX(-3px); }
-    43.64%{ transform:translateX(5px); }
-    58.18%{ transform:translateX(-2px); }
+  @keyframes processTuneLoop2{
+    0%, 100%{ transform:translateX(0px); }
+    20%{ transform:translateX(-9px); }
+    40%{ transform:translateX(-3px); }
+    60%{ transform:translateX(-8px); }
+    80%{ transform:translateX(-2px); }
   }
-  @keyframes processLiftLong{
-    0%, 72.73%, 100%{ transform:translateY(0) rotate(0deg); }
-    9.09%, 45.45%{ transform:translateY(-5px) rotate(-10deg); }
-    18.18%, 36.36%, 54.55%{ transform:translateY(1.5px) rotate(0deg); }
-    27.27%{ transform:translateY(-5px) rotate(10deg); }
-    63.64%{ transform:translateY(-5px) rotate(8deg); }
+  @keyframes processTuneLoop3{
+    0%, 100%{ transform:translateX(0px); }
+    20%{ transform:translateX(6px); }
+    40%{ transform:translateX(-3px); }
+    60%{ transform:translateX(5px); }
+    80%{ transform:translateX(-2px); }
   }
-  @keyframes processGrowLong1{
-    0%, 72.73%, 100%{ transform:scaleY(1); }
-    8.18%{ transform:scaleY(.25); }
-    21.82%, 52.73%{ transform:scaleY(1.15); }
-    29.09%, 61.82%{ transform:scaleY(.9); }
-    40%{ transform:scaleY(.55); }
+  @keyframes processLiftLoop{
+    0%, 100%{ transform:translateY(0) rotate(0deg); }
+    25%{ transform:translateY(-5px) rotate(-10deg); }
+    50%{ transform:translateY(1.5px) rotate(0deg); }
+    75%{ transform:translateY(-5px) rotate(10deg); }
   }
-  @keyframes processGrowLong2{
-    0%, 72.73%, 100%{ transform:scaleY(1); }
-    10%{ transform:scaleY(.25); }
-    26.36%, 57.27%{ transform:scaleY(1.15); }
-    33.64%, 64.55%{ transform:scaleY(.9); }
-    44.55%{ transform:scaleY(.55); }
+  @keyframes processGrowLoop1{
+    0%, 100%{ transform:scaleY(1); }
+    20%{ transform:scaleY(0.3); }
+    40%{ transform:scaleY(1.15); }
+    60%{ transform:scaleY(0.6); }
+    80%{ transform:scaleY(1.1); }
   }
-  @keyframes processGrowLong3{
-    0%, 72.73%, 100%{ transform:scaleY(1); }
-    11.82%{ transform:scaleY(.25); }
-    30.91%, 61.82%{ transform:scaleY(1.15); }
-    38.18%, 67.27%{ transform:scaleY(.9); }
-    49.09%{ transform:scaleY(.55); }
+  @keyframes processGrowLoop2{
+    0%, 100%{ transform:scaleY(1); }
+    20%{ transform:scaleY(0.3); }
+    40%{ transform:scaleY(1.15); }
+    60%{ transform:scaleY(0.55); }
+    80%{ transform:scaleY(1.12); }
+  }
+  @keyframes processGrowLoop3{
+    0%, 100%{ transform:scaleY(1); }
+    20%{ transform:scaleY(0.25); }
+    40%{ transform:scaleY(1.12); }
+    60%{ transform:scaleY(0.5); }
+    80%{ transform:scaleY(1.08); }
   }
 
   .method-panel{
