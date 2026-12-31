@@ -1185,14 +1185,43 @@
       box-shadow:
         0 0 18px rgba(0,168,235,.32),
         0 0 40px rgba(0,168,235,.16);
-      animation:fitHaloPulse 2.8s ease-in-out infinite;
+      animation:fitWidgetPulse 2.8s ease-in-out infinite;
     }
+    /* o texto fica parado e em pixels inteiros; só a moldura atrás dele se move,
+       porque escalar e deslocar o texto em frações de pixel deixava as letras turvas */
     .fit-col-badge--yes{
-      transform-origin:center center;
-      animation:planFlagFloat 2.8s ease-in-out infinite;
+      position:relative;
+      isolation:isolate;
+      font-size:14px;
+      line-height:18px;
+      padding:6px 15px;
+      border:none;
+      background:none;
+    }
+    .fit-col-badge--yes::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      border:2px solid rgba(0,168,235,.9);
+      border-radius:inherit;
+      background:rgba(0,168,235,.1);
+      pointer-events:none;
+      box-shadow:0 0 12px rgba(0,168,235,.4), 0 0 24px rgba(0,168,235,.2);
+      animation:fitBadgeHalo 2.8s ease-in-out infinite;
     }
   }
-  @keyframes fitHaloPulse{
+  @keyframes fitBadgeHalo{
+    0%,100%{
+      transform:scale(.97, .95);
+      box-shadow:0 0 8px rgba(0,168,235,.25), 0 0 16px rgba(0,168,235,.12);
+    }
+    50%{
+      transform:scale(1.03, 1.06);
+      box-shadow:0 0 14px rgba(0,168,235,.52), 0 0 28px rgba(0,168,235,.3);
+    }
+  }
+  @keyframes fitWidgetPulse{
     0%,100%{
       box-shadow:
         0 0 14px rgba(0,168,235,.18),
@@ -1206,7 +1235,7 @@
   }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
     .fit-col.yes::after,
-    .fit-col-badge--yes{ animation:none !important; }
+    .fit-col-badge--yes::before{ animation:none !important; }
   }
 
   /* legado — mantém compat se restar .fit-grid em algum lugar */
