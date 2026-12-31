@@ -2880,7 +2880,7 @@
       isolation:isolate;
       border-radius:12px;
     }
-    /* sombra pulsando atrás da faixa, mais leve que o halo dos planos 02 e 05 */
+    /* sombra atrás da faixa: pulsa junto com os planos 02 e 05, um pouco mais leve */
     .plans-includes::after{
       content:"";
       position:absolute;
@@ -2889,8 +2889,9 @@
       z-index:-1;
       pointer-events:none;
       box-shadow:
-        0 0 12px rgba(0,168,235,.18),
-        0 0 26px rgba(0,168,235,.1);
+        0 0 14px rgba(0,168,235,.24),
+        0 0 30px rgba(0,168,235,.13);
+      /* mesmo relógio dos planos 02 e 05: 2.8s, ease-in-out, começa junto com eles */
       animation:plansIncludesHalo 2.8s ease-in-out infinite;
     }
     .plans-includes-kicker{ font-size:.86rem; }
@@ -3025,13 +3026,13 @@
   @keyframes plansIncludesHalo{
     0%,100%{
       box-shadow:
-        0 0 10px rgba(0,168,235,.16),
-        0 0 22px rgba(0,168,235,.08);
+        0 0 12px rgba(0,168,235,.2),
+        0 0 26px rgba(0,168,235,.11);
     }
     50%{
       box-shadow:
-        0 0 16px rgba(0,168,235,.34),
-        0 0 32px rgba(0,168,235,.16);
+        0 0 18px rgba(0,168,235,.44),
+        0 0 36px rgba(0,168,235,.22);
     }
   }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
@@ -3050,8 +3051,8 @@
     .plans-includes::after{
       animation:none !important;
       box-shadow:
-        0 0 12px rgba(0,168,235,.18),
-        0 0 26px rgba(0,168,235,.1);
+        0 0 14px rgba(0,168,235,.24),
+        0 0 30px rgba(0,168,235,.13);
     }
   }
 
