@@ -1547,6 +1547,14 @@
     .fit-x-d path{ animation:none !important; }
   }
 
+  /* Desktop: a sombra do OU pulsa no mesmo ciclo de 2,8s dos widgets ao lado.
+     O atraso continua 0, então o pulso começa no mesmo instante. */
+  @media (min-width:980px){
+    .fit-divider-core{
+      animation-duration:2.8s;
+    }
+  }
+
   /* legado — mantém compat se restar .fit-grid em algum lugar */
   .fit-grid{
     display:grid; grid-template-columns:1fr; gap:1rem; margin-top:2.8rem;
