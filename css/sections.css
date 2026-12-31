@@ -646,8 +646,8 @@
 
   .process-card-ico{ display:none; }
   /* Desktop: ícones animados no lugar dos números dos cards da metodologia.
-     Depois da entrada (termina em 1,41s), os quatro se mexem juntos por 3s e descansam 2s,
-     no mesmo ciclo de 5s do brilho atrás dos cards. */
+     Depois da entrada (termina em 1,41s), os quatro se mexem juntos por 4s e descansam 1,5s,
+     no mesmo ciclo de 5,5s do brilho atrás dos cards. */
   @media (min-width:980px){
     .process-card-n{ display:none; }
     .process-card h3{ margin-top:1.6px; }
@@ -674,84 +674,95 @@
       border-radius:12px;
       z-index:-1;
       pointer-events:none;
-      animation:processHaloBeat 5s ease-in-out 1.5s infinite;
+      animation:processHaloHold 5.5s ease-in-out 1.5s infinite;
     }
     .process-cards.in .process-card-ico g,
     .process-cards.in .process-card-ico g > *{
       transform-box:view-box;
       transform-origin:12px 12px;
-      animation-duration:5s;
+      animation-duration:5.5s;
       animation-timing-function:ease-in-out;
       animation-delay:1.5s;
       animation-iteration-count:infinite;
     }
     /* diagnóstico: a lupa procura de um lado para o outro */
-    .process-cards.in .process-card-ico--scan g{ animation-name:processScan; }
+    .process-cards.in .process-card-ico--scan g{ animation-name:processScanLong; }
     /* plano sob medida: os controles deslizam para ajustar */
-    .process-cards.in .process-card-ico--tune circle:nth-of-type(1){ animation-name:processTune1; }
-    .process-cards.in .process-card-ico--tune circle:nth-of-type(2){ animation-name:processTune2; }
-    .process-cards.in .process-card-ico--tune circle:nth-of-type(3){ animation-name:processTune3; }
+    .process-cards.in .process-card-ico--tune circle:nth-of-type(1){ animation-name:processTuneLong1; }
+    .process-cards.in .process-card-ico--tune circle:nth-of-type(2){ animation-name:processTuneLong2; }
+    .process-cards.in .process-card-ico--tune circle:nth-of-type(3){ animation-name:processTuneLong3; }
     /* execução: o haltere faz repetições */
-    .process-cards.in .process-card-ico--lift g{ animation-name:processLift; }
+    .process-cards.in .process-card-ico--lift g{ animation-name:processLiftLong; }
     /* evolução: as barras crescem uma depois da outra */
     .process-cards.in .process-card-ico--grow path{ transform-origin:12px 20px; }
-    .process-cards.in .process-card-ico--grow path:nth-of-type(1){ animation-name:processGrow1; }
-    .process-cards.in .process-card-ico--grow path:nth-of-type(2){ animation-name:processGrow2; }
-    .process-cards.in .process-card-ico--grow path:nth-of-type(3){ animation-name:processGrow3; }
+    .process-cards.in .process-card-ico--grow path:nth-of-type(1){ animation-name:processGrowLong1; }
+    .process-cards.in .process-card-ico--grow path:nth-of-type(2){ animation-name:processGrowLong2; }
+    .process-cards.in .process-card-ico--grow path:nth-of-type(3){ animation-name:processGrowLong3; }
   }
-  @keyframes processHaloBeat{
-    0%, 60%, 100%{ box-shadow:0 0 10px rgba(0,168,235,0), 0 0 22px rgba(0,168,235,0); }
-    30%{ box-shadow:0 0 18px rgba(0,168,235,.45), 0 0 40px rgba(0,168,235,.25); }
+  @keyframes processHaloHold{
+    0%{ box-shadow:0 0 10px rgba(0,168,235,0.00), 0 0 22px rgba(0,168,235,0.00); animation-timing-function:ease-out; }
+    9.09%, 36.36%{ box-shadow:0 0 18px rgba(0,168,235,0.45), 0 0 40px rgba(0,168,235,0.25); animation-timing-function:ease-in-out; }
+    22.73%, 50%{ box-shadow:0 0 16px rgba(0,168,235,0.32), 0 0 35px rgba(0,168,235,0.17); animation-timing-function:ease-in-out; }
+    63.64%{ box-shadow:0 0 18px rgba(0,168,235,0.45), 0 0 40px rgba(0,168,235,0.25); animation-timing-function:ease-in; }
+    72.73%, 100%{ box-shadow:0 0 10px rgba(0,168,235,0.00), 0 0 22px rgba(0,168,235,0.00); animation-timing-function:ease-in-out; }
   }
-  @keyframes processScan{
-    0%, 60%, 100%{ transform:translate(0,0) rotate(0deg) scale(1); }
-    10%{ transform:translate(-3px,-2px) rotate(-12deg) scale(1.1); }
-    22%{ transform:translate(3px,-2.5px) rotate(10deg) scale(1.1); }
-    34%{ transform:translate(2.5px,2px) rotate(6deg) scale(1.15); }
-    46%{ transform:translate(-2.5px,1.5px) rotate(-8deg) scale(1.1); }
+  @keyframes processScanLong{
+    0%, 72.73%, 100%{ transform:translate(0,0) rotate(0deg) scale(1); }
+    9.09%{ transform:translate(-3px,-2px) rotate(-12deg) scale(1.1); }
+    20%{ transform:translate(3px,-2.5px) rotate(10deg) scale(1.1); }
+    30.91%{ transform:translate(2.5px,2px) rotate(6deg) scale(1.15); }
+    41.82%{ transform:translate(-2.5px,1.5px) rotate(-8deg) scale(1.1); }
+    52.73%{ transform:translate(-1px,-2.5px) rotate(-4deg) scale(1.15); }
+    63.64%{ transform:translate(2.5px,1px) rotate(8deg) scale(1.1); }
   }
-  @keyframes processTune1{
-    0%, 60%, 100%{ transform:translateX(0); }
-    14%{ transform:translateX(8px); }
-    30%{ transform:translateX(2px); }
-    44%{ transform:translateX(6px); }
+  @keyframes processTuneLong1{
+    0%, 72.73%, 100%{ transform:translateX(0); }
+    14.55%{ transform:translateX(8px); }
+    29.09%{ transform:translateX(2px); }
+    43.64%{ transform:translateX(7px); }
+    58.18%{ transform:translateX(3px); }
   }
-  @keyframes processTune2{
-    0%, 60%, 100%{ transform:translateX(0); }
-    16%{ transform:translateX(-9px); }
-    32%{ transform:translateX(-3px); }
-    46%{ transform:translateX(-7px); }
+  @keyframes processTuneLong2{
+    0%, 72.73%, 100%{ transform:translateX(0); }
+    14.55%{ transform:translateX(-9px); }
+    29.09%{ transform:translateX(-3px); }
+    43.64%{ transform:translateX(-8px); }
+    58.18%{ transform:translateX(-2px); }
   }
-  @keyframes processTune3{
-    0%, 60%, 100%{ transform:translateX(0); }
-    18%{ transform:translateX(6px); }
-    34%{ transform:translateX(-3px); }
-    48%{ transform:translateX(4px); }
+  @keyframes processTuneLong3{
+    0%, 72.73%, 100%{ transform:translateX(0); }
+    14.55%{ transform:translateX(6px); }
+    29.09%{ transform:translateX(-3px); }
+    43.64%{ transform:translateX(5px); }
+    58.18%{ transform:translateX(-2px); }
   }
-  @keyframes processLift{
-    0%, 60%, 100%{ transform:translateY(0) rotate(0deg); }
-    10%{ transform:translateY(-5px) rotate(-10deg); }
-    20%, 40%{ transform:translateY(1.5px) rotate(0deg); }
-    30%{ transform:translateY(-5px) rotate(10deg); }
-    50%{ transform:translateY(-4px) rotate(0deg); }
+  @keyframes processLiftLong{
+    0%, 72.73%, 100%{ transform:translateY(0) rotate(0deg); }
+    9.09%, 45.45%{ transform:translateY(-5px) rotate(-10deg); }
+    18.18%, 36.36%, 54.55%{ transform:translateY(1.5px) rotate(0deg); }
+    27.27%{ transform:translateY(-5px) rotate(10deg); }
+    63.64%{ transform:translateY(-5px) rotate(8deg); }
   }
-  @keyframes processGrow1{
-    0%, 34%, 60%, 100%{ transform:scaleY(1); }
+  @keyframes processGrowLong1{
+    0%, 72.73%, 100%{ transform:scaleY(1); }
+    8.18%{ transform:scaleY(.25); }
+    21.82%, 52.73%{ transform:scaleY(1.15); }
+    29.09%, 61.82%{ transform:scaleY(.9); }
+    40%{ transform:scaleY(.55); }
+  }
+  @keyframes processGrowLong2{
+    0%, 72.73%, 100%{ transform:scaleY(1); }
     10%{ transform:scaleY(.25); }
-    26%{ transform:scaleY(1.15); }
-    50%{ transform:scaleY(1.08); }
+    26.36%, 57.27%{ transform:scaleY(1.15); }
+    33.64%, 64.55%{ transform:scaleY(.9); }
+    44.55%{ transform:scaleY(.55); }
   }
-  @keyframes processGrow2{
-    0%, 40%, 60%, 100%{ transform:scaleY(1); }
-    13%{ transform:scaleY(.25); }
-    32%{ transform:scaleY(1.15); }
-    53%{ transform:scaleY(1.08); }
-  }
-  @keyframes processGrow3{
-    0%, 46%, 60%, 100%{ transform:scaleY(1); }
-    16%{ transform:scaleY(.25); }
-    38%{ transform:scaleY(1.15); }
-    56%{ transform:scaleY(1.08); }
+  @keyframes processGrowLong3{
+    0%, 72.73%, 100%{ transform:scaleY(1); }
+    11.82%{ transform:scaleY(.25); }
+    30.91%, 61.82%{ transform:scaleY(1.15); }
+    38.18%, 67.27%{ transform:scaleY(.9); }
+    49.09%{ transform:scaleY(.55); }
   }
 
   .method-panel{
