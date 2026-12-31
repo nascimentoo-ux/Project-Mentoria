@@ -2453,3 +2453,23 @@
       transform:none;
     }
   }
+
+  /* Desktop: frase do fundador e títulos com linhas iguais a “O ciclo é sua escolha” */
+  @media (min-width:980px){
+    .founder-quote-b,
+    .founder-kicker,
+    #processo .section-intro .kicker,
+    .method-panel-copy .kicker,
+    .fit-intro .kicker,
+    #beneficios .section-intro .kicker,
+    .plans-intro .kicker,
+    #final .final-panel .kicker{
+      font-style:normal;
+      color:var(--accent);
+      text-shadow:0 0 28px rgba(0,168,235,.45);
+    }
+    /* o brilho pedido fica fixo; a pulsação anterior trocava a sombra do texto */
+    .fit-intro .fit-kicker{
+      animation:none;
+    }
+  }
