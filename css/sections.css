@@ -2308,6 +2308,11 @@
         0 0 34px rgba(0,168,235,.22),
         inset 0 0 18px rgba(0,168,235,.08);
     }
+    .plans-includes-kicker{
+      font-style:normal;
+      color:var(--accent);
+      text-shadow:0 0 28px rgba(0,168,235,.45);
+    }
     .plans-includes-list{
       width:100%;
     }
