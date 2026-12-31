@@ -1469,6 +1469,16 @@
       border-top-color:var(--accent);
       filter:drop-shadow(0 0 3px rgba(0,168,235,.6));
     }
+    /* mesma luz de borda dos planos 02 e 05, por cima da borda e com o mesmo raio do card */
+    #beneficios .bento-card.bento-featured{ overflow:visible; }
+    #beneficios .bento-card.bento-featured::before{
+      inset:-1px;
+      border-radius:14px;
+      z-index:2;
+      padding:2px;
+      background:var(--bento-glow, none);
+      animation:none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce){

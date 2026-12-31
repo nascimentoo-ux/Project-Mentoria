@@ -6,7 +6,7 @@ import { initMenu } from './menu.js';
 import { initAnimations } from './animations.js';
 import { initPlanCheckout } from './checkout.js';
 import { initDemoPanel } from './flow/demo.js';
-import { initPlanGlow } from './plan-glow.js';
+import { initPlanGlow, initBentoGlow } from './plan-glow.js';
 import { initPlansIncludes } from './plans-includes.js';
 
 initScroll();
@@ -18,6 +18,7 @@ initCtaFloatVisibility();
 initAnimations();
 initPlanCheckout();
 initPlanGlow();
+initBentoGlow();
 initPlansIncludes();
 
 const previewPay = document.getElementById('previa-pagamento');
