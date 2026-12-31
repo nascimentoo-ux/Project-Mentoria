@@ -341,17 +341,6 @@
     .hero-status::before{ animation:none !important; }
     .hero-status::before{ opacity:.35; }
   }
-  /* Desktop: a linha do status sai da JetBrains Mono, pequena e em caixa alta */
-  @media (min-width:980px){
-    .hero-status{
-      font-family:var(--font-body);
-      font-size:.82rem;
-      font-weight:500;
-      letter-spacing:.01em;
-      text-transform:none;
-    }
-  }
-
   /* foto do personal sangrando pela direita e dissolvendo no fundo */
   .hero-photo{
     position:absolute; top:0; left:0; right:0; bottom:0;
@@ -446,3 +435,31 @@
     backdrop-filter:blur(6px);
   }
   .hero-badge svg{ width:14px; height:14px; flex-shrink:0; }
+
+  /* Desktop: status, selo e cartão da foto usam Exo 2 em caixa normal */
+  @media (min-width:980px){
+    #hero{ --font-hero-detail:'Exo 2',var(--font-body); }
+    .hero-status{
+      font-family:var(--font-hero-detail);
+      /* tamanho acompanha a coluna para o texto caber numa linha */
+      font-size:clamp(.8rem, 1vw, .92rem);
+      font-weight:600;
+      letter-spacing:.01em;
+      text-transform:none;
+    }
+    .hero-badge{
+      font-family:var(--font-hero-detail);
+      font-size:.84rem;
+      font-weight:600;
+      letter-spacing:.01em;
+    }
+    .hero-photo-cap span{
+      font-family:var(--font-hero-detail);
+      font-size:.8rem;
+      font-weight:600;
+      letter-spacing:.01em;
+      text-transform:none;
+      line-height:1.3;
+      white-space:nowrap;
+    }
+  }
