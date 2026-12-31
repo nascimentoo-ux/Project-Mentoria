@@ -1876,6 +1876,13 @@
     #beneficios .bento-card.bento-featured{
       border:2px solid rgba(0,168,235,.54);
     }
+    /* a sombra larga cobria o card vizinho e crescia no hover */
+    #beneficios .bento-card,
+    #beneficios .bento-card:hover,
+    #beneficios .bento-card.bento-featured,
+    #beneficios .bento-card.bento-featured:hover{
+      box-shadow:none;
+    }
     #beneficios .bento-card p{ color:#AEB7C5; }
   }
 
@@ -2964,8 +2971,9 @@
       border-radius:10px;
     }
 
-    /* planos 02 e 05: o brilho do botão pulsa com a sombra de fora do mesmo card.
-       Mesmo ciclo, mesmo easing e mesmos instantes de pico e vale. */
+    /* planos 02 e 05: a faixa clara atravessa o botão.
+       O pico, com a faixa no centro, cai no pico da sombra de fora.
+       O vale, com a faixa na borda, cai no vale da sombra. Mesmo easing. */
     .plan-cell.is-popular .btn-accent,
     .plan-cell.is-featured .btn-accent{
       position:relative;
@@ -2973,11 +2981,29 @@
       isolation:isolate;
       background-color:var(--accent);
       background-image:none;
-      animation:planBtnPulse 2.8s ease-in-out infinite;
     }
     .plan-cell.is-popular .btn-accent::after,
     .plan-cell.is-featured .btn-accent::after{
-      content:none;
+      content:"";
+      position:absolute;
+      top:0;
+      bottom:0;
+      left:0;
+      width:200%;
+      z-index:0;
+      pointer-events:none;
+      background:linear-gradient(
+        110deg,
+        transparent 0%,
+        transparent 16%,
+        rgba(168,232,255,.55) 25%,
+        transparent 34%,
+        transparent 66%,
+        rgba(168,232,255,.55) 75%,
+        transparent 84%,
+        transparent 100%
+      );
+      animation:planBtnSheen 2.8s ease-in-out infinite;
     }
     .plan-cell.is-popular .btn-accent:hover,
     .plan-cell.is-featured .btn-accent:hover{
@@ -3068,17 +3094,9 @@
       animation:none;
     }
   }
-  @keyframes planBtnPulse{
-    0%,100%{
-      box-shadow:
-        0 0 8px rgba(0,168,235,.16),
-        0 8px 18px rgba(0,168,235,.14);
-    }
-    50%{
-      box-shadow:
-        0 0 20px rgba(0,168,235,.5),
-        0 10px 28px rgba(0,168,235,.34);
-    }
+  @keyframes planBtnSheen{
+    0%,100%{ transform:translate3d(-25%,0,0); }
+    50%{ transform:translate3d(-50%,0,0); }
   }
   @keyframes planHaloPulse{
     0%,100%{
@@ -3153,12 +3171,9 @@
     .plan-cell.is-featured::before{
       animation:none !important;
     }
-    .plan-cell.is-popular .btn-accent,
-    .plan-cell.is-featured .btn-accent{
+    .plan-cell.is-popular .btn-accent::after,
+    .plan-cell.is-featured .btn-accent::after{
       animation:none !important;
-      box-shadow:
-        0 0 14px rgba(0,168,235,.28),
-        0 10px 24px rgba(0,168,235,.22);
     }
     .plans-includes::after{
       animation:none !important;
