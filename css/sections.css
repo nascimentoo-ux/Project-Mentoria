@@ -2980,11 +2980,11 @@
     /* borda inteira curvada nos cards de plano e na faixa */
     .plan-cell{ border-radius:12px; }
     .plan-cell::after{ border-radius:12px 12px 0 0; }
-    /* planos 01, 03 e 04: borda mais presente que a dos widgets, ainda abaixo do brilho dos planos 02 e 05.
+    /* planos 01, 03 e 04: borda um pouco mais suave que .78, ainda acima do tom antigo .36.
        O ::after continua na linha do topo; o traço interno vai no ::before.
        A sombra em volta fica parada. */
     .plan-cell:not(.is-popular):not(.is-featured){
-      --plan-edge:rgba(0,168,235,.78);
+      --plan-edge:rgba(0,168,235,.64);
       border-color:var(--plan-edge);
       box-shadow:
         0 0 0 1px rgba(0,168,235,.22),
@@ -2992,7 +2992,7 @@
         0 12px 28px rgba(0,0,0,.22);
     }
     .plan-cell:not(.is-popular):not(.is-featured):hover{
-      --plan-edge:rgba(0,168,235,.92);
+      --plan-edge:rgba(0,168,235,.78);
       border-color:var(--plan-edge);
       box-shadow:0 22px 48px rgba(0,0,0,.32), 0 0 36px rgba(0,168,235,.22);
     }
@@ -3010,40 +3010,35 @@
       border-radius:10px;
     }
 
-    /* planos 02 e 05: luz na borda do botão, girando sem parar */
+    /* planos 02 e 05: faixa azul mais clara atravessa o botão sem parar */
     .plan-cell.is-popular .btn-accent,
     .plan-cell.is-featured .btn-accent{
-      position:relative;
-      overflow:hidden;
-      isolation:isolate;
-    }
-    .plan-cell.is-popular .btn-accent::before,
-    .plan-cell.is-featured .btn-accent::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      border-radius:inherit;
-      padding:2px;
-      pointer-events:none;
-      background:conic-gradient(
-        from var(--plan-btn-angle),
-        rgba(255,255,255,.12) 0%,
-        #fff 14%,
-        rgba(4,48,72,.15) 32%,
-        rgba(255,255,255,.12) 50%,
-        #fff 64%,
-        rgba(4,48,72,.15) 82%,
-        rgba(255,255,255,.12) 100%
+      background-color:var(--accent);
+      background-image:linear-gradient(
+        110deg,
+        #00A8EB 0%,
+        #00A8EB 38%,
+        #7ad8ff 50%,
+        #00A8EB 62%,
+        #00A8EB 100%
       );
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite:xor;
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask-composite:exclude;
-      animation:planBtnOrbit 2.4s linear infinite;
+      background-size:220% 100%;
+      background-repeat:repeat;
+      animation:planBtnSheen 2.6s linear infinite;
+    }
+    .plan-cell.is-popular .btn-accent:hover,
+    .plan-cell.is-featured .btn-accent:hover{
+      background-color:var(--accent-soft);
+      background-image:linear-gradient(
+        110deg,
+        var(--accent-soft) 0%,
+        var(--accent-soft) 38%,
+        #9ae4ff 50%,
+        var(--accent-soft) 62%,
+        var(--accent-soft) 100%
+      );
+      background-size:220% 100%;
+      background-repeat:repeat;
     }
 
     /* planos 01, 03 e 04: botão em contorno azul, sem o preenchimento dos planos 02 e 05 */
@@ -3122,8 +3117,9 @@
       animation:none;
     }
   }
-  @keyframes planBtnOrbit{
-    to{ --plan-btn-angle:360deg; }
+  @keyframes planBtnSheen{
+    from{ background-position:0 0; }
+    to{ background-position:220% 0; }
   }
   @keyframes planHaloPulse{
     0%,100%{
@@ -3195,10 +3191,13 @@
         0 18px 42px rgba(0,0,0,.28);
     }
     .plan-cell.is-popular::before,
-    .plan-cell.is-featured::before,
-    .plan-cell.is-popular .btn-accent::before,
-    .plan-cell.is-featured .btn-accent::before{
+    .plan-cell.is-featured::before{
       animation:none !important;
+    }
+    .plan-cell.is-popular .btn-accent,
+    .plan-cell.is-featured .btn-accent{
+      animation:none !important;
+      background-image:none;
     }
     .plans-includes::after{
       animation:none !important;
