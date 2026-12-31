@@ -1217,14 +1217,13 @@
   }
 
   /* Desktop: onda de cima para baixo nos checks azuis.
-     Cada check encolhe, se redesenha com um pop e solta dois anéis de luz. */
+     Cada check encolhe, se redesenha com um pop, mantendo a cor e o brilho originais. */
   @media (min-width:980px){
     .fit-item{ --check-delay:0s; }
     .fit-item:nth-child(2){ --check-delay:.4s; }
     .fit-item:nth-child(3){ --check-delay:.8s; }
     .fit-item:nth-child(4){ --check-delay:1.2s; }
     .fit-ico--yes{
-      position:relative;
       animation:checkPop 4.2s ease-in-out var(--check-delay) infinite;
     }
     .fit-ico--yes svg{ overflow:visible; }
@@ -1232,43 +1231,12 @@
       stroke-dasharray:24;
       animation:checkDraw 4.2s ease-out var(--check-delay) infinite;
     }
-    .fit-ico--yes::before,
-    .fit-ico--yes::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      border-radius:50%;
-      pointer-events:none;
-      opacity:0;
-      box-shadow:inset 0 0 0 2px var(--accent-soft), 0 0 10px rgba(73,202,255,.7);
-      animation:checkRing 4.2s ease-out var(--check-delay) infinite;
-    }
-    .fit-ico--yes::after{
-      box-shadow:inset 0 0 0 1.5px var(--accent), 0 0 8px rgba(0,168,235,.6);
-      animation-delay:calc(var(--check-delay) + .22s);
-    }
   }
   @keyframes checkPop{
-    0%, 34%, 100%{
-      transform:scale(1);
-      background-color:var(--accent);
-      box-shadow:0 0 12px rgba(0,168,235,.35);
-    }
-    6%{
-      transform:scale(.72);
-      background-color:#0a5f86;
-      box-shadow:0 0 6px rgba(0,168,235,.2);
-    }
-    13%{
-      transform:scale(1.28);
-      background-color:#b8ecff;
-      box-shadow:0 0 18px rgba(73,202,255,.95), 0 0 36px rgba(0,168,235,.7);
-    }
-    19%{
-      transform:scale(.94);
-      background-color:var(--accent-soft);
-      box-shadow:0 0 16px rgba(73,202,255,.7), 0 0 28px rgba(0,168,235,.45);
-    }
+    0%, 34%, 100%{ transform:scale(1); }
+    6%{ transform:scale(.72); }
+    13%{ transform:scale(1.28); }
+    19%{ transform:scale(.94); }
     24%{ transform:scale(1.05); }
   }
   @keyframes checkDraw{
@@ -1276,16 +1244,9 @@
     6%, 8%{ stroke-dashoffset:24; }
     17%, 100%{ stroke-dashoffset:0; }
   }
-  @keyframes checkRing{
-    0%, 9%{ opacity:0; transform:scale(.9); }
-    11%{ opacity:1; transform:scale(1); }
-    30%, 100%{ opacity:0; transform:scale(2.3); }
-  }
   @media (min-width:980px) and (prefers-reduced-motion: reduce){
     .fit-ico--yes,
-    .fit-ico--yes path,
-    .fit-ico--yes::before,
-    .fit-ico--yes::after{ animation:none !important; }
+    .fit-ico--yes path{ animation:none !important; }
   }
 
   /* Desktop: os mesmos efeitos do widget azul, em vermelho, no widget "Fora do perfil" */
@@ -1316,7 +1277,6 @@
       animation:fitBadgeZoomNo 2.8s ease-in-out infinite;
     }
     .fit-ico--no{
-      position:relative;
       animation:crossPop 4.2s ease-in-out var(--check-delay) infinite;
     }
     .fit-ico--no svg{ width:16px; height:16px; overflow:visible; }
@@ -1325,21 +1285,6 @@
       animation:crossDraw 4.2s ease-out var(--check-delay) infinite;
     }
     .fit-x-d path + path{ animation-delay:calc(var(--check-delay) + .15s); }
-    .fit-ico--no::before,
-    .fit-ico--no::after{
-      content:"";
-      position:absolute;
-      inset:-1px;
-      border-radius:50%;
-      pointer-events:none;
-      opacity:0;
-      box-shadow:inset 0 0 0 2px #ff8f8f, 0 0 10px rgba(255,110,110,.7);
-      animation:checkRing 4.2s ease-out var(--check-delay) infinite;
-    }
-    .fit-ico--no::after{
-      box-shadow:inset 0 0 0 1.5px #ff4848, 0 0 8px rgba(255,72,72,.6);
-      animation-delay:calc(var(--check-delay) + .22s);
-    }
   }
   @keyframes fitHaloSyncNo{
     0%,100%{
@@ -1364,26 +1309,10 @@
     }
   }
   @keyframes crossPop{
-    0%, 34%, 100%{
-      transform:scale(1) rotate(0deg);
-      background-color:#e23b3b;
-      box-shadow:0 0 12px rgba(255,72,72,.35);
-    }
-    6%{
-      transform:scale(.72) rotate(-45deg);
-      background-color:#7a1f24;
-      box-shadow:0 0 6px rgba(255,72,72,.2);
-    }
-    13%{
-      transform:scale(1.28) rotate(8deg);
-      background-color:#ff6b6b;
-      box-shadow:0 0 18px rgba(255,110,110,.95), 0 0 36px rgba(255,72,72,.7);
-    }
-    19%{
-      transform:scale(.94) rotate(-5deg);
-      background-color:#ff5252;
-      box-shadow:0 0 16px rgba(255,110,110,.7), 0 0 28px rgba(255,72,72,.45);
-    }
+    0%, 34%, 100%{ transform:scale(1) rotate(0deg); }
+    6%{ transform:scale(.72) rotate(-45deg); }
+    13%{ transform:scale(1.28) rotate(8deg); }
+    19%{ transform:scale(.94) rotate(-5deg); }
     24%{ transform:scale(1.05) rotate(0deg); }
   }
   @keyframes crossDraw{
@@ -1395,9 +1324,7 @@
     .fit-col-halo,
     .fit-col-badge--no,
     .fit-ico--no,
-    .fit-x-d path,
-    .fit-ico--no::before,
-    .fit-ico--no::after{ animation:none !important; }
+    .fit-x-d path{ animation:none !important; }
   }
 
   /* legado — mantém compat se restar .fit-grid em algum lugar */
