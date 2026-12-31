@@ -44,6 +44,13 @@
     initial-value: 0deg;
   }
 
+  /* escala do selo "Perfil alinhado", animada fora do compositor para o texto ficar nítido */
+  @property --fit-badge-scale {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+  }
+
   /* Desktop: barra fixa do topo um pouco mais baixa */
   @media (min-width:980px){
     :root{ --hd-h:clamp(66px, calc(74px * var(--scale)), 82px); }
