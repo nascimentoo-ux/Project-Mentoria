@@ -644,141 +644,75 @@
     word-break:normal;
   }
 
-  /* Desktop: depois da entrada (termina em 1,41s), uma onda de luz passa do card 01 ao 04.
-     Todos os cards começam juntos e cada ciclo abre e fecha no estado apagado. */
+  .process-fx{ display:none; }
+  /* Desktop: depois da entrada (termina em 1,41s), ondas suaves correm sem parar
+     no fundo dos cards e uma malha de pontos respira no canto. */
   @media (min-width:980px) and (prefers-reduced-motion: no-preference){
-    .process-cards.in > .process-card::before,
-    .process-cards.in > .process-card::after,
-    .process-cards.in > .process-card p::after{
+    .process-cards.in .process-fx{
+      display:block;
+      position:absolute;
+      inset:0;
+      z-index:0;
+      border-radius:11px;
+      overflow:hidden;
+      pointer-events:none;
+      animation:processFxIn 1.4s ease-in-out 1.5s both;
+    }
+    .process-cards.in .process-card-head,
+    .process-cards.in .process-card p{ position:relative; z-index:1; }
+    /* cada camada tem o dobro da largura e anda metade do caminho, fechando o ciclo sem emenda */
+    .process-fx i{
+      position:absolute;
+      left:0; bottom:-16px;
+      width:200%; height:64px;
+      background-repeat:repeat-x;
+      background-size:50% 100%;
+    }
+    .process-fx i:nth-child(1){
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cpath d='M0,54.99 L5,54.91 L10,54.74 L15,54.48 L20,54.12 L25,53.68 L30,53.16 L35,52.56 L40,51.87 L45,51.12 L50,50.29 L55,49.40 L60,48.46 L65,47.46 L70,46.42 L75,45.33 L80,44.22 L85,43.07 L90,41.91 L95,40.74 L100,39.56 L105,38.39 L110,37.22 L115,36.07 L120,34.95 L125,33.86 L130,32.80 L135,31.79 L140,30.83 L145,29.93 L150,29.09 L155,28.31 L160,27.61 L165,26.99 L170,26.44 L175,25.98 L180,25.60 L185,25.32 L190,25.12 L195,25.02 L200,25.01 L205,25.09 L210,25.26 L215,25.52 L220,25.88 L225,26.32 L230,26.84 L235,27.44 L240,28.13 L245,28.88 L250,29.71 L255,30.60 L260,31.54 L265,32.54 L270,33.58 L275,34.67 L280,35.78 L285,36.93 L290,38.09 L295,39.26 L300,40.44 L305,41.61 L310,42.78 L315,43.93 L320,45.05 L325,46.14 L330,47.20 L335,48.21 L340,49.17 L345,50.07 L350,50.91 L355,51.69 L360,52.39 L365,53.01 L370,53.56 L375,54.02 L380,54.40 L385,54.68 L390,54.88 L395,54.98 L400,54.99 L400,80 L0,80 Z' fill='rgb%280,168,235%29' fill-opacity='.08'/%3E%3Cpath d='M0,54.99 L5,54.91 L10,54.74 L15,54.48 L20,54.12 L25,53.68 L30,53.16 L35,52.56 L40,51.87 L45,51.12 L50,50.29 L55,49.40 L60,48.46 L65,47.46 L70,46.42 L75,45.33 L80,44.22 L85,43.07 L90,41.91 L95,40.74 L100,39.56 L105,38.39 L110,37.22 L115,36.07 L120,34.95 L125,33.86 L130,32.80 L135,31.79 L140,30.83 L145,29.93 L150,29.09 L155,28.31 L160,27.61 L165,26.99 L170,26.44 L175,25.98 L180,25.60 L185,25.32 L190,25.12 L195,25.02 L200,25.01 L205,25.09 L210,25.26 L215,25.52 L220,25.88 L225,26.32 L230,26.84 L235,27.44 L240,28.13 L245,28.88 L250,29.71 L255,30.60 L260,31.54 L265,32.54 L270,33.58 L275,34.67 L280,35.78 L285,36.93 L290,38.09 L295,39.26 L300,40.44 L305,41.61 L310,42.78 L315,43.93 L320,45.05 L325,46.14 L330,47.20 L335,48.21 L340,49.17 L345,50.07 L350,50.91 L355,51.69 L360,52.39 L365,53.01 L370,53.56 L375,54.02 L380,54.40 L385,54.68 L390,54.88 L395,54.98 L400,54.99' fill='none' stroke='rgb%280,168,235%29' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E");
+      animation:processFlow 9s linear var(--fx-shift,0s) infinite reverse;
+    }
+    .process-fx i:nth-child(2){
+      bottom:-22px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cpath d='M0,40.00 L5,41.72 L10,43.40 L15,44.99 L20,46.47 L25,47.78 L30,48.90 L35,49.80 L40,50.46 L45,50.86 L50,51.00 L55,50.86 L60,50.46 L65,49.80 L70,48.90 L75,47.78 L80,46.47 L85,44.99 L90,43.40 L95,41.72 L100,40.00 L105,38.28 L110,36.60 L115,35.01 L120,33.53 L125,32.22 L130,31.10 L135,30.20 L140,29.54 L145,29.14 L150,29.00 L155,29.14 L160,29.54 L165,30.20 L170,31.10 L175,32.22 L180,33.53 L185,35.01 L190,36.60 L195,38.28 L200,40.00 L205,41.72 L210,43.40 L215,44.99 L220,46.47 L225,47.78 L230,48.90 L235,49.80 L240,50.46 L245,50.86 L250,51.00 L255,50.86 L260,50.46 L265,49.80 L270,48.90 L275,47.78 L280,46.47 L285,44.99 L290,43.40 L295,41.72 L300,40.00 L305,38.28 L310,36.60 L315,35.01 L320,33.53 L325,32.22 L330,31.10 L335,30.20 L340,29.54 L345,29.14 L350,29.00 L355,29.14 L360,29.54 L365,30.20 L370,31.10 L375,32.22 L380,33.53 L385,35.01 L390,36.60 L395,38.28 L400,40.00 L400,80 L0,80 Z' fill='rgb%280,168,235%29' fill-opacity='.10'/%3E%3Cpath d='M0,40.00 L5,41.72 L10,43.40 L15,44.99 L20,46.47 L25,47.78 L30,48.90 L35,49.80 L40,50.46 L45,50.86 L50,51.00 L55,50.86 L60,50.46 L65,49.80 L70,48.90 L75,47.78 L80,46.47 L85,44.99 L90,43.40 L95,41.72 L100,40.00 L105,38.28 L110,36.60 L115,35.01 L120,33.53 L125,32.22 L130,31.10 L135,30.20 L140,29.54 L145,29.14 L150,29.00 L155,29.14 L160,29.54 L165,30.20 L170,31.10 L175,32.22 L180,33.53 L185,35.01 L190,36.60 L195,38.28 L200,40.00 L205,41.72 L210,43.40 L215,44.99 L220,46.47 L225,47.78 L230,48.90 L235,49.80 L240,50.46 L245,50.86 L250,51.00 L255,50.86 L260,50.46 L265,49.80 L270,48.90 L275,47.78 L280,46.47 L285,44.99 L290,43.40 L295,41.72 L300,40.00 L305,38.28 L310,36.60 L315,35.01 L320,33.53 L325,32.22 L330,31.10 L335,30.20 L340,29.54 L345,29.14 L350,29.00 L355,29.14 L360,29.54 L365,30.20 L370,31.10 L375,32.22 L380,33.53 L385,35.01 L390,36.60 L395,38.28 L400,40.00' fill='none' stroke='rgb%2873,202,255%29' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E");
+      animation:processFlow 6.5s linear var(--fx-shift,0s) infinite;
+    }
+    .process-fx::before{
       content:"";
       position:absolute;
-      pointer-events:none;
-      opacity:0;
-    }
-    /* borda acesa e brilho suave em volta do card */
-    .process-cards.in > .process-card::before{
-      inset:-1px;
-      border-radius:12px;
-      background:linear-gradient(180deg, rgba(0,168,235,.14) 0%, rgba(0,168,235,0) 60%);
-      box-shadow:inset 0 0 0 2px rgba(0,168,235,.55), 0 0 22px rgba(0,168,235,.22);
-    }
-    /* faixa de luz que atravessa o card */
-    .process-cards.in > .process-card::after{
       inset:0;
-      border-radius:11px;
-      background:linear-gradient(105deg, rgba(73,202,255,0) 40%, rgba(73,202,255,.13) 50%, rgba(73,202,255,0) 60%) 100% 0 / 300% 100% no-repeat;
+      background:radial-gradient(circle, rgba(73,202,255,.4) 1px, transparent 1.5px) 0 0 / 12px 12px;
+      -webkit-mask-image:radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, transparent 70%);
+      mask-image:radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, transparent 70%);
+      animation:processDots 4s ease-in-out var(--fx-shift,0s) infinite;
     }
-    /* linha de progresso na base, preenchida etapa por etapa */
-    .process-cards.in > .process-card p::after{
-      left:14px; right:14px; bottom:8px;
-      height:2px;
-      border-radius:2px;
-      background:linear-gradient(90deg, rgba(0,168,235,.35), var(--accent-soft));
-      transform-origin:left center;
-      transform:scaleX(0);
+    .process-fx::after{
+      content:"";
+      position:absolute;
+      left:-30%; right:-30%; bottom:-70px;
+      height:140px;
+      background:radial-gradient(closest-side, rgba(0,168,235,.28), rgba(0,168,235,0));
+      animation:processDrift 9s ease-in-out var(--fx-shift,0s) infinite;
     }
-    .process-cards.in > .process-card .process-card-n{ text-shadow:0 0 0 rgba(73,202,255,0); }
-    /* !important mantém a cor do hover sem interromper a animação e perder o compasso */
-    .process-cards.in > .process-card:hover .process-card-n{
-      color:#3BCBFF !important;
-      -webkit-text-stroke-color:#3BCBFF !important;
-    }
-    .process-cards.in > .process-card:nth-child(1)::before{ animation:processGlow1 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(1)::after{ animation:processSweep1 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(1) p::after{ animation:processBar1 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(1) .process-card-n{ animation:processNum1 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(2)::before{ animation:processGlow2 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(2)::after{ animation:processSweep2 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(2) p::after{ animation:processBar2 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(2) .process-card-n{ animation:processNum2 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(3)::before{ animation:processGlow3 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(3)::after{ animation:processSweep3 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(3) p::after{ animation:processBar3 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(3) .process-card-n{ animation:processNum3 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(4)::before{ animation:processGlow4 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(4)::after{ animation:processSweep4 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(4) p::after{ animation:processBar4 6.8s ease-in-out 1.5s infinite; }
-    .process-cards.in > .process-card:nth-child(4) .process-card-n{ animation:processNum4 6.8s ease-in-out 1.5s infinite; }
+    .process-card:nth-child(2) .process-fx{ --fx-shift:-1.3s; }
+    .process-card:nth-child(3) .process-fx{ --fx-shift:-2.6s; }
+    .process-card:nth-child(4) .process-fx{ --fx-shift:-3.9s; }
   }
-  @keyframes processGlow1{
-    0%, 38.24%, 100%{ opacity:0; }
-    11.76%, 19.12%{ opacity:1; }
+  @keyframes processFxIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
   }
-  @keyframes processNum1{
-    0%, 38.24%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
-    11.76%, 19.12%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
+  @keyframes processFlow{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
   }
-  @keyframes processSweep1{
-    0%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
-    7.35%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
-    17.65%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
-    26.47%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
+  @keyframes processDots{
+    0%, 100%{ opacity:.35; }
+    50%{ opacity:1; }
   }
-  @keyframes processBar1{
-    0%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
-    4.41%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
-    17.65%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
-    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
-  }
-  @keyframes processGlow2{
-    0%, 17.65%, 55.88%, 100%{ opacity:0; }
-    29.41%, 36.76%{ opacity:1; }
-  }
-  @keyframes processNum2{
-    0%, 17.65%, 55.88%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
-    29.41%, 36.76%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
-  }
-  @keyframes processSweep2{
-    0%, 17.65%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
-    25%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
-    35.29%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
-    44.12%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
-  }
-  @keyframes processBar2{
-    0%, 17.65%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
-    22.06%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
-    35.29%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
-    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
-  }
-  @keyframes processGlow3{
-    0%, 35.29%, 73.53%, 100%{ opacity:0; }
-    47.06%, 54.41%{ opacity:1; }
-  }
-  @keyframes processNum3{
-    0%, 35.29%, 73.53%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
-    47.06%, 54.41%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
-  }
-  @keyframes processSweep3{
-    0%, 35.29%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
-    42.65%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
-    52.94%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
-    61.76%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
-  }
-  @keyframes processBar3{
-    0%, 35.29%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
-    39.71%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
-    52.94%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
-    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
-  }
-  @keyframes processGlow4{
-    0%, 52.94%, 91.18%, 100%{ opacity:0; }
-    64.71%, 72.06%{ opacity:1; }
-  }
-  @keyframes processNum4{
-    0%, 52.94%, 91.18%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
-    64.71%, 72.06%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
-  }
-  @keyframes processSweep4{
-    0%, 52.94%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
-    60.29%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
-    70.59%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
-    79.41%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
-  }
-  @keyframes processBar4{
-    0%, 52.94%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
-    57.35%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
-    70.59%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
-    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
+  @keyframes processDrift{
+    0%, 100%{ transform:translateX(-22%); }
+    50%{ transform:translateX(22%); }
   }
 
   .method-panel{
@@ -786,7 +720,7 @@
     display:grid; grid-template-columns:1fr; gap:1.4rem;
     border:1px solid var(--line-on-ink);
     background:
-      radial-gradient(ellipse 70% 80% at 100% 0%, rgba(0,168,235,.1) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 70% at 100% 0%, rgba(0,168,235,.1) 0%, transparent 55%),
       var(--ink-soft);
     padding:clamp(1.5rem,3vw,2.2rem);
   }
