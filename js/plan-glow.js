@@ -62,3 +62,92 @@ export function initPlanGlow() {
   desktop.addEventListener('change', sync);
   reduced.addEventListener('change', sync);
 }
+
+/* Card "Treino individualizado": mesma luz dos planos, com o comprimento medido na borda
+   para não esticar nos lados longos nem encolher nos curtos. */
+const BENTO_LENGTH = 0.26; /* fração do contorno ocupada pela luz */
+const BENTO_STOPS = [
+  [0, [73, 202, 255, 0]],
+  [6 / 28, [73, 202, 255, 0.28]],
+  [12 / 28, [73, 202, 255, 1]],
+  [18 / 28, [0, 168, 235, 0.7]],
+  [1, [0, 168, 235, 0]],
+];
+
+function bentoColor(f) {
+  let i = 1;
+  while (i < BENTO_STOPS.length - 1 && f > BENTO_STOPS[i][0]) i++;
+  const [f0, c0] = BENTO_STOPS[i - 1];
+  const [f1, c1] = BENTO_STOPS[i];
+  const k = Math.min(1, Math.max(0, (f - f0) / (f1 - f0)));
+  const [r, g, b, a] = c0.map((v, n) => v + (c1[n] - v) * k);
+  return `rgba(${r.toFixed(0)},${g.toFixed(0)},${b.toFixed(0)},${a.toFixed(3)})`;
+}
+
+function bentoGradient(peak, width, height) {
+  const perim = 2 * (width + height);
+  const length = perim * BENTO_LENGTH;
+  const begin = peak - length * (12 / 28);
+  const marks = new Set(BENTO_STOPS.map(([f]) => f));
+  for (let i = 1; i < 16; i++) marks.add(i / 16);
+  /* um ponto em cada canto mantém a luz contínua na virada */
+  [0, width, width + height, 2 * width + height].forEach((corner) => {
+    const f = ((((corner - begin) % perim) + perim) % perim) / length;
+    if (f > 0 && f < 1) marks.add(f);
+  });
+  const angleAt = (f) => angleOf(pointOnRect(begin + f * length, width, height), width, height);
+  const from = angleAt(0);
+  const stops = [...marks]
+    .sort((a, b) => a - b)
+    .map((f) => `${bentoColor(f)} ${((((angleAt(f) - from) % 360) + 360) % 360).toFixed(2)}deg`);
+  return `conic-gradient(from ${from.toFixed(2)}deg, ${stops.join(', ')}, transparent 360deg)`;
+}
+
+export function initBentoGlow() {
+  const card = document.querySelector('#beneficios .bento-card.bento-featured');
+  if (!card) return;
+
+  const desktop = window.matchMedia('(min-width: 980px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0;
+  let visible = false;
+  let width = 0;
+  let height = 0;
+
+  function paint(t) {
+    if (width < 8 || height < 8) return;
+    card.style.setProperty('--bento-glow', bentoGradient(t * 2 * (width + height), width, height));
+  }
+
+  function frame(now) {
+    paint((now % LOOP_MS) / LOOP_MS);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function sync() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    if (!desktop.matches) {
+      card.style.removeProperty('--bento-glow');
+      return;
+    }
+    if (reduced.matches) {
+      paint(0.2);
+      return;
+    }
+    paint((performance.now() % LOOP_MS) / LOOP_MS);
+    if (visible) raf = requestAnimationFrame(frame);
+  }
+
+  new ResizeObserver(() => {
+    width = card.offsetWidth;
+    height = card.offsetHeight;
+    sync();
+  }).observe(card);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(card);
+  desktop.addEventListener('change', sync);
+  reduced.addEventListener('change', sync);
+}
