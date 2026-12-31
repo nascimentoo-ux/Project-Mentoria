@@ -644,6 +644,143 @@
     word-break:normal;
   }
 
+  /* Desktop: depois da entrada (termina em 1,41s), uma onda de luz passa do card 01 ao 04.
+     Todos os cards começam juntos e cada ciclo abre e fecha no estado apagado. */
+  @media (min-width:980px) and (prefers-reduced-motion: no-preference){
+    .process-cards.in > .process-card::before,
+    .process-cards.in > .process-card::after,
+    .process-cards.in > .process-card p::after{
+      content:"";
+      position:absolute;
+      pointer-events:none;
+      opacity:0;
+    }
+    /* borda acesa e brilho suave em volta do card */
+    .process-cards.in > .process-card::before{
+      inset:-1px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(0,168,235,.14) 0%, rgba(0,168,235,0) 60%);
+      box-shadow:inset 0 0 0 2px rgba(0,168,235,.55), 0 0 22px rgba(0,168,235,.22);
+    }
+    /* faixa de luz que atravessa o card */
+    .process-cards.in > .process-card::after{
+      inset:0;
+      border-radius:11px;
+      background:linear-gradient(105deg, rgba(73,202,255,0) 40%, rgba(73,202,255,.13) 50%, rgba(73,202,255,0) 60%) 100% 0 / 300% 100% no-repeat;
+    }
+    /* linha de progresso na base, preenchida etapa por etapa */
+    .process-cards.in > .process-card p::after{
+      left:14px; right:14px; bottom:8px;
+      height:2px;
+      border-radius:2px;
+      background:linear-gradient(90deg, rgba(0,168,235,.35), var(--accent-soft));
+      transform-origin:left center;
+      transform:scaleX(0);
+    }
+    .process-cards.in > .process-card .process-card-n{ text-shadow:0 0 0 rgba(73,202,255,0); }
+    /* !important mantém a cor do hover sem interromper a animação e perder o compasso */
+    .process-cards.in > .process-card:hover .process-card-n{
+      color:#3BCBFF !important;
+      -webkit-text-stroke-color:#3BCBFF !important;
+    }
+    .process-cards.in > .process-card:nth-child(1)::before{ animation:processGlow1 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(1)::after{ animation:processSweep1 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(1) p::after{ animation:processBar1 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(1) .process-card-n{ animation:processNum1 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(2)::before{ animation:processGlow2 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(2)::after{ animation:processSweep2 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(2) p::after{ animation:processBar2 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(2) .process-card-n{ animation:processNum2 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(3)::before{ animation:processGlow3 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(3)::after{ animation:processSweep3 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(3) p::after{ animation:processBar3 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(3) .process-card-n{ animation:processNum3 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(4)::before{ animation:processGlow4 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(4)::after{ animation:processSweep4 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(4) p::after{ animation:processBar4 6.8s ease-in-out 1.5s infinite; }
+    .process-cards.in > .process-card:nth-child(4) .process-card-n{ animation:processNum4 6.8s ease-in-out 1.5s infinite; }
+  }
+  @keyframes processGlow1{
+    0%, 38.24%, 100%{ opacity:0; }
+    11.76%, 19.12%{ opacity:1; }
+  }
+  @keyframes processNum1{
+    0%, 38.24%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
+    11.76%, 19.12%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
+  }
+  @keyframes processSweep1{
+    0%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
+    7.35%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
+    17.65%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
+    26.47%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
+  }
+  @keyframes processBar1{
+    0%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
+    4.41%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
+    17.65%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
+    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
+  }
+  @keyframes processGlow2{
+    0%, 17.65%, 55.88%, 100%{ opacity:0; }
+    29.41%, 36.76%{ opacity:1; }
+  }
+  @keyframes processNum2{
+    0%, 17.65%, 55.88%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
+    29.41%, 36.76%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
+  }
+  @keyframes processSweep2{
+    0%, 17.65%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
+    25%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
+    35.29%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
+    44.12%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
+  }
+  @keyframes processBar2{
+    0%, 17.65%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
+    22.06%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
+    35.29%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
+    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
+  }
+  @keyframes processGlow3{
+    0%, 35.29%, 73.53%, 100%{ opacity:0; }
+    47.06%, 54.41%{ opacity:1; }
+  }
+  @keyframes processNum3{
+    0%, 35.29%, 73.53%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
+    47.06%, 54.41%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
+  }
+  @keyframes processSweep3{
+    0%, 35.29%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
+    42.65%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
+    52.94%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
+    61.76%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
+  }
+  @keyframes processBar3{
+    0%, 35.29%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
+    39.71%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
+    52.94%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
+    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
+  }
+  @keyframes processGlow4{
+    0%, 52.94%, 91.18%, 100%{ opacity:0; }
+    64.71%, 72.06%{ opacity:1; }
+  }
+  @keyframes processNum4{
+    0%, 52.94%, 91.18%, 100%{ color:var(--accent); -webkit-text-stroke-color:var(--accent); text-shadow:0 0 0 rgba(73,202,255,0); }
+    64.71%, 72.06%{ color:var(--accent-soft); -webkit-text-stroke-color:var(--accent-soft); text-shadow:0 0 14px rgba(73,202,255,.6); }
+  }
+  @keyframes processSweep4{
+    0%, 52.94%, 100%{ opacity:0; background-position:95.0% 0; animation-timing-function:linear; }
+    60.29%{ opacity:1; background-position:70.0% 0; animation-timing-function:linear; }
+    70.59%{ opacity:1; background-position:35.0% 0; animation-timing-function:linear; }
+    79.41%{ opacity:0; background-position:5.0% 0; animation-timing-function:step-end; }
+  }
+  @keyframes processBar4{
+    0%, 52.94%, 100%{ opacity:0; transform:scaleX(0); animation-timing-function:ease-in-out; }
+    57.35%{ opacity:1; transform:scaleX(0.2); animation-timing-function:linear; }
+    70.59%, 79.41%{ opacity:1; transform:scaleX(1); animation-timing-function:ease-in-out; }
+    94.12%{ opacity:0; transform:scaleX(1); animation-timing-function:step-end; }
+  }
+
   .method-panel{
     margin-top:2.2rem;
     display:grid; grid-template-columns:1fr; gap:1.4rem;
