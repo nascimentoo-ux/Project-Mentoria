@@ -1829,7 +1829,10 @@
       filter:drop-shadow(0 0 3px rgba(0,168,235,.6));
     }
     /* mesma luz de borda dos planos 02 e 05, por cima da borda e com o mesmo raio do card */
-    #beneficios .bento-card.bento-featured{ overflow:visible; }
+    #beneficios .bento-card.bento-featured{
+      overflow:visible;
+      border-color:rgba(0,168,235,.42);
+    }
     #beneficios .bento-card.bento-featured::before{
       inset:-1px;
       border-radius:14px;
@@ -1855,11 +1858,11 @@
      porque bordas fracionadas podem ser arredondadas em algumas telas. */
   @media (min-width:980px){
     #beneficios .bento-card:not(.bento-featured){
-      --bento-edge:rgba(0,168,235,.2);
+      --bento-edge:rgba(0,168,235,.36);
       border-color:var(--bento-edge);
     }
     #beneficios .bento-card:not(.bento-featured):hover{
-      --bento-edge:rgba(0,168,235,.42);
+      --bento-edge:rgba(0,168,235,.52);
     }
     #beneficios .bento-card:not(.bento-featured)::after{
       content:"";
@@ -1878,7 +1881,7 @@
       z-index:0;
       border-radius:13px;
       pointer-events:none;
-      box-shadow:inset 0 0 0 1px rgba(0,168,235,.28);
+      box-shadow:inset 0 0 0 1px rgba(0,168,235,.42);
     }
     #beneficios .bento-card p{ color:#AEB7C5; }
   }
