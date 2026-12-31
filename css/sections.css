@@ -644,75 +644,45 @@
     word-break:normal;
   }
 
-  .process-fx{ display:none; }
-  /* Desktop: depois da entrada (termina em 1,41s), ondas suaves correm sem parar
-     no fundo dos cards e uma malha de pontos respira no canto. */
+  /* Desktop: depois da entrada (termina em 1,41s), o número pulsa junto com um brilho
+     azul atrás do card, no ritmo dos planos. O ciclo abre e fecha sem brilho e na escala 1. */
+  @property --process-n-scale{
+    syntax:"<number>";
+    inherits:false;
+    initial-value:1;
+  }
   @media (min-width:980px) and (prefers-reduced-motion: no-preference){
-    .process-cards.in .process-fx{
-      display:block;
+    .process-cards.in > .process-card::after{
+      content:"";
       position:absolute;
-      inset:0;
-      z-index:0;
-      border-radius:11px;
-      overflow:hidden;
+      inset:-1px;
+      border-radius:12px;
+      z-index:-1;
       pointer-events:none;
-      animation:processFxIn 1.4s ease-in-out 1.5s both;
+      animation:processHalo 2.8s ease-in-out 1.5s infinite;
     }
-    .process-cards.in .process-card-head,
-    .process-cards.in .process-card p{ position:relative; z-index:1; }
-    /* cada camada tem o dobro da largura e anda metade do caminho, fechando o ciclo sem emenda */
-    .process-fx i{
-      position:absolute;
-      left:0; bottom:-16px;
-      width:200%; height:64px;
-      background-repeat:repeat-x;
-      background-size:50% 100%;
+    /* escala por variável animada, para o número ser redesenhado nítido a cada quadro */
+    .process-cards.in .process-card-n{
+      transform:scale(var(--process-n-scale));
+      transform-origin:center center;
+      animation:processNumPulse 2.8s ease-in-out 1.5s infinite;
     }
-    .process-fx i:nth-child(1){
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cpath d='M0,54.99 L5,54.91 L10,54.74 L15,54.48 L20,54.12 L25,53.68 L30,53.16 L35,52.56 L40,51.87 L45,51.12 L50,50.29 L55,49.40 L60,48.46 L65,47.46 L70,46.42 L75,45.33 L80,44.22 L85,43.07 L90,41.91 L95,40.74 L100,39.56 L105,38.39 L110,37.22 L115,36.07 L120,34.95 L125,33.86 L130,32.80 L135,31.79 L140,30.83 L145,29.93 L150,29.09 L155,28.31 L160,27.61 L165,26.99 L170,26.44 L175,25.98 L180,25.60 L185,25.32 L190,25.12 L195,25.02 L200,25.01 L205,25.09 L210,25.26 L215,25.52 L220,25.88 L225,26.32 L230,26.84 L235,27.44 L240,28.13 L245,28.88 L250,29.71 L255,30.60 L260,31.54 L265,32.54 L270,33.58 L275,34.67 L280,35.78 L285,36.93 L290,38.09 L295,39.26 L300,40.44 L305,41.61 L310,42.78 L315,43.93 L320,45.05 L325,46.14 L330,47.20 L335,48.21 L340,49.17 L345,50.07 L350,50.91 L355,51.69 L360,52.39 L365,53.01 L370,53.56 L375,54.02 L380,54.40 L385,54.68 L390,54.88 L395,54.98 L400,54.99 L400,80 L0,80 Z' fill='rgb%280,168,235%29' fill-opacity='.08'/%3E%3Cpath d='M0,54.99 L5,54.91 L10,54.74 L15,54.48 L20,54.12 L25,53.68 L30,53.16 L35,52.56 L40,51.87 L45,51.12 L50,50.29 L55,49.40 L60,48.46 L65,47.46 L70,46.42 L75,45.33 L80,44.22 L85,43.07 L90,41.91 L95,40.74 L100,39.56 L105,38.39 L110,37.22 L115,36.07 L120,34.95 L125,33.86 L130,32.80 L135,31.79 L140,30.83 L145,29.93 L150,29.09 L155,28.31 L160,27.61 L165,26.99 L170,26.44 L175,25.98 L180,25.60 L185,25.32 L190,25.12 L195,25.02 L200,25.01 L205,25.09 L210,25.26 L215,25.52 L220,25.88 L225,26.32 L230,26.84 L235,27.44 L240,28.13 L245,28.88 L250,29.71 L255,30.60 L260,31.54 L265,32.54 L270,33.58 L275,34.67 L280,35.78 L285,36.93 L290,38.09 L295,39.26 L300,40.44 L305,41.61 L310,42.78 L315,43.93 L320,45.05 L325,46.14 L330,47.20 L335,48.21 L340,49.17 L345,50.07 L350,50.91 L355,51.69 L360,52.39 L365,53.01 L370,53.56 L375,54.02 L380,54.40 L385,54.68 L390,54.88 L395,54.98 L400,54.99' fill='none' stroke='rgb%280,168,235%29' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E");
-      animation:processFlow 9s linear var(--fx-shift,0s) infinite reverse;
-    }
-    .process-fx i:nth-child(2){
-      bottom:-22px;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cpath d='M0,40.00 L5,41.72 L10,43.40 L15,44.99 L20,46.47 L25,47.78 L30,48.90 L35,49.80 L40,50.46 L45,50.86 L50,51.00 L55,50.86 L60,50.46 L65,49.80 L70,48.90 L75,47.78 L80,46.47 L85,44.99 L90,43.40 L95,41.72 L100,40.00 L105,38.28 L110,36.60 L115,35.01 L120,33.53 L125,32.22 L130,31.10 L135,30.20 L140,29.54 L145,29.14 L150,29.00 L155,29.14 L160,29.54 L165,30.20 L170,31.10 L175,32.22 L180,33.53 L185,35.01 L190,36.60 L195,38.28 L200,40.00 L205,41.72 L210,43.40 L215,44.99 L220,46.47 L225,47.78 L230,48.90 L235,49.80 L240,50.46 L245,50.86 L250,51.00 L255,50.86 L260,50.46 L265,49.80 L270,48.90 L275,47.78 L280,46.47 L285,44.99 L290,43.40 L295,41.72 L300,40.00 L305,38.28 L310,36.60 L315,35.01 L320,33.53 L325,32.22 L330,31.10 L335,30.20 L340,29.54 L345,29.14 L350,29.00 L355,29.14 L360,29.54 L365,30.20 L370,31.10 L375,32.22 L380,33.53 L385,35.01 L390,36.60 L395,38.28 L400,40.00 L400,80 L0,80 Z' fill='rgb%280,168,235%29' fill-opacity='.10'/%3E%3Cpath d='M0,40.00 L5,41.72 L10,43.40 L15,44.99 L20,46.47 L25,47.78 L30,48.90 L35,49.80 L40,50.46 L45,50.86 L50,51.00 L55,50.86 L60,50.46 L65,49.80 L70,48.90 L75,47.78 L80,46.47 L85,44.99 L90,43.40 L95,41.72 L100,40.00 L105,38.28 L110,36.60 L115,35.01 L120,33.53 L125,32.22 L130,31.10 L135,30.20 L140,29.54 L145,29.14 L150,29.00 L155,29.14 L160,29.54 L165,30.20 L170,31.10 L175,32.22 L180,33.53 L185,35.01 L190,36.60 L195,38.28 L200,40.00 L205,41.72 L210,43.40 L215,44.99 L220,46.47 L225,47.78 L230,48.90 L235,49.80 L240,50.46 L245,50.86 L250,51.00 L255,50.86 L260,50.46 L265,49.80 L270,48.90 L275,47.78 L280,46.47 L285,44.99 L290,43.40 L295,41.72 L300,40.00 L305,38.28 L310,36.60 L315,35.01 L320,33.53 L325,32.22 L330,31.10 L335,30.20 L340,29.54 L345,29.14 L350,29.00 L355,29.14 L360,29.54 L365,30.20 L370,31.10 L375,32.22 L380,33.53 L385,35.01 L390,36.60 L395,38.28 L400,40.00' fill='none' stroke='rgb%2873,202,255%29' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E");
-      animation:processFlow 6.5s linear var(--fx-shift,0s) infinite;
-    }
-    .process-fx::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:radial-gradient(circle, rgba(73,202,255,.4) 1px, transparent 1.5px) 0 0 / 12px 12px;
-      -webkit-mask-image:radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, transparent 70%);
-      mask-image:radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, transparent 70%);
-      animation:processDots 4s ease-in-out var(--fx-shift,0s) infinite;
-    }
-    .process-fx::after{
-      content:"";
-      position:absolute;
-      left:-30%; right:-30%; bottom:-70px;
-      height:140px;
-      background:radial-gradient(closest-side, rgba(0,168,235,.28), rgba(0,168,235,0));
-      animation:processDrift 9s ease-in-out var(--fx-shift,0s) infinite;
-    }
-    .process-card:nth-child(2) .process-fx{ --fx-shift:-1.3s; }
-    .process-card:nth-child(3) .process-fx{ --fx-shift:-2.6s; }
-    .process-card:nth-child(4) .process-fx{ --fx-shift:-3.9s; }
   }
-  @keyframes processFxIn{
-    from{ opacity:0; }
-    to{ opacity:1; }
+  @keyframes processHalo{
+    0%, 100%{
+      box-shadow:
+        0 0 10px rgba(0,168,235,0),
+        0 0 22px rgba(0,168,235,0);
+    }
+    50%{
+      box-shadow:
+        0 0 18px rgba(0,168,235,.45),
+        0 0 40px rgba(0,168,235,.25);
+    }
   }
-  @keyframes processFlow{
-    from{ transform:translateX(0); }
-    to{ transform:translateX(-50%); }
-  }
-  @keyframes processDots{
-    0%, 100%{ opacity:.35; }
-    50%{ opacity:1; }
-  }
-  @keyframes processDrift{
-    0%, 100%{ transform:translateX(-22%); }
-    50%{ transform:translateX(22%); }
+  @keyframes processNumPulse{
+    0%, 100%{ --process-n-scale:1; }
+    50%{ --process-n-scale:1.16; }
   }
 
   .method-panel{
@@ -720,7 +690,7 @@
     display:grid; grid-template-columns:1fr; gap:1.4rem;
     border:1px solid var(--line-on-ink);
     background:
-      radial-gradient(ellipse 60% 70% at 100% 0%, rgba(0,168,235,.1) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 80% at 100% 0%, rgba(0,168,235,.1) 0%, transparent 55%),
       var(--ink-soft);
     padding:clamp(1.5rem,3vw,2.2rem);
   }
