@@ -2937,16 +2937,19 @@
        A sombra em volta fica parada. */
     .plan-cell:not(.is-popular):not(.is-featured){
       --plan-edge:rgba(0,168,235,.52);
-      border:2.5px solid var(--plan-edge);
-      box-shadow:
+      --plan-still-shadow:
         0 0 0 1px rgba(0,168,235,.22),
         0 0 16px rgba(0,168,235,.2),
         0 12px 28px rgba(0,0,0,.22);
+      border:2.5px solid var(--plan-edge);
+      box-shadow:var(--plan-still-shadow);
+      /* a sombra não entra na transição: no hover ela mudava de forma e piscava */
+      transition:border-color .35s var(--ease), transform .35s var(--ease), background .35s var(--ease);
     }
     .plan-cell:not(.is-popular):not(.is-featured):hover{
       --plan-edge:rgba(0,168,235,.66);
       border-color:var(--plan-edge);
-      box-shadow:0 22px 48px rgba(0,0,0,.32), 0 0 36px rgba(0,168,235,.22);
+      box-shadow:var(--plan-still-shadow);
     }
     .plan-cell:not(.is-popular):not(.is-featured)::before{
       content:none;
