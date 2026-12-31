@@ -130,16 +130,17 @@
   /* Desktop: texto branco e ícones com traço mais grosso */
   @media (min-width:980px){
     .hero-chips li{ color:#fff; }
-    /* mesmo fundo e mesma borda azul de 2px dos cards de "O que você recebe" */
+    /* mesmo fundo e mesma borda azul dos cards de "O que você recebe".
+       Um traço só: a borda de 1px com traço interno se separava na ponta curva. */
     .hero-chips li,
     .hero-chips li:hover{
       --chip-edge:rgba(0,168,235,.2);
-      border-color:var(--chip-edge);
-      box-shadow:inset 0 0 0 1px var(--chip-edge);
+      border:2px solid var(--chip-edge);
+      box-shadow:none;
       background:
         linear-gradient(165deg, rgba(24,31,41,.95) 0%, #0c1017 55%),
         #0c1017;
-      transition:border-color .4s var(--ease), box-shadow .4s var(--ease);
+      transition:border-color .4s var(--ease);
     }
     .hero-chips li:hover{ --chip-edge:rgba(0,168,235,.42); }
     /* a margem negativa mantém a largura do chip */
