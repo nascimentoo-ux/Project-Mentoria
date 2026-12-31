@@ -294,6 +294,11 @@
     }
     .founder-role{
       text-align:center;
+      font-family:var(--font-body);
+      font-size:.86rem;
+      font-weight:500;
+      letter-spacing:.01em;
+      text-transform:none;
     }
     .founder-name{
       margin:0.95rem auto 0;
